@@ -15,3 +15,5 @@ Cloudflare Pages Git connection settings:
 
 pym-manifest.json maps each site path to the Cloudflare Pages asset hash
 used by the API deploy route; it is not part of the served site.
+
+Pipeline check: content-identical push to trigger the Pages build, 08/12/2026.
