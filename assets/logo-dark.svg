@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 72" role="img" aria-labelledby="title">
+<title id="title">PriceYourMake</title>
+<g transform="translate(4 4)">
+<path fill="#E07B4C" fill-rule="evenodd" d="M16 5h20.6c2.4 0 4.7 1 6.4 2.6L57 22.6c3.5 3.5 3.5 9.2 0 12.7L35.3 57c-3.5 3.5-9.2 3.5-12.7 0L7.6 42C6 40.3 5 38 5 35.6V16C5 9.9 9.9 5 16 5z M19 13.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 1 0 0-11z"/>
+<text x="33" y="43" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#2A1409" text-anchor="middle">%</text>
+</g>
+<text x="86" y="48" font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="750" letter-spacing="-1"><tspan fill="#F3EAE0">Price</tspan><tspan fill="#EC9668">YourMake</tspan></text>
+</svg>

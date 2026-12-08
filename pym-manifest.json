@@ -1,0 +1,332 @@
+{
+ "/3d-print-cost-calculator.html": {
+  "hash": "54b6043c648557b102a142baa1a22493",
+  "src": "3d-print-cost-calculator.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/_headers": {
+  "hash": "93d6578bcd41387940b096cfe5198b7b",
+  "src": "_headers",
+  "contentType": "text/plain",
+  "b64": false
+ },
+ "/about.html": {
+  "hash": "b3ac8378b3bc7c3497813449de252586",
+  "src": "about.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/break-even-calculator.html": {
+  "hash": "d08e4ba60c4ae19c74acfd5f2988c416",
+  "src": "break-even-calculator.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/cake-pricing-calculator.html": {
+  "hash": "3cf142692372031b8c56b6bf2785ec0f",
+  "src": "cake-pricing-calculator.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/candle-cost-calculator.html": {
+  "hash": "179d6f32071c04fccdf39cc707f0e363",
+  "src": "candle-cost-calculator.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/cost-calculators.html": {
+  "hash": "f349f2863955f68a61084496d559f110",
+  "src": "cost-calculators.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/embroidery-pricing-calculator.html": {
+  "hash": "c781a5ede4604b95bfeef8a39d8d3eb8",
+  "src": "embroidery-pricing-calculator.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/etsy-fee-calculator.html": {
+  "hash": "cd193f9920bae0a5d3f55392a1645027",
+  "src": "etsy-fee-calculator.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/index.html": {
+  "hash": "74f3b0be50f13841b4c5acf1361a0f7f",
+  "src": "index.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/pricing-calculators.html": {
+  "hash": "d73d4a767400434b1cfdaae8ab191fe3",
+  "src": "pricing-calculators.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/product-pricing-calculator.html": {
+  "hash": "367ecec9509f4fd71429fda60592f2ee",
+  "src": "product-pricing-calculator.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/recipe-cost-calculator.html": {
+  "hash": "bdbc01f2245d31687213a54620464f54",
+  "src": "recipe-cost-calculator.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/resin-pricing-calculator.html": {
+  "hash": "d86548fa78c89b57c424a9f7964fb5ae",
+  "src": "resin-pricing-calculator.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/robots.txt": {
+  "hash": "0a674121e742fa4092d6171737666b8d",
+  "src": "robots.txt",
+  "contentType": "text/plain",
+  "b64": false
+ },
+ "/sitemap.xml": {
+  "hash": "2e826bab754b2e4428c5cf8c0f7a8c7a",
+  "src": "sitemap.xml",
+  "contentType": "application/xml",
+  "b64": false
+ },
+ "/soap-cost-calculator.html": {
+  "hash": "45981f181497ccdec1b915fbd929d905",
+  "src": "soap-cost-calculator.html",
+  "contentType": "text/html",
+  "b64": false
+ },
+ "/assets/apple-touch-icon.png": {
+  "hash": "f2b80099f60f47127cbc215a818cfce6",
+  "src": "assets/apple-touch-icon.png.b64",
+  "contentType": "image/png",
+  "b64": true
+ },
+ "/assets/common.js": {
+  "hash": "e7b744442671acf11168a7aced865c80",
+  "src": "assets/common.js",
+  "contentType": "text/javascript",
+  "b64": false
+ },
+ "/assets/favicon-16.png": {
+  "hash": "aab60a86097f767d194d7c9b527a70db",
+  "src": "assets/favicon-16.png.b64",
+  "contentType": "image/png",
+  "b64": true
+ },
+ "/assets/favicon-192.png": {
+  "hash": "ec620a9d8ca05b974af05d22676a6afa",
+  "src": "assets/favicon-192.png.b64",
+  "contentType": "image/png",
+  "b64": true
+ },
+ "/assets/favicon-32.png": {
+  "hash": "e166bf2755e9b532db405a41d3b7b28e",
+  "src": "assets/favicon-32.png.b64",
+  "contentType": "image/png",
+  "b64": true
+ },
+ "/assets/favicon-48.png": {
+  "hash": "6f265f73b11c70b161cb7bbe95cf3078",
+  "src": "assets/favicon-48.png.b64",
+  "contentType": "image/png",
+  "b64": true
+ },
+ "/assets/favicon.svg": {
+  "hash": "18966f416e23c907bbe4e6504bf25842",
+  "src": "assets/favicon.svg",
+  "contentType": "image/svg+xml",
+  "b64": false
+ },
+ "/assets/icon-512.png": {
+  "hash": "f97aaf08939e1ed033a54fa5cb959e4f",
+  "src": "assets/icon-512.png.b64",
+  "contentType": "image/png",
+  "b64": true
+ },
+ "/assets/logo-dark.svg": {
+  "hash": "c317ff52e277aa73c4df80a16ec06299",
+  "src": "assets/logo-dark.svg",
+  "contentType": "image/svg+xml",
+  "b64": false
+ },
+ "/assets/logo-icon-dark.svg": {
+  "hash": "96c29aa99dcb04fea71d1715254f9916",
+  "src": "assets/logo-icon-dark.svg",
+  "contentType": "image/svg+xml",
+  "b64": false
+ },
+ "/assets/logo-icon.svg": {
+  "hash": "2b7d451e67a9e4690d50bd0379e4f2c9",
+  "src": "assets/logo-icon.svg",
+  "contentType": "image/svg+xml",
+  "b64": false
+ },
+ "/assets/logo.svg": {
+  "hash": "3a5058f569714e68d73614f875fe8341",
+  "src": "assets/logo.svg",
+  "contentType": "image/svg+xml",
+  "b64": false
+ },
+ "/assets/manifest.webmanifest": {
+  "hash": "b76ecf60bbd23c25fa7a68aa2039d66f",
+  "src": "assets/manifest.webmanifest",
+  "contentType": "application/manifest+json",
+  "b64": false
+ },
+ "/assets/style.css": {
+  "hash": "7a8a4eb54f87c69e634fbaf540a70fa8",
+  "src": "assets/style.css",
+  "contentType": "text/css",
+  "b64": false
+ },
+ "/assets/img/cake-decorating-480.jpg": {
+  "hash": "d44d0ab3e7b9e4c79250a9ff4c25058e",
+  "src": "assets/img/cake-decorating-480.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/cake-decorating-800.jpg": {
+  "hash": "4fd29513b8e1f8258376818542570865",
+  "src": "assets/img/cake-decorating-800.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/cake-decorating.jpg": {
+  "hash": "18e6dced0c0db1e8fa5623e9f96398df",
+  "src": "assets/img/cake-decorating.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/candle-making-480.jpg": {
+  "hash": "b5a3a205bcad2349727248ab4f01c6b1",
+  "src": "assets/img/candle-making-480.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/candle-making-800.jpg": {
+  "hash": "03669de76d50083eef07bece13862a71",
+  "src": "assets/img/candle-making-800.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/candle-making.jpg": {
+  "hash": "424545051d54e69dd8c71ad13e556375",
+  "src": "assets/img/candle-making.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/craft-desk-480.jpg": {
+  "hash": "dc298279bf9d41e71bfaa8a18f61bf08",
+  "src": "assets/img/craft-desk-480.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/craft-desk-800.jpg": {
+  "hash": "26138b9eab6f9b72893d6fc2749df043",
+  "src": "assets/img/craft-desk-800.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/craft-desk.jpg": {
+  "hash": "1533e934a29750103255aadb4763880a",
+  "src": "assets/img/craft-desk.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/embroidery-hoop-480.jpg": {
+  "hash": "6049737696dedda8bcdf723a57e9d8ed",
+  "src": "assets/img/embroidery-hoop-480.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/embroidery-hoop-800.jpg": {
+  "hash": "df557aa1e604ab24cd7d3505ecf0460b",
+  "src": "assets/img/embroidery-hoop-800.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/embroidery-hoop.jpg": {
+  "hash": "e9b5fdd1cf4efdb0adf7d9f1564a2500",
+  "src": "assets/img/embroidery-hoop.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/market-stall-480.jpg": {
+  "hash": "2121db611d8d6fb5d0b878cd12bf3236",
+  "src": "assets/img/market-stall-480.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/market-stall-800.jpg": {
+  "hash": "7ec25a408291de35eab1d3ca059432fa",
+  "src": "assets/img/market-stall-800.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/market-stall.jpg": {
+  "hash": "a2b5bd0a53af1bc34bc46109b3d2d7cd",
+  "src": "assets/img/market-stall.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/product-display-480.jpg": {
+  "hash": "7fa72829350351642faaa5ecb7600e57",
+  "src": "assets/img/product-display-480.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/product-display-800.jpg": {
+  "hash": "decde46b4188224f970c1f9c147263e7",
+  "src": "assets/img/product-display-800.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/product-display.jpg": {
+  "hash": "a2e79d0238cfd311b49e7c0c8e65959e",
+  "src": "assets/img/product-display.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/resin-craft-480.jpg": {
+  "hash": "3a844fbeb480285a69b94cf4b1783b8e",
+  "src": "assets/img/resin-craft-480.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/resin-craft-800.jpg": {
+  "hash": "b68fb3bfe76b4941796ecc222f73324d",
+  "src": "assets/img/resin-craft-800.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/resin-craft.jpg": {
+  "hash": "f6586a9d674b45b1d29e97beb228c21f",
+  "src": "assets/img/resin-craft.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/soap-making-480.jpg": {
+  "hash": "f10ce5ad7f8fe4e270945cff90603466",
+  "src": "assets/img/soap-making-480.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/soap-making-800.jpg": {
+  "hash": "3571e7028d33482f1f5664b592032dfe",
+  "src": "assets/img/soap-making-800.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ },
+ "/assets/img/soap-making.jpg": {
+  "hash": "f304a24bd1977db14cc27f3a2178cece",
+  "src": "assets/img/soap-making.jpg.b64",
+  "contentType": "image/jpeg",
+  "b64": true
+ }
+}

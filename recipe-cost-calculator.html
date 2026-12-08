@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Cost Calculator: Batch Cost, Cost Per Serving &amp; Price</title>
+<meta name="description" content="Free recipe cost calculator for food sellers: cost each ingredient from its pack price, get the batch cost, cost per serving and a selling price at your margin.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://priceyourmake.com/recipe-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recipe Cost Calculator: Batch Cost, Cost Per Serving & Price">
+<meta property="og:description" content="Free recipe cost calculator: ingredient costs from pack prices, batch cost, cost per serving and a price at your margin.">
+<meta property="og:url" content="https://priceyourmake.com/recipe-cost-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Recipe Cost Calculator", "url": "https://priceyourmake.com/recipe-cost-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free recipe cost calculator for food sellers: cost each ingredient from its pack price, get the batch cost, cost per serving and a selling price at your margin."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I cost an ingredient I buy in a large pack?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the pack price by the pack quantity to get a cost per gram or millilitre, then multiply by the quantity the recipe uses. That is what the table above does for each row: pack price, pack size, quantity used, cost."}}, {"@type": "Question", "name": "Should I cost a recipe per batch or per serving?", "acceptedAnswer": {"@type": "Answer", "text": "Both, in that order. Ingredients are bought and used by the batch, so batch cost is the accurate figure. Cost per serving is batch cost divided by the servings the batch actually yields, use the real yield, not the yield the recipe claims, because the difference is a cost you are absorbing."}}, {"@type": "Question", "name": "What about ingredients too small to weigh, like salt or spices?", "acceptedAnswer": {"@type": "Answer", "text": "Cost them anyway, at the pack conversion. A teaspoon of saffron or vanilla is not cheap, and even ordinary spices add up across a year of batches. If a row genuinely comes to under a cent, the overhead line will absorb it."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Recipe Cost Calculator</h1>
+<p class="lede">For food sellers beyond cake: biscuits, preserves, sauces, meal prep, market baking. Cost every ingredient from the pack you actually bought, add your time, and get the batch cost, the cost per serving, and a price that holds your margin.</p></div><img class="page-head-img pos-bottom" src="assets/img/cake-decorating.jpg" alt="Piping pink rosettes onto a layer cake by hand" width="1067" height="1600" srcset="assets/img/cake-decorating.jpg 1067w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
+<!-- AD SLOT: recipe-cost-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example, a batch of chocolate chip biscuits. Replace them with your own recipe, pack prices and rates. Keep the two units in each row in the same family (weight with weight, volume with volume).</p>
+
+<h2>Ingredients</h2>
+<table>
+<thead><tr><th scope="col">Ingredient</th><th scope="col">Qty used</th><th scope="col">Unit</th><th scope="col">Pack qty</th><th scope="col">Unit</th><th scope="col">Pack price ($)</th><th scope="col">Cost</th></tr></thead>
+<tbody>
+<tr><td><input type="text" id="n1" value="Plain flour" aria-label="Ingredient 1 name"></td><td><input type="number" inputmode="decimal" id="q1" value="500" min="0" step="any" aria-label="Ingredient 1 quantity used"></td><td><select id="u1" aria-label="Ingredient 1 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq1" value="1000" min="0" step="any" aria-label="Ingredient 1 pack quantity"></td><td><select id="pu1" aria-label="Ingredient 1 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp1" value="1.80" min="0" step="0.01" aria-label="Ingredient 1 pack price"></td><td class="val" id="c1">-</td></tr>
+<tr><td><input type="text" id="n2" value="Butter" aria-label="Ingredient 2 name"></td><td><input type="number" inputmode="decimal" id="q2" value="250" min="0" step="any" aria-label="Ingredient 2 quantity used"></td><td><select id="u2" aria-label="Ingredient 2 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq2" value="500" min="0" step="any" aria-label="Ingredient 2 pack quantity"></td><td><select id="pu2" aria-label="Ingredient 2 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp2" value="4.50" min="0" step="0.01" aria-label="Ingredient 2 pack price"></td><td class="val" id="c2">-</td></tr>
+<tr><td><input type="text" id="n3" value="Caster sugar" aria-label="Ingredient 3 name"></td><td><input type="number" inputmode="decimal" id="q3" value="220" min="0" step="any" aria-label="Ingredient 3 quantity used"></td><td><select id="u3" aria-label="Ingredient 3 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq3" value="1000" min="0" step="any" aria-label="Ingredient 3 pack quantity"></td><td><select id="pu3" aria-label="Ingredient 3 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp3" value="2.20" min="0" step="0.01" aria-label="Ingredient 3 pack price"></td><td class="val" id="c3">-</td></tr>
+<tr><td><input type="text" id="n4" value="Chocolate chips" aria-label="Ingredient 4 name"></td><td><input type="number" inputmode="decimal" id="q4" value="300" min="0" step="any" aria-label="Ingredient 4 quantity used"></td><td><select id="u4" aria-label="Ingredient 4 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq4" value="500" min="0" step="any" aria-label="Ingredient 4 pack quantity"></td><td><select id="pu4" aria-label="Ingredient 4 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp4" value="5.00" min="0" step="0.01" aria-label="Ingredient 4 pack price"></td><td class="val" id="c4">-</td></tr>
+<tr><td><input type="text" id="n5" value="Eggs" aria-label="Ingredient 5 name"></td><td><input type="number" inputmode="decimal" id="q5" value="2" min="0" step="any" aria-label="Ingredient 5 quantity used"></td><td><select id="u5" aria-label="Ingredient 5 quantity unit"><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each" selected>each</option></select></td><td><input type="number" inputmode="decimal" id="pq5" value="12" min="0" step="any" aria-label="Ingredient 5 pack quantity"></td><td><select id="pu5" aria-label="Ingredient 5 pack unit"><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each" selected>each</option></select></td><td><input type="number" inputmode="decimal" id="pp5" value="6.00" min="0" step="0.01" aria-label="Ingredient 5 pack price"></td><td class="val" id="c5">-</td></tr>
+<tr><td><input type="text" id="n6" value="Vanilla extract" aria-label="Ingredient 6 name"></td><td><input type="number" inputmode="decimal" id="q6" value="5" min="0" step="any" aria-label="Ingredient 6 quantity used"></td><td><select id="u6" aria-label="Ingredient 6 quantity unit"><option value="g">g</option><option value="kg">kg</option><option value="ml" selected>ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq6" value="50" min="0" step="any" aria-label="Ingredient 6 pack quantity"></td><td><select id="pu6" aria-label="Ingredient 6 pack unit"><option value="g">g</option><option value="kg">kg</option><option value="ml" selected>ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp6" value="8.00" min="0" step="0.01" aria-label="Ingredient 6 pack price"></td><td class="val" id="c6">-</td></tr>
+<tr><td><input type="text" id="n7" value="Baking powder" aria-label="Ingredient 7 name"></td><td><input type="number" inputmode="decimal" id="q7" value="10" min="0" step="any" aria-label="Ingredient 7 quantity used"></td><td><select id="u7" aria-label="Ingredient 7 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq7" value="125" min="0" step="any" aria-label="Ingredient 7 pack quantity"></td><td><select id="pu7" aria-label="Ingredient 7 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp7" value="2.50" min="0" step="0.01" aria-label="Ingredient 7 pack price"></td><td class="val" id="c7">-</td></tr>
+<tr><td><input type="text" id="n8" value="Salt" aria-label="Ingredient 8 name"></td><td><input type="number" inputmode="decimal" id="q8" value="5" min="0" step="any" aria-label="Ingredient 8 quantity used"></td><td><select id="u8" aria-label="Ingredient 8 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq8" value="500" min="0" step="any" aria-label="Ingredient 8 pack quantity"></td><td><select id="pu8" aria-label="Ingredient 8 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp8" value="1.50" min="0" step="0.01" aria-label="Ingredient 8 pack price"></td><td class="val" id="c8">-</td></tr>
+</tbody>
+</table>
+
+<div class="calc">
+<section class="panel" aria-label="Recipe cost inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="packaging">Packaging for the batch: bags, jars, labels ($)</label>
+<input type="number" inputmode="decimal" id="packaging" value="2.40" min="0" step="0.01">
+<label for="minutes">Hands-on minutes for the batch (prep, cooking, packing)</label>
+<input type="number" inputmode="decimal" id="minutes" value="40" min="0" step="1">
+<label for="rate">Your hourly rate ($)</label>
+<input type="number" inputmode="decimal" id="rate" value="20" min="0" step="0.5">
+<label for="overhead">Overhead for the batch: power/gas, equipment, stall share ($)</label>
+<input type="number" inputmode="decimal" id="overhead" value="1.50" min="0" step="0.01">
+<label for="servings">Servings / saleable units the batch yields</label>
+<input type="number" inputmode="decimal" id="servings" value="24" min="1" step="1">
+<label for="margin">Target profit margin (% of the selling price)</label>
+<input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
+<details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
+<label for="feepct">Selling fees (% of price)</label>
+<input type="number" inputmode="decimal" id="feepct" value="0" min="0" max="90" step="0.1">
+<label for="fixedfee">Fixed fee per sale ($: per unit sold, not per batch)</label>
+<input type="number" inputmode="decimal" id="fixedfee" value="0" min="0" step="0.01">
+</details>
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Recipe cost results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Ingredient cost for the batch</span><span class="val" id="r-ingredients">-</span></div>
+<div class="result-row"><span>Labour</span><span class="val" id="r-labour">-</span></div>
+<div class="result-row"><span>True batch cost</span><span class="val" id="r-batch">-</span></div>
+<div class="result-row"><span>Cost per serving</span><span class="val" id="r-costunit">-</span></div>
+<div class="result-row total"><span>Price per serving</span><span class="val" id="r-priceunit">-</span></div>
+<div class="result-row"><span>Price for the whole batch</span><span class="val" id="r-pricebatch">-</span></div>
+<div class="result-row"><span>Profit per serving after costs &amp; fees</span><span class="val" id="r-profit">-</span></div>
+<p class="small">The two rows that decide most food pricing: chocolate chips and butter are $5.25 of the $8.65 ingredient cost in the example. When a recipe is unprofitable, the fix is usually in the top two ingredient rows, not in the margin.</p>
+<div class="bb" id="bb" hidden>
+<p class="bb-title">Where the price goes</p>
+<div class="bb-bar" role="img" aria-label="Bar showing how the price splits between its components"><div class="bb-seg bb-s1" id="bb-seg1"></div><div class="bb-seg bb-s2" id="bb-seg2"></div><div class="bb-seg bb-s3" id="bb-seg3"></div><div class="bb-seg bb-s4" id="bb-seg4"></div><div class="bb-seg bb-s5" id="bb-seg5"></div><div class="bb-seg bb-s6" id="bb-seg6"></div></div>
+<ul class="bb-legend"><li id="bb-leg1"><span class="bb-dot bb-s1"></span><span id="bb-lab1"></span></li><li id="bb-leg2"><span class="bb-dot bb-s2"></span><span id="bb-lab2"></span></li><li id="bb-leg3"><span class="bb-dot bb-s3"></span><span id="bb-lab3"></span></li><li id="bb-leg4"><span class="bb-dot bb-s4"></span><span id="bb-lab4"></span></li><li id="bb-leg5"><span class="bb-dot bb-s5"></span><span id="bb-lab5"></span></li><li id="bb-leg6"><span class="bb-dot bb-s6"></span><span id="bb-lab6"></span></li></ul>
+</div>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+
+<h2>How the recipe cost formula works</h2>
+<div class="formula">Ingredient cost = (quantity used ÷ pack quantity) × pack price, converted to the same unit<br>
+Batch cost = ingredients + packaging + (minutes ÷ 60 × hourly rate) + overhead<br>
+Cost per serving = batch cost ÷ servings &nbsp;·&nbsp; Price per serving = (cost per serving + fixed fee) ÷ (1 − margin − fee %)</div>
+<p>Cost from pack prices, not shelf guesses. The price on the bag is what you paid; the recipe only uses part of the bag, and the conversion is where most home costings drift, a "cheap" recipe built on a $5 bag of chocolate chips is not cheap. Weigh what the batch uses, cost it against what the bag cost, and use the yield you actually get, including the two biscuits that broke.</p>
+
+<h2>Worked example</h2>
+<p>The biscuit batch above: flour $0.90, butter $2.25, sugar $0.48, chocolate chips $3.00, eggs $1.00, vanilla $0.80, baking powder $0.20, salt $0.02: ingredients <strong>$8.65</strong>. Packaging $2.40, 40 minutes at $20/hour = $13.33, overhead $1.50. <strong>Batch cost: $25.88.</strong> Across 24 biscuits that is <strong>$1.08 each</strong>; at a 30% margin with no selling fees, price per biscuit is <strong>$1.54</strong>, or $36.97 for the batch sold whole.</p>
+
+<h2>Common recipe costing mistakes</h2>
+<h3>1. Costing the recipe, not the pack</h3>
+<p>"Flour is cheap" is not a cost. 500 g from a 1 kg bag at $1.80 is $0.90. Write that down. Recipes priced from memory drift further from the truth every time a supermarket changes a price.</p>
+<h3>2. Using the recipe's claimed yield</h3>
+<p>If the recipe says 24 and you sell 22, the missing two are in your cost per serving whether you record them or not. Count what comes off the tray in saleable condition.</p>
+<h3>3. Freezing the cost when ingredient prices move</h3>
+<p>Butter and chocolate have moved sharply in recent years. Re-cost your three biggest sellers whenever a key ingredient changes price. It takes five minutes per recipe with the pack figures already in the table.</p>
+<h3>4. Leaving labour out because the oven does the work</h3>
+<p>Prep, portioning, packing and washing up are yours. The 40 minutes in the example costs more than the flour, butter and sugar combined.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How do I cost an ingredient I buy in a large pack?</h3><p>Divide the pack price by the pack quantity to get a cost per gram or millilitre, then multiply by the quantity the recipe uses. That is what the table above does for each row: pack price, pack size, quantity used, cost.</p><h3>Should I cost a recipe per batch or per serving?</h3><p>Both, in that order. Ingredients are bought and used by the batch, so batch cost is the accurate figure. Cost per serving is batch cost divided by the servings the batch actually yields, use the real yield, not the yield the recipe claims, because the difference is a cost you are absorbing.</p><h3>What about ingredients too small to weigh, like salt or spices?</h3><p>Cost them anyway, at the pack conversion. A teaspoon of saffron or vanilla is not cheap, and even ordinary spices add up across a year of batches. If a row genuinely comes to under a cent, the overhead line will absorb it.</p></section>
+<div class="note"><strong>Baking cakes specifically?</strong> The <a href="cake-pricing-calculator.html">Cake Pricing Calculator</a> adds servings, tiers and decorating time. Costing a non-food product instead? Use the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>.</div>
+<p class="small">Last updated: December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent or stored. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent or stored.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+const FACTOR = { g: 1, kg: 1000, ml: 1, l: 1000, each: 1 };
+function recalc() {
+  let ingredients = 0;
+  for (let i = 1; i <= 8; i++) {
+    const q = num('q' + i), pq = num('pq' + i), pp = num('pp' + i);
+    const uf = FACTOR[document.getElementById('u' + i).value] || 1;
+    const pf = FACTOR[document.getElementById('pu' + i).value] || 1;
+    const packBase = pq * pf;
+    const cost = packBase > 0 ? (q * uf) / packBase * pp : 0;
+    ingredients += cost;
+    setMoney('c' + i, cost);
+  }
+  const packaging = num('packaging'), minutes = num('minutes'), rate = num('rate'),
+        overhead = num('overhead'), servings = Math.max(num('servings'), 1),
+        margin = num('margin') / 100, feepct = num('feepct') / 100, fixedfee = num('fixedfee');
+  const labour = minutes / 60 * rate;
+  const batch = ingredients + packaging + labour + overhead;
+  const costUnit = batch / servings;
+  const denom = 1 - margin - feepct;
+  const priceUnit = denom > 0 ? (costUnit + fixedfee) / denom : NaN;
+  const feesUnit = isFinite(priceUnit) ? priceUnit * feepct + fixedfee : NaN;
+  const profit = isFinite(priceUnit) ? priceUnit - feesUnit - costUnit : NaN;
+  setMoney('r-ingredients', ingredients);
+  setMoney('r-labour', labour);
+  setMoney('r-batch', batch);
+  setMoney('r-costunit', costUnit);
+  setMoney('r-priceunit', priceUnit);
+  setMoney('r-pricebatch', isFinite(priceUnit) ? priceUnit * servings : NaN);
+  setMoney('r-profit', profit);
+  const warn = document.getElementById('warn');
+  if (denom <= 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'Target margin plus selling fees add up to 100% or more, so no price can deliver that margin. Lower the margin or the fee %.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+<script>
+(function () {
+  function v(id) { var e = document.getElementById(id); if (!e) return NaN; var n = parseFloat(String(e.textContent).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? NaN : n; }
+  function i(id) { var e = document.getElementById(id); var n = parseFloat(e && e.value); return isNaN(n) ? 0 : n; }
+  var SEGS = [['Ingredients', function () { return v('r-ingredients') / Math.max(1, i('servings')); }], ['Your labour', function () { return v('r-labour') / Math.max(1, i('servings')); }], ['Packaging and overhead', function () { return v('r-costunit') - v('r-ingredients') / Math.max(1, i('servings')) - v('r-labour') / Math.max(1, i('servings')); }], ['Selling fees', function () { return v('r-priceunit') - v('r-costunit') - v('r-profit'); }], ['Profit', function () { return v('r-profit'); }]];
+  var TOTAL = function () { return v('r-priceunit'); };
+  function render() {
+    try {
+      var box = document.getElementById('bb'); if (!box) return;
+      var total = TOTAL();
+      var parts = SEGS.map(function (s) { var p = s[1](); return isNaN(p) ? 0 : Math.max(0, p); });
+      var sum = parts.reduce(function (a, b) { return a + b; }, 0);
+      if (!(total > 0) || !(sum > 0)) { box.hidden = true; return; }
+      box.hidden = false;
+      parts.forEach(function (p, k) {
+        var seg = document.getElementById('bb-seg' + (k + 1));
+        var leg = document.getElementById('bb-leg' + (k + 1));
+        var lab = document.getElementById('bb-lab' + (k + 1));
+        var pct = Math.round((p / sum) * 100);
+        if (seg) { seg.style.width = (p / sum * 100) + '%'; seg.style.display = p > 0 ? '' : 'none'; }
+        if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
+        if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
+      });
+    } catch (e) { }
+  }
+  if (document.addEventListener) { document.addEventListener('input', render); document.addEventListener('change', render); }
+  render();
+})();
+</script>
+</body>
+</html>

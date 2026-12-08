@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break-Even Calculator: Units Per Month to Cover Your Costs</title>
+<meta name="description" content="Free break-even calculator for makers and small sellers: fixed monthly costs and per-unit costs in; the units you must sell each month to break even, and the break-even price at your volume.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://priceyourmake.com/break-even-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Break-Even Calculator: Units Per Month to Cover Your Costs">
+<meta property="og:description" content="Free break-even calculator: units per month to cover fixed costs, break-even revenue and the break-even price at your expected volume.">
+<meta property="og:url" content="https://priceyourmake.com/break-even-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Break-Even Calculator", "url": "https://priceyourmake.com/break-even-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free break-even calculator for makers and small sellers: fixed monthly costs and per-unit costs in; the units you must sell each month to break even, and the break-even price at your volume."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a fixed cost for a home-based maker?", "acceptedAnswer": {"@type": "Answer", "text": "Anything you pay whether you sell one item or none: stall or rent share, software subscriptions, insurance, website and listing costs, equipment leases, market fees paid in advance. Power and materials scale with what you make, so they belong in variable cost per unit instead."}}, {"@type": "Question", "name": "Should my own labour be in the break-even calculation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as a variable cost per unit, at the rate you would accept from an employer. A break-even point that only works with unpaid labour is not a break-even point, it is the sales level at which you stop losing money on everything except your time."}}, {"@type": "Question", "name": "What if my break-even volume is higher than I can produce?", "acceptedAnswer": {"@type": "Answer", "text": "Then the numbers are telling you something specific: either the price rises, the variable cost falls, or the fixed costs come down. Run each option through this calculator before choosing, a $2 price rise and a $2 materials saving look identical here, but they are not identical in the market."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Break-Even Calculator</h1>
+<p class="lede">The question underneath every pricing decision: how many do I have to sell each month before the business pays for itself? Fixed monthly costs and the true cost of one unit go in; the break-even volume, the revenue it represents, and the lowest viable price at your expected volume come out.</p></div><img class="page-head-img" src="assets/img/craft-desk.jpg" alt="A wide craft table with paints, brushes and patterned paper" width="1200" height="800" srcset="assets/img/craft-desk.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
+<!-- AD SLOT: break-even-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example. Replace them with your own costs and rates; every figure on this page, including fee rates, is editable.</p>
+<div class="calc">
+<section class="panel" aria-label="Break-even inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<h3>Fixed costs: what you pay every month, sold or not</h3>
+<label for="fixedrent">Stall fees / rent / workspace share ($ per month)</label>
+<input type="number" inputmode="decimal" id="fixedrent" value="180" min="0" step="0.01">
+<label for="fixedsoftware">Software &amp; subscriptions ($ per month)</label>
+<input type="number" inputmode="decimal" id="fixedsoftware" value="29" min="0" step="0.01">
+<label for="fixedinsurance">Insurance ($ per month)</label>
+<input type="number" inputmode="decimal" id="fixedinsurance" value="45" min="0" step="0.01">
+<label for="fixedother">Other fixed costs: website, listings, equipment leases ($ per month)</label>
+<input type="number" inputmode="decimal" id="fixedother" value="46" min="0" step="0.01">
+
+<h3>Per unit</h3>
+<label for="price">Selling price per unit ($)</label>
+<input type="number" inputmode="decimal" id="price" value="24" min="0" step="0.01">
+<label for="materials">Materials per unit ($)</label>
+<input type="number" inputmode="decimal" id="materials" value="5.20" min="0" step="0.01">
+<label for="unitpack">Packaging per unit ($)</label>
+<input type="number" inputmode="decimal" id="unitpack" value="0.80" min="0" step="0.01">
+<label for="labour">Labour per unit ($: your minutes × your rate, worked out)</label>
+<input type="number" inputmode="decimal" id="labour" value="6.00" min="0" step="0.01">
+<details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
+<label for="feepct">Selling fees (% of price)</label>
+<input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
+<label for="fixedfee">Fixed fee per sale ($)</label>
+<input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
+</details>
+<label for="volume">Units you expect to sell per month</label>
+<input type="number" inputmode="decimal" id="volume" value="60" min="1" step="1">
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Break-even results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Total fixed costs per month</span><span class="val" id="r-fixed">-</span></div>
+<div class="result-row"><span>Variable cost per unit (incl. fees at your price)</span><span class="val" id="r-variable">-</span></div>
+<div class="result-row"><span>Contribution per unit toward fixed costs</span><span class="val" id="r-contribution">-</span></div>
+<div class="result-row total"><span>Break-even volume</span><span class="val" id="r-units">-</span></div>
+<div class="result-row"><span>Break-even revenue per month</span><span class="val" id="r-revenue">-</span></div>
+<div class="result-row"><span>Break-even price at <span id="r-vol">-</span> units/month</span><span class="val" id="r-beprice">-</span></div>
+<div class="result-row"><span>Profit at <span id="r-vol2">-</span> units/month</span><span class="val" id="r-profit">-</span></div>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+
+<h2>Profit at different volumes</h2>
+<p>The same figures, run at volumes around your break-even point. The pattern matters more than any single row: profit grows by the contribution amount for every unit past break-even, and shrinks by the same amount for every unit short of it.</p>
+<table>
+<thead><tr><th scope="col">Units per month</th><th scope="col">Revenue</th><th scope="col">Total costs</th><th scope="col">Profit</th></tr></thead>
+<tbody id="be-table"><tr><td colspan="4">Enter your figures to see the table.</td></tr></tbody>
+</table>
+
+<h2>How the break-even formula works</h2>
+<div class="formula">Contribution per unit = price − variable cost per unit − selling fees at that price<br>
+Break-even units = fixed monthly costs ÷ contribution per unit<br>
+Break-even price at a given volume = (variable cost + fixed fee + fixed costs ÷ volume) ÷ (1 − fee %)</div>
+<p>Break-even is a volume question before it is a price question. Every unit sold contributes the same amount toward the fixed costs; the month turns profitable at the unit where those contributions finish paying the fixed bill. That is why the same product can be a sound business at 60 units a month and a slow loss at 25, nothing about the product changed.</p>
+
+<h2>Worked example</h2>
+<p>Fixed costs: stall $180, software $29, insurance $45, other $46: <strong>$300 a month</strong>. A product at $24 with $5.20 materials, $0.80 packaging and $6.00 labour has a variable cost of $12.00; Etsy fees at that price take another $2.73, leaving a <strong>contribution of $9.27 per unit</strong>. Break-even is 300 ÷ 9.27 = 32.4, call it <strong>33 units a month</strong>, $792 in revenue. At the expected 60 units, profit is <strong>$256.20 a month</strong>, and the price could fall as low as $19.28 at that volume before the business stops covering its costs.</p>
+
+<h2>Common break-even mistakes</h2>
+<h3>1. Leaving labour out of variable cost</h3>
+<p>The most common version of this calculation in maker businesses, and the most flattering. With labour at $0 the example above "breaks even" at 18 units instead of 33, a fiction that survives exactly until the maker burns out.</p>
+<h3>2. Counting fees as an afterthought</h3>
+<p>Fees are a variable cost: they scale with every sale. At 9.5% plus a fixed fee they take $2.73 of a $24 sale, more than the packaging and a third of the materials.</p>
+<h3>3. Using a good month as the volume</h3>
+<p>Run the expected volume at your average month, not your December. If the business only breaks even in its best month, it does not break even.</p>
+<h3>4. Treating break-even as the goal</h3>
+<p>Break-even is the floor, not the target. It says nothing about paying you a wage beyond the labour already counted, replacing equipment, or surviving a quiet quarter, price above it, deliberately.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>What counts as a fixed cost for a home-based maker?</h3><p>Anything you pay whether you sell one item or none: stall or rent share, software subscriptions, insurance, website and listing costs, equipment leases, market fees paid in advance. Power and materials scale with what you make, so they belong in variable cost per unit instead.</p><h3>Should my own labour be in the break-even calculation?</h3><p>Yes, as a variable cost per unit, at the rate you would accept from an employer. A break-even point that only works with unpaid labour is not a break-even point, it is the sales level at which you stop losing money on everything except your time.</p><h3>What if my break-even volume is higher than I can produce?</h3><p>Then the numbers are telling you something specific: either the price rises, the variable cost falls, or the fixed costs come down. Run each option through this calculator before choosing, a $2 price rise and a $2 materials saving look identical here, but they are not identical in the market.</p></section>
+<div class="note"><strong>Break-even volume out of reach?</strong> Work the price first with the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>, then re-run this page. The two numbers, price and volume, have to be solved together.</div>
+<p class="small">Last updated: December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent or stored. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent or stored.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function money(n) { return fmt(n); }
+function recalc() {
+  const fixed = num('fixedrent') + num('fixedsoftware') + num('fixedinsurance') + num('fixedother');
+  const price = num('price'), materials = num('materials'), unitpack = num('unitpack'),
+        labour = num('labour'), feepct = num('feepct') / 100, fixedfee = num('fixedfee'),
+        volume = Math.max(num('volume'), 1);
+  const variableNoFees = materials + unitpack + labour;
+  const feesAtPrice = price * feepct + fixedfee;
+  const variable = variableNoFees + feesAtPrice;
+  const contribution = price - variable;
+  const beExact = contribution > 0 ? fixed / contribution : NaN;
+  const beUnits = isFinite(beExact) ? Math.ceil(beExact) : NaN;
+  const beRevenue = isFinite(beUnits) ? beUnits * price : NaN;
+  const bePrice = feepct < 1 ? (variableNoFees + fixedfee + fixed / volume) / (1 - feepct) : NaN;
+  const profit = isFinite(contribution) ? volume * contribution - fixed : NaN;
+  setMoney('r-fixed', fixed);
+  setMoney('r-variable', variable);
+  setMoney('r-contribution', contribution);
+  setText('r-units', isFinite(beUnits) ? beUnits.toLocaleString('en-US') + ' units/month' : '-');
+  setMoney('r-revenue', beRevenue);
+  setText('r-vol', volume.toLocaleString('en-US'));
+  setText('r-vol2', volume.toLocaleString('en-US'));
+  setMoney('r-beprice', bePrice);
+  setMoney('r-profit', profit);
+  const warn = document.getElementById('warn');
+  const tbody = document.getElementById('be-table');
+  if (contribution <= 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'At this price the product does not cover its own variable costs, so no sales volume breaks even. Raise the price or reduce the per-unit costs first.';
+    tbody.innerHTML = '<tr><td colspan="4">No break-even point exists at the current price and costs.</td></tr>';
+  } else {
+    warn.style.display = 'none';
+    const factors = [0.5, 0.75, 1, 1.5, 2];
+    let rows = '';
+    factors.forEach(function (f) {
+      const units = Math.max(Math.round(beExact * f), 1);
+      const revenue = units * price;
+      const costs = fixed + units * variable;
+      const p = revenue - costs;
+      rows += '<tr><td>' + units.toLocaleString('en-US') + '</td><td>' + money(revenue) + '</td><td>' + money(costs) + '</td><td>' + money(p) + '</td></tr>';
+    });
+    tbody.innerHTML = rows;
+  }
+}
+initCalculator(recalc);
+</script>
+</body>
+</html>

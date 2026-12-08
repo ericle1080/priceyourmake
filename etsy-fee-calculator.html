@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy Fee Calculator: Every Fee, Your Real Profit &amp; Margin Per Sale</title>
+<meta name="description" content="Free Etsy fee and profit calculator: transaction, payment processing, listing, regulatory and Offsite Ads fees taken out of your price, see your real net profit and margin per sale.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://priceyourmake.com/etsy-fee-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Etsy Fee Calculator: Every Fee, Your Real Profit & Margin Per Sale">
+<meta property="og:description" content="Free Etsy fee and profit calculator: transaction, payment processing, listing, regulatory and Offsite Ads fees taken out of your price.">
+<meta property="og:url" content="https://priceyourmake.com/etsy-fee-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Etsy Fee & Profit Calculator", "url": "https://priceyourmake.com/etsy-fee-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free Etsy fee and profit calculator: transaction, payment processing, listing, regulatory and Offsite Ads fees taken out of your price."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are Etsy fees charged on shipping as well?", "acceptedAnswer": {"@type": "Answer", "text": "Most Etsy fees are calculated on the total the buyer pays \u2014 item price plus shipping charged. That is Etsy’s published fee basis, and it is why the shipping figure belongs in the calculation, not beside it."}}, {"@type": "Question", "name": "Can I opt out of Offsite Ads?", "acceptedAnswer": {"@type": "Answer", "text": "Shops that made more than US$10,000 in the previous 12 months cannot opt out, and pay 15%. Shops below that threshold pay 12% and can opt out in settings. The toggle above shows what each order type is worth to you either way."}}, {"@type": "Question", "name": "Are the fee rates in this calculator current?", "acceptedAnswer": {"@type": "Answer", "text": "The defaults are Etsy’s published US rates as of December 2026, listed in the source note on this page. Rates vary by country and change over time; every figure is editable, and your Etsy payment account shows the rates that apply to your shop."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Etsy Fee &amp; Profit Calculator</h1>
+<p class="lede">Etsy takes its cut in at least four places, and one of them, Offsite Ads, only shows up on some orders. Put in a price and your costs; see every fee, and what is actually left.</p></div><img class="page-head-img" src="assets/img/market-stall.jpg" alt="Carved wooden rolling pins and bowls displayed at a market stall" width="1200" height="813" srcset="assets/img/market-stall.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter. The fee percentages start at the published defaults and can be changed in the fields below, so check them against your own shop before you rely on the result.</p>
+
+<!-- AD SLOT: etsy-fee-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example. Replace them with your own costs and rates; every figure on this page, including fee rates, is editable.</p>
+<div class="calc">
+<section class="panel" aria-label="Etsy fee inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="price">Item price ($)</label>
+<input type="number" inputmode="decimal" id="price" value="25" min="0" step="0.01">
+<label for="shipcharged">Shipping charged to the buyer ($)</label>
+<input type="number" inputmode="decimal" id="shipcharged" value="5" min="0" step="0.01">
+<label for="itemcost">Item cost: materials + your labour ($)</label>
+<input type="number" inputmode="decimal" id="itemcost" value="6" min="0" step="0.01">
+<label for="shipcost">Shipping you actually pay ($)</label>
+<input type="number" inputmode="decimal" id="shipcost" value="4.50" min="0" step="0.01">
+<label for="packcost">Packaging cost ($)</label>
+<input type="number" inputmode="decimal" id="packcost" value="0.50" min="0" step="0.01">
+
+<h3>Fee settings (defaults are Etsy's published US rates: edit to match your shop)</h3>
+<label for="transpct">Transaction fee (%)</label>
+<input type="number" inputmode="decimal" id="transpct" value="6.5" min="0" step="0.1">
+<label for="paypct">Payment processing (%)</label>
+<input type="number" inputmode="decimal" id="paypct" value="3" min="0" step="0.1">
+<label for="payfixed">Payment processing fixed fee ($)</label>
+<input type="number" inputmode="decimal" id="payfixed" value="0.25" min="0" step="0.01">
+<label for="listing">Listing fee ($ per item)</label>
+<input type="number" inputmode="decimal" id="listing" value="0.20" min="0" step="0.01">
+<label for="regpct">Regulatory operating fee (%: 0 in the US; applies in some countries, e.g. UK/FR/IT/ES/CA/TR)</label>
+<input type="number" inputmode="decimal" id="regpct" value="0" min="0" step="0.01">
+<label><input type="checkbox" id="offsite"> This order came from Offsite Ads</label>
+<label for="offsiterate">Offsite Ads fee (%: 15%, or 12% if your shop made under $10k in the past 12 months)</label>
+<select id="offsiterate"><option value="12" selected>12%</option><option value="15">15%</option></select>
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Etsy fee results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Buyer pays (price + shipping)</span><span class="val" id="r-gross">-</span></div>
+<div class="result-row"><span>Transaction fee</span><span class="val" id="r-trans">-</span></div>
+<div class="result-row"><span>Payment processing</span><span class="val" id="r-pay">-</span></div>
+<div class="result-row"><span>Listing fee</span><span class="val" id="r-listing">-</span></div>
+<div class="result-row"><span>Regulatory fee</span><span class="val" id="r-reg">-</span></div>
+<div class="result-row"><span>Offsite Ads fee</span><span class="val" id="r-offsite">-</span></div>
+<div class="result-row"><span>Total Etsy fees</span><span class="val" id="r-fees">-</span></div>
+<div class="result-row"><span>Your costs (item + shipping + packaging)</span><span class="val" id="r-costs">-</span></div>
+<div class="result-row total"><span>Net profit</span><span class="val" id="r-profit">-</span></div>
+<div class="result-row"><span>Profit margin (of what the buyer paid)</span><span class="val" id="r-margin">-</span></div>
+<div class="result-row"><span>Net profit if this order had NO Offsite Ads fee</span><span class="val" id="r-profitnoads">-</span></div>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+
+<h2>How Etsy fees work</h2>
+<div class="formula">Fees are charged on the total the buyer pays: item price + shipping charged.<br>
+Transaction 6.5% · Payment processing 3% + $0.25 (US) · Listing $0.20 per item · Regulatory fee where it applies · Offsite Ads 12% or 15% on orders that come from Etsy's ads.</div>
+<p>The detail sellers miss is the base: most Etsy fees apply to <strong>price plus shipping charged</strong>, not just the item price, so "free shipping" built into a higher price and shipping charged separately can produce different fee bills for the same money in your pocket. Payment processing rates and regulatory fees vary by country, which is why every figure here is editable: set them once from your own Etsy payment account page and save a note of them.</p>
+
+<p class="small"><strong>Fee sources:</strong> Etsy’s published fee policy and Help Centre, as of December 2026: transaction fee 6.5% of price + shipping; US payment processing 3% + $0.25; listing fee $0.20 per item; Offsite Ads 12% (shops under US$10,000 in the past 12 months) or 15%; regulatory operating fee applies in some countries and is 0% in the US. Rates change and vary by country, confirm against your own Etsy payment account.</p>
+<h2>Worked example</h2>
+<p>A $25 item with $5 shipping charged: the buyer pays $30. Transaction fee 6.5% = $1.95; payment processing 3% + $0.25 = $1.15; listing $0.20. Total fees <strong>$3.30</strong>. Against $6.00 item cost, $4.50 postage and $0.50 packaging, net profit is <strong>$15.70</strong>, a 52.3% margin. Now tick the Offsite Ads box on the same order at 12%: the fee jumps by $3.60 and profit falls to $12.10. Same product, same price, a quarter of the profit gone to an ad you didn't choose to run.</p>
+
+<h2>Common Etsy fee mistakes</h2>
+<h3>1. Costing fees on the item price only</h3>
+<p>Fees ride on shipping too. Price your shipping with the same care as your item.</p>
+<h3>2. Forgetting Offsite Ads exists until it bills you</h3>
+<p>Shops over $10,000 in annual sales cannot opt out, and the fee is 15%. If an Offsite Ads order loses money at your current price, this calculator will tell you. The fix is a higher price or a higher-value product, because the ads will keep coming.</p>
+<h3>3. Treating the listing fee as free</h3>
+<p>$0.20 sounds like nothing until a low-priced item renews through several listing cycles unsold. On a $5 item, two renewals are 8% of the price.</p>
+<h3>4. Using another country's fee figures</h3>
+<p>Payment processing and regulatory fees differ by where your shop is based. The defaults here are US rates; if you're in the UK, France, Italy, Spain, Canada or Türkiye, add your regulatory fee, and check your dashboard for your processing rate.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>Why are Etsy fees charged on shipping as well?</h3><p>Most Etsy fees are calculated on the total the buyer pays, item price plus shipping charged. That is Etsy’s published fee basis, and it is why the shipping figure belongs in the calculation, not beside it.</p><h3>Can I opt out of Offsite Ads?</h3><p>Shops that made more than US$10,000 in the previous 12 months cannot opt out, and pay 15%. Shops below that threshold pay 12% and can opt out in settings. The toggle above shows what each order type is worth to you either way.</p><h3>Are the fee rates in this calculator current?</h3><p>The defaults are Etsy’s published US rates as of December 2026, listed in the source note on this page. Rates vary by country and change over time; every figure is editable, and your Etsy payment account shows the rates that apply to your shop.</p></section>
+<div class="note"><strong>Pricing something to sell on Etsy?</strong> Work out the price first with the <a href="cake-pricing-calculator.html">Cake Pricing Calculator</a>, <a href="candle-cost-calculator.html">Candle Cost Calculator</a> or <a href="3d-print-cost-calculator.html">3D Print Cost Calculator</a>, each has Etsy presets built in, then verify it here, fee by fee.</div>
+<p class="small">Last updated: December 2026. Fees checked against Etsy’s published fee policy, December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent or stored. Fee defaults are Etsy's published US rates at time of writing and are fully editable, your Etsy payment account is the source of truth for your shop. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent or stored.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function recalc() {
+  const price = num('price'), shipcharged = num('shipcharged'),
+        itemcost = num('itemcost'), shipcost = num('shipcost'), packcost = num('packcost'),
+        transpct = num('transpct') / 100, paypct = num('paypct') / 100, payfixed = num('payfixed'),
+        listing = num('listing'), regpct = num('regpct') / 100,
+        offsiteOn = document.getElementById('offsite').checked,
+        offsiterate = num('offsiterate') / 100;
+  const gross = price + shipcharged;
+  const trans = gross * transpct;
+  const pay = gross * paypct + payfixed;
+  const reg = gross * regpct;
+  const offsite = offsiteOn ? gross * offsiterate : 0;
+  const fees = trans + pay + listing + reg + offsite;
+  const costs = itemcost + shipcost + packcost;
+  const profit = gross - fees - costs;
+  const profitNoAds = gross - (fees - offsite) - costs;
+  setMoney('r-gross', gross);
+  setMoney('r-trans', trans);
+  setMoney('r-pay', pay);
+  setMoney('r-listing', listing);
+  setMoney('r-reg', reg);
+  setMoney('r-offsite', offsite);
+  setMoney('r-fees', fees);
+  setMoney('r-costs', costs);
+  setMoney('r-profit', profit);
+  setText('r-margin', gross > 0 ? (profit / gross * 100).toFixed(1) + '%' : '-');
+  setMoney('r-profitnoads', profitNoAds);
+  const warn = document.getElementById('warn');
+  if (offsiteOn && profit < 0 && profitNoAds >= 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'Warning: this order LOSES money because of the Offsite Ads fee. Without it you would have made ' + fmt(profitNoAds) + '. At this price, every Offsite Ads order costs you money. Raise the price or raise the item value.';
+  } else if (profit < 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'Warning: this order loses money even before any Offsite Ads fee. The price does not cover your costs plus Etsy fees.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+</body>
+</html>

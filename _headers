@@ -1,0 +1,11 @@
+# Cloudflare Pages headers: applied automatically on deploy.
+# Note: when AdSense is added after launch, Content-Security-Policy must be
+# updated to allow Google's ad domains, or ads will not render.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'
+
+/assets/*
+  Cache-Control: public, max-age=604800

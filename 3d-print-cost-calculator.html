@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Print Cost Calculator: True Cost Per Part &amp; Fee-Proof Selling Price</title>
+<meta name="description" content="Free 3D print cost calculator: filament or resin, print hours, electricity, machine wear, failed prints and post-processing labour, true cost per part and a selling price that survives fees.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://priceyourmake.com/3d-print-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D Print Cost Calculator: True Cost Per Part & Fee-Proof Selling Price">
+<meta property="og:description" content="Free 3D print cost calculator: filament or resin, print hours, electricity, machine wear, failed prints and post-processing labour.">
+<meta property="og:url" content="https://priceyourmake.com/3d-print-cost-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "3D Print Cost Calculator", "url": "https://priceyourmake.com/3d-print-cost-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free 3D print cost calculator: filament or resin, print hours, electricity, machine wear, failed prints and post-processing labour."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What failure rate should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "Your actual rate from the last month of printing is the only correct figure. If you have not tracked it, 10% for FDM and 15% for resin are reasonable starting points \u2014 then measure and update it."}}, {"@type": "Question", "name": "Do I enter grams or millilitres?", "acceptedAnswer": {"@type": "Answer", "text": "Use the unit your material is sold and measured in: grams for filament, millilitres for resin. The spool or bottle size must be in the same unit as the amount used per part."}}, {"@type": "Question", "name": "Why is electricity so small compared with machine wear?", "acceptedAnswer": {"@type": "Answer", "text": "A typical FDM printer draws about 150 W, so five hours uses under one kilowatt-hour. Wear is different: nozzles, build plates, FEP film and the printer itself are consumed in proportion to hours run, and replacing them costs far more than the power."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>3D Print Cost Calculator</h1>
+<p class="lede">Your slicer tells you the plastic costs $2. It doesn't tell you about five hours of machine time, the failed print before it, or your twenty minutes of support removal. This calculator counts all of it.</p></div><img class="page-head-img pos-top" src="assets/img/resin-craft.jpg" alt="Resin being poured into a silicone mould" width="1067" height="1600" srcset="assets/img/resin-craft.jpg 1067w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
+<!-- AD SLOT: 3d-print-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example. Replace them with your own costs and rates; every figure on this page, including fee rates, is editable.</p>
+<div class="calc">
+<section class="panel" aria-label="3D print cost inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="used">Material used per part: filament in grams, resin in ml (include supports &amp; purge)</label>
+<input type="number" inputmode="decimal" id="used" value="100" min="0" step="1">
+<label for="spoolprice">Spool / bottle price ($)</label>
+<input type="number" inputmode="decimal" id="spoolprice" value="25" min="0" step="0.01">
+<label for="spoolsize">Spool / bottle size (g or ml)</label>
+<input type="number" inputmode="decimal" id="spoolsize" value="1000" min="1" step="1">
+<label for="hours">Print hours per part (batch time ÷ parts on the plate)</label>
+<input type="number" inputmode="decimal" id="hours" value="5" min="0" step="0.1">
+<label for="watts">Printer power draw (watts: ~150 FDM, ~50 resin)</label>
+<input type="number" inputmode="decimal" id="watts" value="150" min="0" step="5">
+<label for="kwh">Electricity price ($ per kWh)</label>
+<input type="number" inputmode="decimal" id="kwh" value="0.30" min="0" step="0.01">
+<label for="wear">Machine wear &amp; depreciation ($ per print hour: nozzles, FEP, build plate, the printer itself)</label>
+<input type="number" inputmode="decimal" id="wear" value="0.50" min="0" step="0.05">
+<label for="failure">Failure rate (%)</label>
+<input type="number" inputmode="decimal" id="failure" value="10" min="0" max="100" step="1">
+<label for="postmin">Post-processing minutes per part (support removal, washing, curing, sanding, packing prep)</label>
+<input type="number" inputmode="decimal" id="postmin" value="20" min="0" step="1">
+<label for="rate">Your hourly rate ($)</label>
+<input type="number" inputmode="decimal" id="rate" value="25" min="0" step="0.5">
+<label for="pack">Packaging per part ($)</label>
+<input type="number" inputmode="decimal" id="pack" value="1.40" min="0" step="0.01">
+<label for="margin">Target profit margin (% of the selling price)</label>
+<input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
+<details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
+<label for="feepct">Selling fee (% of price: e.g. 9.5 for Etsy, 0 for direct)</label>
+<input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
+<label for="fixedfee">Fixed fee per order ($)</label>
+<input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
+</details>
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="3D print cost results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Material cost</span><span class="val" id="r-material">-</span></div>
+<div class="result-row"><span>Electricity</span><span class="val" id="r-elec">-</span></div>
+<div class="result-row"><span>Machine wear</span><span class="val" id="r-wear">-</span></div>
+<div class="result-row"><span>Failure buffer</span><span class="val" id="r-failure">-</span></div>
+<div class="result-row"><span>Post-processing labour</span><span class="val" id="r-labour">-</span></div>
+<div class="result-row total"><span>True cost per part</span><span class="val" id="r-cost">-</span></div>
+<div class="result-row"><span>Selling price (fees &amp; margin built in)</span><span class="val" id="r-price">-</span></div>
+<div class="result-row"><span>Profit per part</span><span class="val" id="r-profit">-</span></div>
+<p class="small">The failure buffer spreads the cost of failed prints across the good ones: it is failure % applied to material + electricity + machine wear, the costs a failed print has already burned by the time it fails.</p>
+<div class="bb" id="bb" hidden>
+<p class="bb-title">Where the price goes</p>
+<div class="bb-bar" role="img" aria-label="Bar showing how the price splits between its components"><div class="bb-seg bb-s1" id="bb-seg1"></div><div class="bb-seg bb-s2" id="bb-seg2"></div><div class="bb-seg bb-s3" id="bb-seg3"></div><div class="bb-seg bb-s4" id="bb-seg4"></div><div class="bb-seg bb-s5" id="bb-seg5"></div><div class="bb-seg bb-s6" id="bb-seg6"></div></div>
+<ul class="bb-legend"><li id="bb-leg1"><span class="bb-dot bb-s1"></span><span id="bb-lab1"></span></li><li id="bb-leg2"><span class="bb-dot bb-s2"></span><span id="bb-lab2"></span></li><li id="bb-leg3"><span class="bb-dot bb-s3"></span><span id="bb-lab3"></span></li><li id="bb-leg4"><span class="bb-dot bb-s4"></span><span id="bb-lab4"></span></li><li id="bb-leg5"><span class="bb-dot bb-s5"></span><span id="bb-lab5"></span></li><li id="bb-leg6"><span class="bb-dot bb-s6"></span><span id="bb-lab6"></span></li></ul>
+</div>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+
+<h2>How the 3D print cost formula works</h2>
+<div class="formula">Material = (material used ÷ spool size) × spool price<br>
+Electricity = (watts ÷ 1000) × print hours × price per kWh<br>
+Failure buffer = failure % × (material + electricity + machine wear)<br>
+True cost = material + electricity + machine wear + failure buffer + post-processing labour + packaging<br>
+Selling price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div>
+<p>A print has four cost pillars, and the slicer only shows you one of them. Material is the visible one. Machine time is the quiet one: electricity is small, but wear is real, nozzles, FEP film, build plates and eventually the printer itself are consumed by the hour. Failure is the one most often left out: at a 10% failure rate, one print in ten is pure cost, and the nine good ones have to carry it. Labour is the one sellers most often give away: twenty minutes of support removal, washing, curing and packing is skilled time, priced here at your rate like any other job.</p>
+
+<h2>Worked example</h2>
+<p>A 100 g PLA part from a $25/kg spool: material $2.50. Five print hours at 150 W and $0.30/kWh: $0.23 electricity, plus machine wear at $0.50/hour = $2.50. Failure buffer at 10% of ($2.50 + $0.23 + $2.50) = $0.52. Twenty minutes of post-processing at $25/hour = $8.33, packaging $1.40. <strong>True cost: $15.48</strong>, for a part whose plastic costs two dollars fifty. Sold on Etsy at a 30% margin with fees built in: <strong>$26.33</strong>.</p>
+
+<h2>Common 3D print pricing mistakes</h2>
+<h3>1. Pricing from the slicer's material figure</h3>
+<p>The slicer prices plastic. It does not price the five hours your printer couldn't print anything else, or your evening with a flush cutter. See the worked example: material was 16% of the true cost.</p>
+<h3>2. Pretending failures don't happen</h3>
+<p>Warping, bed adhesion, support failure mid-print. If you don't load a failure buffer, your good prints are subsidising your failed ones, set the % to what your last month actually looked like (10% FDM and 15% resin are common starting points).</p>
+<h3>3. Forgetting resin consumables</h3>
+<p>Resin sellers: gloves, IPA, paper towel and FEP wear are real per-print costs. Add them into packaging or raise the wear rate, just don't leave them at zero.</p>
+<h3>4. Quoting per part from a full plate</h3>
+<p>Batch printing divides machine time beautifully, but only enter the per-part hours and material, or you'll charge eight customers for the same plate.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>What failure rate should I enter?</h3><p>Your actual rate from the last month of printing is the only correct figure. If you have not tracked it, 10% for FDM and 15% for resin are reasonable starting points, then measure and update it.</p><h3>Do I enter grams or millilitres?</h3><p>Use the unit your material is sold and measured in: grams for filament, millilitres for resin. The spool or bottle size must be in the same unit as the amount used per part.</p><h3>Why is electricity so small compared with machine wear?</h3><p>A typical FDM printer draws about 150 W, so five hours uses under one kilowatt-hour. Wear is different: nozzles, build plates, FEP film and the printer itself are consumed in proportion to hours run, and replacing them costs far more than the power.</p></section>
+<div class="note"><strong>Selling prints on Etsy?</strong> Cross-check the selling price in the <a href="etsy-fee-calculator.html">Etsy Fee &amp; Profit Calculator</a>, especially with Offsite Ads switched on. Costing food or craft products too? See the <a href="cake-pricing-calculator.html">Cake Pricing Calculator</a>.</div>
+<p class="small">Last updated: December 2026. Fee defaults checked against Etsy’s published policy, December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent or stored. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent or stored.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function recalc() {
+  const used = num('used'), spoolprice = num('spoolprice'), spoolsize = Math.max(num('spoolsize'), 1),
+        hours = num('hours'), watts = num('watts'), kwh = num('kwh'), wear = num('wear'),
+        failure = num('failure') / 100, postmin = num('postmin'), rate = num('rate'),
+        pack = num('pack'), margin = num('margin') / 100, feepct = num('feepct') / 100,
+        fixedfee = num('fixedfee');
+  const material = used / spoolsize * spoolprice;
+  const elec = watts / 1000 * hours * kwh;
+  const wearCost = hours * wear;
+  const failureCost = failure * (material + elec + wearCost);
+  const labour = postmin / 60 * rate;
+  const cost = material + elec + wearCost + failureCost + labour + pack;
+  const denom = 1 - margin - feepct;
+  const price = denom > 0 ? (cost + fixedfee) / denom : NaN;
+  const fees = isFinite(price) ? price * feepct + fixedfee : NaN;
+  const profit = isFinite(price) ? price - cost - fees : NaN;
+  setMoney('r-material', material);
+  setMoney('r-elec', elec);
+  setMoney('r-wear', wearCost);
+  setMoney('r-failure', failureCost);
+  setMoney('r-labour', labour);
+  setMoney('r-cost', cost);
+  setMoney('r-price', price);
+  setMoney('r-profit', profit);
+  const warn = document.getElementById('warn');
+  if (denom <= 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'Target margin plus selling fees add up to 100% or more, so no price can deliver that margin. Lower the margin or the fee %.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+<script>
+(function () {
+  function v(id) { var e = document.getElementById(id); if (!e) return NaN; var n = parseFloat(String(e.textContent).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? NaN : n; }
+  function i(id) { var e = document.getElementById(id); var n = parseFloat(e && e.value); return isNaN(n) ? 0 : n; }
+  var SEGS = [['Material', function () { return v('r-material'); }], ['Machine time, power and failures', function () { return v('r-elec') + v('r-wear') + v('r-failure'); }], ['Your labour', function () { return v('r-labour'); }], ['Packaging', function () { return v('r-cost') - v('r-material') - v('r-elec') - v('r-wear') - v('r-failure') - v('r-labour'); }], ['Selling fees', function () { return v('r-price') - v('r-cost') - v('r-profit'); }], ['Profit', function () { return v('r-profit'); }]];
+  var TOTAL = function () { return v('r-price'); };
+  function render() {
+    try {
+      var box = document.getElementById('bb'); if (!box) return;
+      var total = TOTAL();
+      var parts = SEGS.map(function (s) { var p = s[1](); return isNaN(p) ? 0 : Math.max(0, p); });
+      var sum = parts.reduce(function (a, b) { return a + b; }, 0);
+      if (!(total > 0) || !(sum > 0)) { box.hidden = true; return; }
+      box.hidden = false;
+      parts.forEach(function (p, k) {
+        var seg = document.getElementById('bb-seg' + (k + 1));
+        var leg = document.getElementById('bb-leg' + (k + 1));
+        var lab = document.getElementById('bb-lab' + (k + 1));
+        var pct = Math.round((p / sum) * 100);
+        if (seg) { seg.style.width = (p / sum * 100) + '%'; seg.style.display = p > 0 ? '' : 'none'; }
+        if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
+        if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
+      });
+    } catch (e) { }
+  }
+  if (document.addEventListener) { document.addEventListener('input', render); document.addEventListener('change', render); }
+  render();
+})();
+</script>
+</body>
+</html>

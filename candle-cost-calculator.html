@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candle Cost Calculator: Cost Per Candle, Retail &amp; Wholesale Price</title>
+<meta name="description" content="Free candle cost calculator: wax, fragrance load, wick, vessel, label and labour in; true cost per candle plus retail and wholesale prices out.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://priceyourmake.com/candle-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Candle Cost Calculator: Cost Per Candle, Retail & Wholesale Price">
+<meta property="og:description" content="Free candle cost calculator: wax, fragrance load, wick, vessel, label and labour in; true cost per candle plus retail and wholesale prices out.">
+<meta property="og:url" content="https://priceyourmake.com/candle-cost-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Candle Cost Calculator", "url": "https://priceyourmake.com/candle-cost-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free candle cost calculator: wax, fragrance load, wick, vessel, label and labour in; true cost per candle plus retail and wholesale prices out."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What markup do candle makers usually apply?", "acceptedAnswer": {"@type": "Answer", "text": "Retail prices at 2 to 4 times true cost are common practice, with wholesale at half of retail. The right multiple is the one that keeps wholesale above your cost \u2014 check both figures above before settling on a multiple."}}, {"@type": "Question", "name": "Why does the fragrance load change the cost so much?", "acceptedAnswer": {"@type": "Answer", "text": "Fragrance oil is usually the most expensive ingredient per gram. At a 10% load a 200 g candle carries 20 g of oil; at 6% it carries 12 g. Pricing both candles the same means the stronger candle is subsidised by the weaker one."}}, {"@type": "Question", "name": "Should wholesale always be 50% of retail?", "acceptedAnswer": {"@type": "Answer", "text": "Half of retail is the standard expectation for boutique wholesale in this category. It is a convention, not a rule \u2014 but if you set retail without checking the wholesale figure, the convention decides your margin for you."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Candle Cost Calculator</h1>
+<p class="lede">What does one candle actually cost you? Add up wax, fragrance at your real load, vessel, labour and overhead, then set a retail price by markup and see the wholesale price a shop will expect.</p></div><img class="page-head-img" src="assets/img/candle-making.jpg" alt="Pouring melted wax into jar candles on a wooden table" width="1200" height="800" srcset="assets/img/candle-making.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
+<!-- AD SLOT: candle-cost-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example. Replace them with your own costs and rates; every figure on this page, including fee rates, is editable.</p>
+<div class="calc">
+<section class="panel" aria-label="Candle cost inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="waxg">Wax per candle (grams)</label>
+<input type="number" inputmode="decimal" id="waxg" value="200" min="0" step="1">
+<label for="waxprice">Wax price ($ per kg)</label>
+<input type="number" inputmode="decimal" id="waxprice" value="30" min="0" step="0.01">
+<label for="load">Fragrance load (% of wax weight)</label>
+<input type="number" inputmode="decimal" id="load" value="8" min="0" max="100" step="0.5">
+<label for="fragprice">Fragrance oil price ($ per kg)</label>
+<input type="number" inputmode="decimal" id="fragprice" value="80" min="0" step="0.01">
+<label for="wick">Wick &amp; sticker, per candle ($)</label>
+<input type="number" inputmode="decimal" id="wick" value="0.15" min="0" step="0.01">
+<label for="vessel">Vessel / jar &amp; lid, per candle ($)</label>
+<input type="number" inputmode="decimal" id="vessel" value="1.50" min="0" step="0.01">
+<label for="label">Label, per candle ($)</label>
+<input type="number" inputmode="decimal" id="label" value="0.10" min="0" step="0.01">
+<label for="pack">Other packaging, per candle ($)</label>
+<input type="number" inputmode="decimal" id="pack" value="0.40" min="0" step="0.01">
+<label for="waste">Waste &amp; testers (% of material cost)</label>
+<input type="number" inputmode="decimal" id="waste" value="5" min="0" max="100" step="0.5">
+<label for="minutes">Hands-on minutes per candle (pouring, finishing, packing: batch time ÷ candles)</label>
+<input type="number" inputmode="decimal" id="minutes" value="10" min="0" step="1">
+<label for="rate">Your hourly rate ($)</label>
+<input type="number" inputmode="decimal" id="rate" value="25" min="0" step="0.5">
+<label for="overhead">Overhead per candle: power, equipment, stall/software share ($)</label>
+<input type="number" inputmode="decimal" id="overhead" value="0.50" min="0" step="0.01">
+<label for="markup">Retail markup multiple (× cost)</label>
+<input type="number" inputmode="decimal" id="markup" value="3" min="1" step="0.25">
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Candle cost results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Wax cost</span><span class="val" id="r-wax">-</span></div>
+<div class="result-row"><span>Fragrance cost (<span id="r-fragg">-</span> g)</span><span class="val" id="r-frag">-</span></div>
+<div class="result-row"><span>Materials incl. waste</span><span class="val" id="r-materials">-</span></div>
+<div class="result-row"><span>Labour</span><span class="val" id="r-labour">-</span></div>
+<div class="result-row total"><span>True cost per candle</span><span class="val" id="r-cost">-</span></div>
+<div class="result-row"><span>Suggested retail price</span><span class="val" id="r-retail">-</span></div>
+<div class="result-row"><span>Wholesale price (50% of retail)</span><span class="val" id="r-wholesale">-</span></div>
+<div class="result-row"><span>Profit per candle at retail</span><span class="val" id="r-profit">-</span></div>
+<div class="result-row"><span>Margin at retail</span><span class="val" id="r-margin">-</span></div>
+<p class="small">Wholesale at half of retail is the standard boutique expectation. If your wholesale price is below your true cost, the retail price, not the wholesale discount, is the problem.</p>
+<div class="bb" id="bb" hidden>
+<p class="bb-title">Where the price goes</p>
+<div class="bb-bar" role="img" aria-label="Bar showing how the price splits between its components"><div class="bb-seg bb-s1" id="bb-seg1"></div><div class="bb-seg bb-s2" id="bb-seg2"></div><div class="bb-seg bb-s3" id="bb-seg3"></div><div class="bb-seg bb-s4" id="bb-seg4"></div><div class="bb-seg bb-s5" id="bb-seg5"></div><div class="bb-seg bb-s6" id="bb-seg6"></div></div>
+<ul class="bb-legend"><li id="bb-leg1"><span class="bb-dot bb-s1"></span><span id="bb-lab1"></span></li><li id="bb-leg2"><span class="bb-dot bb-s2"></span><span id="bb-lab2"></span></li><li id="bb-leg3"><span class="bb-dot bb-s3"></span><span id="bb-lab3"></span></li><li id="bb-leg4"><span class="bb-dot bb-s4"></span><span id="bb-lab4"></span></li><li id="bb-leg5"><span class="bb-dot bb-s5"></span><span id="bb-lab5"></span></li><li id="bb-leg6"><span class="bb-dot bb-s6"></span><span id="bb-lab6"></span></li></ul>
+</div>
+</section>
+</div>
+
+<h2>How the candle cost formula works</h2>
+<div class="formula">Fragrance per candle = wax grams × fragrance load %<br>
+Materials = wax + fragrance + wick + vessel + label + packaging, plus waste %<br>
+True cost = materials + (minutes ÷ 60 × hourly rate) + overhead<br>
+Retail = true cost × markup multiple &nbsp;·&nbsp; Wholesale = retail × 50%</div>
+<p>Fragrance is costed from <em>your</em> load percentage, not an average: a 10% load candle costs meaningfully more than a 6% one, and pricing them the same quietly transfers money from you to your strongest-scented product. For reference, common container soy waxes such as soy wax 464 are typically run at a 6–10% load, with many makers settling at 8%, the example above uses 8% for that reason. Labour is entered per candle, take your batch time (melting, pouring, finishing, packing) and divide by the candles the batch makes.</p>
+
+<h2>Worked example</h2>
+<p>A 200 g candle: wax at $30/kg costs $6.00. At an 8% fragrance load that's 16 g of fragrance oil at $80/kg = $1.28. Wick $0.15, vessel $1.50, label $0.10, packaging $0.40, materials $9.43, plus 5% waste = $9.90. Ten minutes of labour at $25/hour adds $4.17, overhead $0.50. <strong>True cost: $14.57.</strong> At a 3× markup, retail is <strong>$43.70</strong> and wholesale <strong>$21.85</strong>, still above cost, so both channels work.</p>
+
+<h2>Common candle pricing mistakes</h2>
+<h3>1. Pricing the wax and forgetting the vessel</h3>
+<p>For most container candles the jar, lid and label together cost more than the wax inside them. Cost every component, per candle.</p>
+<h3>2. One price for every fragrance load</h3>
+<p>Cost each scent at its actual load and its actual oil price, premium oils at high loads are your most expensive candles whether you price them that way or not.</p>
+<h3>3. Discovering wholesale at your first market</h3>
+<p>A boutique asking for 50% off retail is normal, not cheeky. If that number is under your cost, you learn it here, at your desk, instead of in front of a buyer.</p>
+<h3>4. Not counting testers and failed pours</h3>
+<p>Wick testing is a real production cost. The waste % line exists for exactly that; 5% is a gentle starting point.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>What markup do candle makers usually apply?</h3><p>Retail prices at 2 to 4 times true cost are common practice, with wholesale at half of retail. The right multiple is the one that keeps wholesale above your cost, check both figures above before settling on a multiple.</p><h3>Why does the fragrance load change the cost so much?</h3><p>Fragrance oil is usually the most expensive ingredient per gram. At a 10% load a 200 g candle carries 20 g of oil; at 6% it carries 12 g. Pricing both candles the same means the stronger candle is subsidised by the weaker one.</p><h3>Should wholesale always be 50% of retail?</h3><p>Half of retail is the standard expectation for boutique wholesale in this category. It is a convention, not a rule, but if you set retail without checking the wholesale figure, the convention decides your margin for you.</p></section>
+<div class="note"><strong>Also making soap?</strong> The <a href="soap-cost-calculator.html">Soap Cost Calculator</a> works the same way, batch by batch. Selling candles on Etsy? Check the retail price against real fees in the <a href="etsy-fee-calculator.html">Etsy Fee &amp; Profit Calculator</a>.</div>
+<p class="small">Last updated: December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent or stored. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent or stored.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function recalc() {
+  const waxg = num('waxg'), waxprice = num('waxprice'), load = num('load') / 100,
+        fragprice = num('fragprice'), wick = num('wick'), vessel = num('vessel'),
+        label = num('label'), pack = num('pack'), waste = num('waste') / 100,
+        minutes = num('minutes'), rate = num('rate'), overhead = num('overhead'),
+        markup = num('markup');
+  const waxCost = waxg / 1000 * waxprice;
+  const fragG = waxg * load;
+  const fragCost = fragG / 1000 * fragprice;
+  const materialsRaw = waxCost + fragCost + wick + vessel + label + pack;
+  const materials = materialsRaw * (1 + waste);
+  const labour = minutes / 60 * rate;
+  const cost = materials + labour + overhead;
+  const retail = cost * markup;
+  const wholesale = retail * 0.5;
+  const profit = retail - cost;
+  setMoney('r-wax', waxCost);
+  setText('r-fragg', fragG.toLocaleString('en-US', { maximumFractionDigits: 1 }));
+  setMoney('r-frag', fragCost);
+  setMoney('r-materials', materials);
+  setMoney('r-labour', labour);
+  setMoney('r-cost', cost);
+  setMoney('r-retail', retail);
+  setMoney('r-wholesale', wholesale);
+  setMoney('r-profit', profit);
+  setText('r-margin', retail > 0 ? (profit / retail * 100).toFixed(1) + '%' : '-');
+}
+initCalculator(recalc);
+</script>
+<script>
+(function () {
+  function v(id) { var e = document.getElementById(id); if (!e) return NaN; var n = parseFloat(String(e.textContent).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? NaN : n; }
+  function i(id) { var e = document.getElementById(id); var n = parseFloat(e && e.value); return isNaN(n) ? 0 : n; }
+  var SEGS = [['Materials incl. waste', function () { return v('r-materials'); }], ['Your labour', function () { return v('r-labour'); }], ['Overhead', function () { return v('r-cost') - v('r-materials') - v('r-labour'); }], ['Profit', function () { return v('r-profit'); }]];
+  var TOTAL = function () { return v('r-retail'); };
+  function render() {
+    try {
+      var box = document.getElementById('bb'); if (!box) return;
+      var total = TOTAL();
+      var parts = SEGS.map(function (s) { var p = s[1](); return isNaN(p) ? 0 : Math.max(0, p); });
+      var sum = parts.reduce(function (a, b) { return a + b; }, 0);
+      if (!(total > 0) || !(sum > 0)) { box.hidden = true; return; }
+      box.hidden = false;
+      parts.forEach(function (p, k) {
+        var seg = document.getElementById('bb-seg' + (k + 1));
+        var leg = document.getElementById('bb-leg' + (k + 1));
+        var lab = document.getElementById('bb-lab' + (k + 1));
+        var pct = Math.round((p / sum) * 100);
+        if (seg) { seg.style.width = (p / sum * 100) + '%'; seg.style.display = p > 0 ? '' : 'none'; }
+        if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
+        if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
+      });
+    } catch (e) { }
+  }
+  if (document.addEventListener) { document.addEventListener('input', render); document.addEventListener('change', render); }
+  render();
+})();
+</script>
+</body>
+</html>
