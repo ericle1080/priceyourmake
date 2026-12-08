@@ -2,7 +2,7 @@
 // network calls, cookies or storage in any calculator on this site.
 let currencySymbol = '$';
 function fmt(n) {
-  if (!isFinite(n)) return '—';
+  if (!isFinite(n)) return '-';
   // Round half-up to cents with a tiny epsilon: raw float arithmetic stores
   // e.g. 0.225 as 0.22499999…, which would otherwise display as $0.22.
   const r = Math.round((n + Math.sign(n) * 1e-6) * 100) / 100;
@@ -24,8 +24,21 @@ function initCalculator(recalc) {
     el.addEventListener('change', recalc);
   });
   const cur = document.getElementById('currency');
-  if (cur) {
-    cur.addEventListener('change', function () { currencySymbol = cur.value; recalc(); });
+  // Currency labels follow the selected currency: label text captured once
+  // with its original symbol, then re-rendered with the current symbol.
+  const labelOriginals = [];
+  document.querySelectorAll('label').forEach(function (lab) {
+    labelOriginals.push([lab, lab.textContent]);
+  });
+  function updateCurrencyLabels() {
+    labelOriginals.forEach(function (pair) {
+      pair[0].textContent = pair[1].replace(/[$£€]/g, currencySymbol);
+    });
   }
+  if (cur) {
+    currencySymbol = cur.value;
+    cur.addEventListener('change', function () { currencySymbol = cur.value; updateCurrencyLabels(); recalc(); });
+  }
+  updateCurrencyLabels();
   recalc();
 }
