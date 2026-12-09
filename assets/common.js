@@ -1,5 +1,7 @@
 // PriceYourMake: shared helpers. No data leaves the browser; there are no
-// network calls, cookies or storage in any calculator on this site.
+// network calls or cookies in any calculator on this site. The one storage
+// use is the Product Pricing page's saved products, kept in the visitor's
+// own browser local storage on their device only.
 let currencySymbol = '$';
 function fmt(n) {
   if (!isFinite(n)) return '-';
