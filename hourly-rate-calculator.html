@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hourly Rate Calculator for Makers: What to Charge Per Hour</title>
+<meta name="description" content="Free hourly rate calculator for makers who sell: income goal, annual overhead, weeks worked and billable share in; the hourly rate, day rate and the gap from the rate you charge now.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css?v=20261209-1">
+<link rel="canonical" href="https://priceyourmake.com/hourly-rate-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hourly Rate Calculator for Makers: What to Charge Per Hour">
+<meta property="og:description" content="Free hourly rate calculator: work out the rate your income goal and overhead actually need, and the gap from the rate you charge now.">
+<meta property="og:url" content="https://priceyourmake.com/hourly-rate-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hourly Rate Calculator", "url": "https://priceyourmake.com/hourly-rate-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free hourly rate calculator for makers who sell: income goal, annual overhead, weeks worked and billable share in; the hourly rate, day rate and the gap from the rate you charge now."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out an hourly rate for handmade work?", "acceptedAnswer": {"@type": "Answer", "text": "Add the income you want for the year to your annual overhead, divide by the hours you can actually bill (weeks worked, times hours per week, times the share of those hours spent making saleable work), then divide by one minus your profit buffer. Most makers who guess a rate skip the billable share step, which is why the guessed rate is usually about a third too low."}}, {"@type": "Question", "name": "What is a billable hour for a maker?", "acceptedAnswer": {"@type": "Answer", "text": "An hour spent making, finishing or packing work that is sold. Listing, photographing, messaging customers, bookkeeping and market travel are real work, but no customer pays for them directly, so they are covered by loading their cost onto the billable hours."}}, {"@type": "Question", "name": "Should my hourly rate include tax and superannuation?", "acceptedAnswer": {"@type": "Answer", "text": "Set the income goal as the amount you need before your own tax arrangements, and talk to an accountant about tax and retirement contributions for your situation. This calculator sets the rate your prices need to carry; it is not tax advice."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Hourly Rate Calculator</h1>
+<p class="lede">Every other calculator on this site asks for your hourly rate, and most makers type in a guess. This tool works the rate out properly: the income you want, plus your overhead, spread over only the hours you can actually bill, with a buffer for the weeks nothing sells.</p></div></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
+<!-- AD SLOT: hourly-rate-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example: a maker who wants $30,000 a year from the work, carries $6,000 of overhead, works 25 hours a week for 48 weeks, and can bill 70% of those hours. Replace them with your own.</p>
+<div class="calc">
+<section class="panel" aria-label="Hourly rate inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="income">Income you want from the work in a year, before your own tax ($)</label>
+<input type="number" inputmode="decimal" id="income" value="30000" min="0" step="100">
+<label for="overhead">Annual overhead the rate must also cover: fees, insurance, tools, stall and site costs ($)</label>
+<input type="number" inputmode="decimal" id="overhead" value="6000" min="0" step="100">
+<label for="weeks">Weeks worked per year</label>
+<input type="number" inputmode="decimal" id="weeks" value="48" min="1" max="52" step="1">
+<label for="hours">Hours worked per week</label>
+<input type="number" inputmode="decimal" id="hours" value="25" min="0" step="1">
+<label for="billable">Share of those hours that is billable making time (%)</label>
+<input type="number" inputmode="decimal" id="billable" value="70" min="1" max="100" step="1">
+<label for="buffer">Profit buffer for quiet weeks, remakes and price rises in materials (%)</label>
+<input type="number" inputmode="decimal" id="buffer" value="10" min="0" max="90" step="1">
+<label for="current">The hourly rate you charge now, to check the gap ($)</label>
+<input type="number" inputmode="decimal" id="current" value="25" min="0" step="0.01">
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Hourly rate results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row total"><span>Hourly rate to charge</span><span class="val" id="r-rate">-</span></div>
+<div class="result-row"><span>Billable hours per year</span><span class="val" id="r-billable">-</span></div>
+<div class="result-row"><span>Labour component per billable hour</span><span class="val" id="r-labour">-</span></div>
+<div class="result-row"><span>Overhead component per billable hour</span><span class="val" id="r-overhead">-</span></div>
+<div class="result-row"><span>Day rate (one fifth of your working week)</span><span class="val" id="r-day">-</span></div>
+<div class="result-row"><span>Annual revenue the rate needs to bring in</span><span class="val" id="r-revenue">-</span></div>
+<div class="result-row"><span>Income at the rate you charge now, after overhead</span><span class="val" id="r-currentincome">-</span></div>
+<div class="result-row"><span>Gap to your income goal at that rate</span><span class="val" id="r-gap">-</span></div>
+<p class="small">Use the hourly rate in the trade calculators on this site. If the gap line is large, the problem is the rate, not your speed.</p>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+
+<h2>How the hourly rate formula works</h2>
+<div class="formula">Billable hours = weeks worked × hours per week × billable share<br>
+Hourly rate = (income goal + annual overhead) ÷ billable hours ÷ (1 − profit buffer)<br>
+Income at your current rate = (current rate × billable hours) − annual overhead</div>
+<p>The step most guessed rates miss is the billable share. A maker who works 25 hours a week and bills all 25 in the maths has priced the listing, photography, messages and bookkeeping at zero. At a realistic 70% billable share, the same income has to be earned in 17.5 hours a week, so the rate rises by more than 40%. That is not padding. It is the admin hours being paid by someone, and if the rate does not pay them, you do.</p>
+
+<h2>Worked example</h2>
+<p>Income goal $30,000, overhead $6,000, 48 weeks at 25 hours, 70% billable. Billable hours are 48 × 25 × 0.70 = <strong>840 hours</strong>. Labour is 30,000 ÷ 840 = <strong>$35.71 an hour</strong> and overhead is 6,000 ÷ 840 = <strong>$7.14 an hour</strong>. Together $42.86, divided by 0.90 for a 10% buffer, gives a rate of <strong>$47.62 an hour</strong>, a day rate of $238.10, and $40,000 of annual revenue to bring in. At the $25 an hour this maker charges now, the same hours bring in $21,000, less $6,000 overhead leaves $15,000 of income: a <strong>$15,000 gap</strong> to the goal, every year, explained entirely by the rate.</p>
+
+<h2>Common hourly rate mistakes</h2>
+<h3>1. Copying an employed wage</h3>
+<p>A wage is paid for every hour at work, including the admin hours, and the employer carries the overhead. A maker's rate has to do both jobs in the billable hours alone, so it will look high next to a wage and still be correct.</p>
+<h3>2. Billing every hour you work</h3>
+<p>If the share field says 100%, the rate is too low by construction. Time a real week before you set it: most solo makers land between 50% and 75%.</p>
+<h3>3. Leaving overhead in the product calculators as well</h3>
+<p>Pick one place for overhead: either loaded into this rate, or entered as an overhead line in each product calculator. Counting it in both places double-counts it and overprices the work.</p>
+<h3>4. Never re-running the rate</h3>
+<p>Fees, insurance and material prices move. Re-run this once a year, and after any platform fee change, and update the rate you type into the other calculators.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How do I work out an hourly rate for handmade work?</h3><p>Add the income you want for the year to your annual overhead, divide by the hours you can actually bill (weeks worked, times hours per week, times the share of those hours spent making saleable work), then divide by one minus your profit buffer. Most makers who guess a rate skip the billable share step, which is why the guessed rate is usually about a third too low.</p><h3>What is a billable hour for a maker?</h3><p>An hour spent making, finishing or packing work that is sold. Listing, photographing, messaging customers, bookkeeping and market travel are real work, but no customer pays for them directly, so they are covered by loading their cost onto the billable hours.</p><h3>Should my hourly rate include tax and superannuation?</h3><p>Set the income goal as the amount you need before your own tax arrangements, and talk to an accountant about tax and retirement contributions for your situation. This calculator sets the rate your prices need to carry; it is not tax advice.</p></section>
+<div class="note"><strong>Have the rate? Use it.</strong> Put it into the <a href="cake-pricing-calculator.html">Cake Pricing Calculator</a>, the <a href="product-pricing-calculator.html">Product Pricing Calculator</a> or your trade's tool, and see what it does to the prices you quote. Then check the volume still works in the <a href="break-even-calculator.html">Break-Even Calculator</a>.</div>
+<p class="small">Last updated: December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent or stored. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent or stored.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function recalc() {
+  const income = num('income'), overhead = num('overhead'), weeks = num('weeks'),
+        hours = num('hours'), billablePct = num('billable') / 100,
+        buffer = num('buffer') / 100, current = num('current');
+  const billableHours = weeks * hours * billablePct;
+  const labour = billableHours > 0 ? income / billableHours : NaN;
+  const overheadHr = billableHours > 0 ? overhead / billableHours : NaN;
+  const rate = (billableHours > 0 && (1 - buffer) > 0) ? (income + overhead) / billableHours / (1 - buffer) : NaN;
+  const dayRate = isFinite(rate) ? rate * (hours / 5) : NaN;
+  const revenue = isFinite(rate) ? rate * billableHours : NaN;
+  const currentIncome = current * billableHours - overhead;
+  const gap = income - currentIncome;
+  setMoney('r-rate', rate);
+  setText('r-billable', isFinite(billableHours) ? billableHours.toLocaleString('en-US', { maximumFractionDigits: 0 }) : '-');
+  setMoney('r-labour', labour);
+  setMoney('r-overhead', overheadHr);
+  setMoney('r-day', dayRate);
+  setMoney('r-revenue', revenue);
+  setMoney('r-currentincome', currentIncome);
+  setMoney('r-gap', gap);
+  const warn = document.getElementById('warn');
+  if (current > 0 && isFinite(rate) && current < rate) {
+    warn.style.display = 'block';
+    warn.textContent = 'The rate you charge now is below the rate your income goal needs. Prices built on the current rate pay you less than your goal on every hour you bill.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+</body>
+</html>
