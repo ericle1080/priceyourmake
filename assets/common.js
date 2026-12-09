@@ -18,11 +18,87 @@ function setText(id, txt) {
   if (el) el.textContent = txt;
 }
 function setMoney(id, n) { setText(id, fmt(n)); }
+// Country-dependent selling-channel presets (ERIC-NOTES notes 2 and 3).
+// Fees checked December 2026 against the platforms' published rates:
+// eBay AU small-seller and Pro Starter rates and Madeit no-commission from
+// MARKET-RESEARCH.md (09/12/2026); Square AU 1.6% in person from Square's
+// Australian pricing page; eBay US 13.6% + $0.40 and Amazon Handmade 15%
+// from the platforms' published US rates; Folksy 6% + VAT commission plus
+// Stripe 1.5% + 20p and the 15p + VAT listing fee from Folksy's fees policy
+// (combined here as about 8.7% + 0.38); Not On The High Street 25%
+// commission plus VAT as reported from its seller terms. Every rate stays
+// editable in the fee fields below the selector.
+const PYM_CHANNEL_SETS = {
+  AU: [
+    ['etsy', 'Etsy: 9.5% + $0.45', 9.5, 0.45],
+    ['ebay-au-small', 'eBay AU, small seller (A$25,000 a year or less): no selling fee', 0, 0],
+    ['ebay-au-pro', 'eBay AU, Pro Starter: 13.4% + $0.30', 13.4, 0.30],
+    ['madeit', 'Madeit: no commission (payment processing is on top; add it in the fee fields if you know yours)', 0, 0],
+    ['square-au', 'Square, in person (Australia): 1.6%', 1.6, 0],
+    ['card', 'Market / in person, other card reader: 1.9%', 1.9, 0]
+  ],
+  US: [
+    ['etsy', 'Etsy: 9.5% + $0.45', 9.5, 0.45],
+    ['ebay-us', 'eBay (US): 13.6% + $0.40', 13.6, 0.40],
+    ['amazon-handmade', 'Amazon Handmade: 15%', 15, 0],
+    ['card', 'Market / in person, card reader: 1.9%', 1.9, 0]
+  ],
+  GB: [
+    ['etsy', 'Etsy: 9.5% + \u00a30.45', 9.5, 0.45],
+    ['folksy', 'Folksy: about 8.7% + \u00a30.38 (commission with VAT, card processing and listing fee combined)', 8.7, 0.38],
+    ['noths', 'Not On The High Street: about 30% (25% commission plus VAT, as reported)', 30, 0],
+    ['card', 'Market / in person, card reader: 1.9%', 1.9, 0]
+  ]
+};
+const PYM_COUNTRY_NAMES = { AU: 'Australia', US: 'the United States', GB: 'the United Kingdom' };
+function pymDetectedRegion() {
+  try {
+    const region = ((navigator.language || '').split('-')[1] || '').toUpperCase();
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+    if (region === 'AU' || /^Australia\//.test(tz)) return 'AU';
+    if (region === 'GB' || tz === 'Europe/London') return 'GB';
+    if (region === 'US' || /^America\/(New_York|Chicago|Denver|Los_Angeles|Anchorage|Phoenix|Detroit|Indiana|Kentucky|North_Dakota|South_Dakota)/.test(tz) || tz === 'Pacific/Honolulu') return 'US';
+    const euroRegions = ['AT','BE','DE','ES','FI','FR','GR','IE','IT','NL','PT'];
+    if (euroRegions.indexOf(region) >= 0 || /^Europe\/(Berlin|Paris|Madrid|Rome|Amsterdam|Brussels|Vienna|Lisbon|Helsinki|Athens|Dublin)$/.test(tz)) return 'EU';
+    return region || null;
+  } catch (e) { return null; }
+}
 function initCalculator(recalc) {
   document.querySelectorAll('input, select').forEach(function (el) {
     el.addEventListener('input', recalc);
     el.addEventListener('change', recalc);
   });
+  // Country-dependent channel presets: if the page has a channel selector,
+  // rebuild its options for the visitor's country and keep Etsy selected, so
+  // the pre-filled worked example and its outputs do not change.
+  const chan = document.getElementById('channel');
+  if (chan) {
+    try {
+      const set = PYM_CHANNEL_SETS[pymDetectedRegion()];
+      if (set) {
+        window.PYM_PRESETS = {};
+        chan.innerHTML = '';
+        const custom = document.createElement('option');
+        custom.value = 'custom'; custom.textContent = 'Custom: set fees myself';
+        chan.appendChild(custom);
+        set.forEach(function (row) {
+          const o = document.createElement('option');
+          o.value = row[0]; o.textContent = row[1];
+          chan.appendChild(o);
+          window.PYM_PRESETS[row[0]] = [row[2], row[3]];
+        });
+        const none = document.createElement('option');
+        none.value = 'none'; none.textContent = 'Direct / cash: no fees';
+        chan.appendChild(none);
+        window.PYM_PRESETS['none'] = [0, 0];
+        chan.value = 'etsy';
+        const note = document.getElementById('channel-note');
+        if (note && PYM_COUNTRY_NAMES[pymDetectedRegion()]) {
+          note.textContent = 'Channel list for ' + PYM_COUNTRY_NAMES[pymDetectedRegion()] + ', from your browser settings. Fees checked December 2026; every rate is editable below.';
+        }
+      }
+    } catch (e) { /* the static options in the page remain as the fallback */ }
+  }
   const cur = document.getElementById('currency');
   // Currency labels follow the selected currency: label text captured once
   // with its original symbol, then re-rendered with the current symbol.

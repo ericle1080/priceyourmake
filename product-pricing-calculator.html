@@ -60,6 +60,7 @@
 <input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
 <details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
 <label for="channel">Selling channel (sets the two fee fields below)</label>
+<p class="small" id="channel-note">Channel fees checked December 2026. The list adapts to your country where your browser reports one; every rate is editable below.</p>
 <select id="channel">
 <option value="custom">Custom: set fees myself</option>
 <option value="etsy" selected>Etsy: 9.5% + $0.45</option>
@@ -117,7 +118,7 @@ Wholesale = price × wholesale % &nbsp;·&nbsp; Effective hourly earnings = (pro
 
 <section class="faq"><h2>Frequently asked questions</h2><h3>What is the difference between markup and margin?</h3><p>Markup is a percentage added to cost; margin is a percentage of the final price. A 50% markup on a $20 cost gives a $30 price, which is only a 33% margin. If you plan in margins and price in markups, you will undercharge on every item. This calculator prices in margins.</p><h3>What margin should a handmade product have?</h3><p>30% after fees is a workable floor for most makers; 40–50% is healthier if your market will carry it. The binding test is wholesale: if a shop takes 50% of retail, your retail margin has to survive that cut, so check the wholesale figure before you settle.</p><h3>Why does the calculator divide instead of adding a percentage?</h3><p>Because fees and margin are both taken out of the price, not added to the cost. Dividing cost by (1 − margin − fees) works backwards from the price to the amount you need to keep. Adding the same percentages to cost gives a lower price and a smaller margin than the one you asked for.</p></section>
 <div class="note"><strong>Making something specific?</strong> There are trade versions with the details built in: <a href="cake-pricing-calculator.html">Cake Pricing</a>, <a href="resin-pricing-calculator.html">Resin Pricing</a> and <a href="embroidery-pricing-calculator.html">Embroidery Pricing</a>. Not sure whether the product is viable at all? Run the <a href="break-even-calculator.html">Break-Even Calculator</a>.</div>
-<p class="small">Last updated: December 2026. Channel fee presets are the published rates at that date, Etsy 9.5% + $0.45 (US), card reader 1.9%, and every rate is editable; check your own seller dashboard for the rates that apply to you.</p>
+<p class="small">Last updated: December 2026. Channel presets follow your country where your browser reports one: Australia gets Etsy, eBay AU (no selling fee for sellers at A$25,000 a year or less; Pro Starter 13.4% + $0.30 above that), Madeit (no commission), Square in person (1.6%) and card readers; the United States gets Etsy, eBay (13.6% + $0.40) and Amazon Handmade (15%); the United Kingdom gets Etsy, Folksy (about 8.7% + £0.38 with VAT, card processing and listing fee combined) and Not On The High Street (about 30%, as reported). Every rate is editable; check your own seller dashboard for the rates that apply to you.</p>
 </main>
 
 <footer class="site"><div class="wrap">
@@ -158,7 +159,7 @@ function recalc() {
   } else { warn.style.display = 'none'; }
 }
 document.getElementById('channel').addEventListener('change', function () {
-  const presets = { etsy: [9.5, 0.45], card: [1.9, 0], none: [0, 0] };
+  const presets = window.PYM_PRESETS || { etsy: [9.5, 0.45], card: [1.9, 0], none: [0, 0] };
   const p = presets[this.value];
   if (p) {
     document.getElementById('feepct').value = p[0];
