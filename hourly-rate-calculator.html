@@ -54,6 +54,8 @@
 <input type="number" inputmode="decimal" id="weeks" value="48" min="1" max="52" step="1">
 <label for="hours">Hours worked per week</label>
 <input type="number" inputmode="decimal" id="hours" value="25" min="0" step="1">
+<label for="days">Days worked per week</label>
+<input type="number" inputmode="decimal" id="days" value="5" min="1" max="7" step="1">
 <label for="billable">Share of those hours that is billable making time (%)</label>
 <input type="number" inputmode="decimal" id="billable" value="70" min="1" max="100" step="1">
 <label for="buffer">Profit buffer for quiet weeks, remakes and price rises in materials (%)</label>
@@ -68,11 +70,11 @@
 <div class="result-row"><span>Billable hours per year</span><span class="val" id="r-billable">-</span></div>
 <div class="result-row"><span>Labour component per billable hour</span><span class="val" id="r-labour">-</span></div>
 <div class="result-row"><span>Overhead component per billable hour</span><span class="val" id="r-overhead">-</span></div>
-<div class="result-row"><span>Day rate (one fifth of your working week)</span><span class="val" id="r-day">-</span></div>
+<div class="result-row"><span>Day rate (hourly rate × billable hours in one working day)</span><span class="val" id="r-day">-</span></div>
 <div class="result-row"><span>Annual revenue the rate needs to bring in</span><span class="val" id="r-revenue">-</span></div>
 <div class="result-row"><span>Income at the rate you charge now, after overhead</span><span class="val" id="r-currentincome">-</span></div>
 <div class="result-row"><span>Gap to your income goal at that rate</span><span class="val" id="r-gap">-</span></div>
-<p class="small">Use the hourly rate in the trade calculators on this site. If the gap line is large, the problem is the rate, not your speed.</p>
+<p class="small"><strong>Using this rate in the other calculators:</strong> this is a fully loaded rate. It already includes your overhead and the profit buffer, spread over billable hours only. Use it as the hourly rate in the product calculators with their overhead field set to 0, and treat any margin you set there as extra profit on top of the buffer. If you would rather enter overhead inside a product calculator, use the labour component above as the hourly rate there instead, and do not use this full rate for the same work. One home for overhead, one home for profit: both homes at once double-counts them. If the gap line is large, the problem is the rate, not your speed.</p>
 <div class="warn" id="warn"></div>
 </section>
 </div>
@@ -80,11 +82,12 @@
 <h2>How the hourly rate formula works</h2>
 <div class="formula">Billable hours = weeks worked × hours per week × billable share<br>
 Hourly rate = (income goal + annual overhead) ÷ billable hours ÷ (1 − profit buffer)<br>
+Day rate = hourly rate × billable hours in one working day (billable hours ÷ weeks worked ÷ days per week)<br>
 Income at your current rate = (current rate × billable hours) − annual overhead</div>
 <p>The step most guessed rates miss is the billable share. A maker who works 25 hours a week and bills all 25 in the maths has priced the listing, photography, messages and bookkeeping at zero. At a realistic 70% billable share, the same income has to be earned in 17.5 hours a week, so the rate rises by more than 40%. That is not padding. It is the admin hours being paid by someone, and if the rate does not pay them, you do.</p>
 
 <h2>Worked example</h2>
-<p>Income goal $30,000, overhead $6,000, 48 weeks at 25 hours, 70% billable. Billable hours are 48 × 25 × 0.70 = <strong>840 hours</strong>. Labour is 30,000 ÷ 840 = <strong>$35.71 an hour</strong> and overhead is 6,000 ÷ 840 = <strong>$7.14 an hour</strong>. Together $42.86, divided by 0.90 for a 10% buffer, gives a rate of <strong>$47.62 an hour</strong>, a day rate of $238.10, and $40,000 of annual revenue to bring in. At the $25 an hour this maker charges now, the same hours bring in $21,000, less $6,000 overhead leaves $15,000 of income: a <strong>$15,000 gap</strong> to the goal, every year, explained entirely by the rate.</p>
+<p>Income goal $30,000, overhead $6,000, 48 weeks at 25 hours, 70% billable. Billable hours are 48 × 25 × 0.70 = <strong>840 hours</strong>. Labour is 30,000 ÷ 840 = <strong>$35.71 an hour</strong> and overhead is 6,000 ÷ 840 = <strong>$7.14 an hour</strong>. Together $42.86, divided by 0.90 for a 10% buffer, gives a rate of <strong>$47.62 an hour</strong> and $40,000 of annual revenue to bring in. A working day holds 3.5 billable hours (840 billable hours over 240 working days), so the day rate is 47.62 × 3.5 = <strong>$166.67 a day</strong>, which is also $40,000 divided by those 240 days. At the $25 an hour this maker charges now, the same hours bring in $21,000, less $6,000 overhead leaves $15,000 of income: a <strong>$15,000 gap</strong> to the goal, every year, explained entirely by the rate.</p>
 
 <h2>Common hourly rate mistakes</h2>
 <h3>1. Copying an employed wage</h3>
@@ -104,21 +107,22 @@ Income at your current rate = (current rate × billable hours) − annual overhe
 <footer class="site"><div class="wrap">
 <p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
 <p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
-<p>All calculations happen in your browser; nothing is sent or stored. Planning tool only, not financial advice.</p>
+<p>All calculations happen in your browser; nothing is sent anywhere. Planning tool only, not financial advice.</p>
 <p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
-<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent or stored.</p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Products you choose to save on the Product Pricing Calculator are stored only in your browser's local storage, on your device.</p>
 </div></footer>
 <script src="assets/common.js"></script>
 <script>
 function recalc() {
   const income = num('income'), overhead = num('overhead'), weeks = num('weeks'),
-        hours = num('hours'), billablePct = num('billable') / 100,
+        hours = num('hours'), days = num('days'), billablePct = num('billable') / 100,
         buffer = num('buffer') / 100, current = num('current');
   const billableHours = weeks * hours * billablePct;
   const labour = billableHours > 0 ? income / billableHours : NaN;
   const overheadHr = billableHours > 0 ? overhead / billableHours : NaN;
   const rate = (billableHours > 0 && (1 - buffer) > 0) ? (income + overhead) / billableHours / (1 - buffer) : NaN;
-  const dayRate = isFinite(rate) ? rate * (hours / 5) : NaN;
+  const billablePerDay = (weeks > 0 && days > 0) ? billableHours / (weeks * days) : NaN;
+  const dayRate = (isFinite(rate) && isFinite(billablePerDay)) ? rate * billablePerDay : NaN;
   const revenue = isFinite(rate) ? rate * billableHours : NaN;
   const currentIncome = current * billableHours - overhead;
   const gap = income - currentIncome;
