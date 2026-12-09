@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends and Family Pricing Calculator: Mates Rates and Custom Orders</title>
+<meta name="description" content="Free friends and family pricing calculator for makers who sell: your full price and true cost in; the mates rate that still pays you, the biggest discount before you lose money, what mates rates cost per month, and a fair price for custom orders.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css?v=20261209-1">
+<link rel="canonical" href="https://priceyourmake.com/friends-family-pricing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Friends and Family Pricing Calculator: Mates Rates and Custom Orders">
+<meta property="og:description" content="Free mates rates calculator: the discount that still pays you, the floor below which you lose money on every sale, and a fair price for one-off custom orders.">
+<meta property="og:url" content="https://priceyourmake.com/friends-family-pricing-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Friends and Family Pricing Calculator", "url": "https://priceyourmake.com/friends-family-pricing-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free friends and family pricing calculator for makers who sell: full price and true cost in; mates rate profit, the maximum discount before a loss, the monthly cost of mates rates, and custom order prices out."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much discount can I give friends and family without losing money?", "acceptedAnswer": {"@type": "Answer", "text": "Work out your floor price first: true cost plus the fixed selling fee, divided by one minus the fee percentage. On a $50 product with a $22 true cost sold on Etsy, the floor is $24.81, so the largest discount before you lose money on every sale is about 50%. A discount that still pays you half your usual profit lands at $37.40, about 25% off, which is where most mates rates should sit."}}, {"@type": "Question", "name": "Should custom orders cost more than my standard products?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, because a custom order carries costs a standard product does not: extra materials bought for one job, design and message time, and the risk that a personalised item cannot be resold if the buyer walks away. Price the custom version from its own true cost at your usual margin. On the worked example here, a $50 standard product becomes a $151 custom order once $8 of extra materials and 1.5 extra hours at $25 an hour are costed honestly."}}, {"@type": "Question", "name": "Is it wrong to charge friends and family full price?", "acceptedAnswer": {"@type": "Answer", "text": "No. Plenty of makers charge everyone the same price and give gifts instead of discounts, which keeps the arithmetic clean and the friendships cleaner. If you do discount, set one mates rate, use it for everyone, and let this calculator show you what it costs per month so the generosity is a decision with a number on it."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Friends, Family and Custom Pricing Calculator</h1>
+<p class="lede">Two requests eat a maker's profit quietly: the mates rate for friends and family, and the one-off custom order priced by guesswork. This tool puts numbers on both. It shows the discount that still pays you, the floor below which every sale loses money, what your mates rate costs you per month, and a custom price built from the extra materials and time the job actually takes.</p></div></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
+<!-- AD SLOT: friends-family-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example: a product selling at $50 with a true cost of $22 (materials, labour, packaging and overhead share, the figure the other calculators on this site work out), sold on Etsy, with a 20% mates discount, 4 mates orders a month, and a custom version needing $8 of extra materials and 1.5 extra hours of work. Replace them with your own.</p>
+<div class="calc">
+<section class="panel" aria-label="Friends, family and custom pricing inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="price">Full selling price ($)</label>
+<input type="number" inputmode="decimal" id="price" value="50" min="0" step="0.01">
+<label for="cost">True cost per unit: materials, labour, packaging and overhead share ($)</label>
+<input type="number" inputmode="decimal" id="cost" value="22" min="0" step="0.01">
+<label for="channel">Selling channel</label>
+<select id="channel">
+<option value="custom">Custom: set fees myself</option>
+<option value="etsy" selected>Etsy: 9.5% + $0.45</option>
+<option value="card">Market / in person, card reader: 1.9% + $0</option>
+<option value="none">Direct / cash: no fees</option>
+</select>
+<p class="small" id="channel-note"></p>
+<label for="feepct">Selling fees (% of price)</label>
+<input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
+<label for="fixedfee">Fixed fee per sale ($)</label>
+<input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
+<label for="mates">Mates discount you are considering (%)</label>
+<input type="number" inputmode="decimal" id="mates" value="20" min="0" max="100" step="1">
+<label for="matesorders">Mates orders per month at that discount</label>
+<input type="number" inputmode="decimal" id="matesorders" value="4" min="0" step="1">
+<label for="custommaterials">Custom order: extra materials for this job ($)</label>
+<input type="number" inputmode="decimal" id="custommaterials" value="8" min="0" step="0.01">
+<label for="customhours">Custom order: extra hours (design, messages, changes, one-off setup)</label>
+<input type="number" inputmode="decimal" id="customhours" value="1.5" min="0" step="0.25">
+<label for="hourlyrate">Your hourly rate for that time ($)</label>
+<input type="number" inputmode="decimal" id="hourlyrate" value="25" min="0" step="0.50">
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Friends, family and custom pricing results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Profit per sale at full price</span><span class="val" id="r-profit">-</span></div>
+<div class="result-row"><span>Margin at full price</span><span class="val" id="r-margin">-</span></div>
+<div class="result-row total"><span>Mates price at your discount</span><span class="val" id="r-matesprice">-</span></div>
+<div class="result-row"><span>Profit per mates sale</span><span class="val" id="r-matesprofit">-</span></div>
+<div class="result-row"><span>Margin on a mates sale</span><span class="val" id="r-matesmargin">-</span></div>
+<div class="result-row"><span>Profit you give away per month at this mates rate</span><span class="val" id="r-monthlygift">-</span></div>
+<div class="result-row total"><span>Floor price: covers cost and fees, pays you nothing</span><span class="val" id="r-floor">-</span></div>
+<div class="result-row"><span>Biggest discount before every sale loses money</span><span class="val" id="r-maxdiscount">-</span></div>
+<div class="result-row"><span>Price that still pays you half your usual profit</span><span class="val" id="r-halfprice">-</span></div>
+<div class="result-row"><span>That price as a discount</span><span class="val" id="r-halfdiscount">-</span></div>
+<div class="result-row"><span>Custom order: extra cost (materials plus extra time)</span><span class="val" id="r-customextra">-</span></div>
+<div class="result-row"><span>Custom order: true cost of the custom version</span><span class="val" id="r-customcost">-</span></div>
+<div class="result-row total"><span>Custom price at your usual margin</span><span class="val" id="r-custommarginprice">-</span></div>
+<div class="result-row"><span>Profit on the custom order at that price</span><span class="val" id="r-customprofit">-</span></div>
+<div class="result-row"><span>Custom price that keeps only your usual profit per sale</span><span class="val" id="r-customprofitprice">-</span></div>
+<p class="small"><strong>How to use these numbers:</strong> pick one mates rate and use it for everyone; a rate that still pays you half your usual profit is the generous end of sensible, and the floor price is a gift, not a price, so quote it only when you mean to give the item away at cost. For custom work, quote the margin price: a one-off job carries one-off risk (materials bought for one buyer, an item nobody else can buy if they walk away), and the same-profit price leaves all of that risk unpaid. Take a deposit on custom orders, half up front is standard, because the deposit is what turns a maybe into a job.</p>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+
+<h2>How the mates rate and custom price formulas work</h2>
+<div class="formula">Profit per sale = price × (1 − fee %) − fixed fee − true cost<br>
+Floor price = (true cost + fixed fee) ÷ (1 − fee %)<br>
+Biggest safe discount = 1 − (floor price ÷ full price)<br>
+Half-profit price = (true cost + fixed fee + half the full-price profit) ÷ (1 − fee %)<br>
+Custom true cost = standard true cost + extra materials + (extra hours × hourly rate)<br>
+Custom price at your usual margin = (custom true cost + fixed fee) ÷ (1 − fee % − full-price margin)</div>
+<p>The trap in mates rates is that the discount comes off the price, but the costs do not move, and the platform fee only shrinks a little because it is a percentage of a smaller price. A 20% discount on the worked example does not cut profit by 20%; it cuts it from $22.80 to $13.75, a fall of 40%. The discount always lands entirely on the profit line, which is why the honest question is never "can I knock 20% off" but "how much of my pay am I giving away, per sale and per month".</p>
+
+<h2>Worked example</h2>
+<p>Full price $50, true cost $22, Etsy fees 9.5% plus $0.45. Profit at full price is 50 × 0.905 − 0.45 − 22 = <strong>$22.80 a sale</strong>, a margin of <strong>45.6%</strong>. A 20% mates discount gives a price of <strong>$40.00</strong> and a profit of <strong>$13.75 a sale</strong> (margin 34.4%): generous, and still a real payment for the work. At 4 mates orders a month, that rate gives away <strong>$36.20 a month</strong> against full price, $434.40 a year, which is a number worth knowing before the rate becomes a habit. The floor price is (22 + 0.45) ÷ 0.905 = <strong>$24.81</strong>, so the biggest discount before every sale loses money is <strong>50.4%</strong>. The price that still pays half the usual profit is <strong>$37.40</strong>, a discount of <strong>25.2%</strong>. The custom version adds $8 of materials and 1.5 hours at $25, an extra <strong>$45.50</strong>, for a true cost of <strong>$67.50</strong>. At the usual 45.6% margin the custom price is (67.50 + 0.45) ÷ (1 − 0.095 − 0.456) = <strong>$151.34</strong>, paying <strong>$69.01</strong> profit. Keeping only the usual $22.80 profit would price it at <strong>$100.28</strong>, and that gap is exactly the one-off risk and extra time going unpaid.</p>
+
+<h2>Common mates rate and custom pricing mistakes</h2>
+<h3>1. Discounting off the price instead of off the profit</h3>
+<p>"It is only 20% off" sounds small until you see it is 40% of the profit. Decide mates rates from the profit line, never from the price line.</p>
+<h3>2. A different rate for every person</h3>
+<p>One rate for your sister, another for a work friend, a third negotiated on the spot: that is how resentment and awkward comparisons start. One published-to-family rate, applied to everyone, ends the negotiation.</p>
+<h3>3. Pricing custom work like standard work plus a bit</h3>
+<p>The extra materials are the visible part. The design messages, the photo approvals, the one-off setup and the item that cannot be resold are the rest, and they are all time. Cost the hours or the custom order pays less per hour than anything else you make.</p>
+<h3>4. No deposit on custom orders</h3>
+<p>A personalised item has one possible buyer. Without a deposit, a changed mind leaves you holding the cost. Half up front, stated before you start, is normal practice and nobody reasonable objects to it.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How much discount can I give friends and family without losing money?</h3><p>Work out your floor price first: true cost plus the fixed selling fee, divided by one minus the fee percentage. On a $50 product with a $22 true cost sold on Etsy, the floor is $24.81, so the largest discount before you lose money on every sale is about 50%. A discount that still pays you half your usual profit lands at $37.40, about 25% off, which is where most mates rates should sit.</p><h3>Should custom orders cost more than my standard products?</h3><p>Yes, because a custom order carries costs a standard product does not: extra materials bought for one job, design and message time, and the risk that a personalised item cannot be resold if the buyer walks away. Price the custom version from its own true cost at your usual margin. On the worked example here, a $50 standard product becomes a $151 custom order once $8 of extra materials and 1.5 extra hours at $25 an hour are costed honestly.</p><h3>Is it wrong to charge friends and family full price?</h3><p>No. Plenty of makers charge everyone the same price and give gifts instead of discounts, which keeps the arithmetic clean and the friendships cleaner. If you do discount, set one mates rate, use it for everyone, and let this calculator show you what it costs per month so the generosity is a decision with a number on it.</p></section>
+<div class="note"><strong>Not sure of your true cost?</strong> Work it out first in the <a href="product-pricing-calculator.html">Product Pricing Calculator</a> or your trade's calculator, then bring that cost figure back here. If mates orders are a large share of your sales, check the month still works in the <a href="break-even-calculator.html">Break-Even Calculator</a>.</div>
+<p class="small">Last updated: December 2026. Fee presets checked December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent anywhere. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Products you choose to save on the Product Pricing Calculator are stored only in your browser's local storage, on your device.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function recalc() {
+  const price = num('price'), cost = num('cost'),
+        feePct = num('feepct') / 100, fixedFee = num('fixedfee'),
+        matesPct = num('mates') / 100, matesOrders = num('matesorders'),
+        customMaterials = num('custommaterials'), customHours = num('customhours'),
+        hourlyRate = num('hourlyrate');
+  const profit = price * (1 - feePct) - fixedFee - cost;
+  const margin = price > 0 ? profit / price : NaN;
+  const matesPrice = price * (1 - matesPct);
+  const matesProfit = matesPrice * (1 - feePct) - fixedFee - cost;
+  const matesMargin = matesPrice > 0 ? matesProfit / matesPrice : NaN;
+  const monthlyGift = (profit - matesProfit) * matesOrders;
+  const floor = (1 - feePct) > 0 ? (cost + fixedFee) / (1 - feePct) : NaN;
+  const maxDiscount = (isFinite(floor) && price > 0) ? (1 - floor / price) * 100 : NaN;
+  const halfPrice = (1 - feePct) > 0 ? (cost + fixedFee + profit / 2) / (1 - feePct) : NaN;
+  const halfDiscount = (isFinite(halfPrice) && price > 0) ? (1 - halfPrice / price) * 100 : NaN;
+  const customExtra = customMaterials + customHours * hourlyRate;
+  const customCost = cost + customExtra;
+  const customMarginPrice = (1 - feePct - margin) > 0 ? (customCost + fixedFee) / (1 - feePct - margin) : NaN;
+  const customProfit = isFinite(customMarginPrice) ? customMarginPrice * (1 - feePct) - fixedFee - customCost : NaN;
+  const customProfitPrice = (1 - feePct) > 0 ? (customCost + fixedFee + profit) / (1 - feePct) : NaN;
+  function pct(n) { return isFinite(n) ? n.toFixed(1) + '%' : '-'; }
+  setMoney('r-profit', profit);
+  setText('r-margin', pct(margin * 100));
+  setMoney('r-matesprice', matesPrice);
+  setMoney('r-matesprofit', matesProfit);
+  setText('r-matesmargin', pct(matesMargin * 100));
+  setMoney('r-monthlygift', monthlyGift);
+  setMoney('r-floor', floor);
+  setText('r-maxdiscount', pct(maxDiscount));
+  setMoney('r-halfprice', halfPrice);
+  setText('r-halfdiscount', pct(halfDiscount));
+  setMoney('r-customextra', customExtra);
+  setMoney('r-customcost', customCost);
+  setMoney('r-custommarginprice', customMarginPrice);
+  setMoney('r-customprofit', customProfit);
+  setMoney('r-customprofitprice', customProfitPrice);
+  const warn = document.getElementById('warn');
+  if (matesProfit < 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'At this mates discount you lose money on every mates sale: the price is below your floor. Either the discount comes down, or call it what it is, a gift at cost, and give it deliberately rather than by accident.';
+  } else if (profit <= 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'This product does not make a profit even at full price, so no mates rate can fix it. Re-price it from true cost in the Product Pricing Calculator first.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+</body>
+</html>
