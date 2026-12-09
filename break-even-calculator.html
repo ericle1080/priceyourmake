@@ -66,6 +66,14 @@
 <label for="labour">Labour per unit ($: your minutes × your rate, worked out)</label>
 <input type="number" inputmode="decimal" id="labour" value="6.00" min="0" step="0.01">
 <details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
+<label for="channel">Selling channel (sets the two fee fields below)</label>
+<p class="small" id="channel-note">Channel fees checked December 2026. The list adapts to your country where your browser reports one; every rate is editable below.</p>
+<select id="channel">
+<option value="custom">Custom: set fees myself</option>
+<option value="etsy" selected>Etsy: 9.5% + $0.45</option>
+<option value="card">Market / in person, card reader: 1.9% + $0</option>
+<option value="none">Direct / cash: no fees</option>
+</select>
 <label for="feepct">Selling fees (% of price)</label>
 <input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
 <label for="fixedfee">Fixed fee per sale ($)</label>

@@ -91,13 +91,39 @@ function initCalculator(recalc) {
         none.value = 'none'; none.textContent = 'Direct / cash: no fees';
         chan.appendChild(none);
         window.PYM_PRESETS['none'] = [0, 0];
-        chan.value = 'etsy';
+        // Keep the page's own pre-filled fee defaults: select the preset
+        // that matches the fee fields already on the page (Etsy on most
+        // pages, no fees on cake and recipe), so outputs do not change.
+        let sel = 'etsy';
+        const fpEl = document.getElementById('feepct');
+        const ffEl = document.getElementById('fixedfee');
+        if (fpEl && ffEl) {
+          const pv = parseFloat(fpEl.value), fv = parseFloat(ffEl.value);
+          sel = 'custom';
+          set.concat([['none', '', 0, 0]]).forEach(function (row) {
+            if (row[2] === pv && row[3] === fv) sel = row[0];
+          });
+        }
+        chan.value = sel;
         const note = document.getElementById('channel-note');
         if (note && PYM_COUNTRY_NAMES[pymDetectedRegion()]) {
           note.textContent = 'Channel list for ' + PYM_COUNTRY_NAMES[pymDetectedRegion()] + ', from your browser settings. Fees checked December 2026; every rate is editable below.';
         }
       }
     } catch (e) { /* the static options in the page remain as the fallback */ }
+    // Generic preset application: choosing a channel sets the two fee
+    // fields. Pages with their own channel handler (Product Pricing) set
+    // the same values, so running both is harmless.
+    const feePctEl = document.getElementById('feepct');
+    const fixedFeeEl = document.getElementById('fixedfee');
+    if (feePctEl && fixedFeeEl) {
+      if (!window.PYM_PRESETS) window.PYM_PRESETS = { etsy: [9.5, 0.45], card: [1.9, 0], none: [0, 0] };
+      chan.addEventListener('change', function () {
+        const p = window.PYM_PRESETS[chan.value];
+        if (p) { feePctEl.value = p[0]; fixedFeeEl.value = p[1]; }
+        recalc();
+      });
+    }
   }
   const cur = document.getElementById('currency');
   // Currency labels follow the selected currency: label text captured once
