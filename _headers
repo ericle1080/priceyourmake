@@ -8,4 +8,4 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'
 
 /assets/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=3600

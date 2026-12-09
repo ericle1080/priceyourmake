@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesale Pricing Calculator: Check a Wholesale Price Against Your True Cost</title>
+<meta name="description" content="Free wholesale pricing calculator for makers: retail price and true cost in; wholesale price, profit per item, order profit and the minimum retail price that makes wholesale work.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://priceyourmake.com/wholesale-pricing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wholesale Pricing Calculator: Check a Wholesale Price Against Your True Cost">
+<meta property="og:description" content="Free wholesale pricing calculator: wholesale price, profit per item, order profit and the minimum retail price that makes wholesale work.">
+<meta property="og:url" content="https://priceyourmake.com/wholesale-pricing-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wholesale Pricing Calculator", "url": "https://priceyourmake.com/wholesale-pricing-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free wholesale pricing calculator for makers: retail price and true cost in; wholesale price, profit per item, order profit and the minimum retail price that makes wholesale work."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the standard wholesale price for handmade goods?", "acceptedAnswer": {"@type": "Answer", "text": "The common starting point is 50% of the retail price: a shop that buys at half of retail keeps the other half as its margin. It is a convention, not a rule. Some shops work on 40% of retail, some on 60%. Always work out what the offered percentage does to your profit before you agree."}}, {"@type": "Question", "name": "What do I do if the wholesale price is below my cost?", "acceptedAnswer": {"@type": "Answer", "text": "Do not take the order at that price. Raise the retail price first, then re-check wholesale, or keep the item direct-only. A wholesale order multiplies whatever the per-item figure is, good or bad, by the order quantity."}}, {"@type": "Question", "name": "Should I set a minimum order for wholesale?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Setup, packing and delivery time are spread across the order, so a small order costs more per item than a large one. Set a minimum quantity or a minimum order value, and check the order profit figure at that quantity before you publish your terms."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Wholesale Pricing Calculator</h1>
+<p class="lede">A shop asking for wholesale is asking for about half your retail price. Whether that is a good order or an expensive mistake depends on one comparison: the wholesale price against your true cost. Put both in here, plus the order size, and check the profit before you say yes.</p></div></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
+<!-- AD SLOT: wholesale-pricing-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example: a candle that retails at $44.00 with a true cost of $14.57, the default from the candle calculator. Replace them with your own product.</p>
+<div class="calc">
+<section class="panel" aria-label="Wholesale pricing inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="retail">Your retail price per item ($)</label>
+<input type="number" inputmode="decimal" id="retail" value="44" min="0" step="0.01">
+<label for="cost">True cost per item: materials, packaging, labour and overhead ($)</label>
+<input type="number" inputmode="decimal" id="cost" value="14.57" min="0" step="0.01">
+<label for="wspct">Wholesale price (% of retail the shop pays)</label>
+<input type="number" inputmode="decimal" id="wspct" value="50" min="0" max="100" step="1">
+<label for="extra">Extra cost per item on a wholesale order: bulk packaging, delivery share ($)</label>
+<input type="number" inputmode="decimal" id="extra" value="0.30" min="0" step="0.01">
+<label for="qty">Order quantity (items)</label>
+<input type="number" inputmode="decimal" id="qty" value="24" min="0" step="1">
+<label for="targetmargin">Target profit margin at wholesale (% of the wholesale price)</label>
+<input type="number" inputmode="decimal" id="targetmargin" value="20" min="0" max="90" step="1">
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Wholesale pricing results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row total"><span>Wholesale price per item</span><span class="val" id="r-wsprice">-</span></div>
+<div class="result-row"><span>Profit per item at wholesale</span><span class="val" id="r-profit">-</span></div>
+<div class="result-row"><span>Margin at wholesale</span><span class="val" id="r-margin">-</span></div>
+<div class="result-row"><span>Order revenue at this quantity</span><span class="val" id="r-revenue">-</span></div>
+<div class="result-row"><span>Order profit at this quantity</span><span class="val" id="r-orderprofit">-</span></div>
+<div class="result-row"><span>Minimum retail price for your target wholesale margin</span><span class="val" id="r-minretail">-</span></div>
+<div class="result-row"><span>Break-even wholesale (% of retail)</span><span class="val" id="r-be">-</span></div>
+<p class="small">Read the order profit line, not just the per-item line. Wholesale multiplies the per-item figure by the quantity, in either direction.</p>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+
+<h2>How the wholesale pricing formula works</h2>
+<div class="formula">Wholesale price = retail price × wholesale %<br>
+Profit per item = wholesale price − (true cost + extra wholesale cost per item)<br>
+Minimum retail for a target wholesale margin = (true cost + extra cost) ÷ (1 − target margin) ÷ wholesale %</div>
+<p>Price retail first, with wholesale already in mind. If a shop will take half the retail price, the retail price has to be at least double a wholesale price that covers your cost and leaves a margin. Setting retail from your direct sales alone, then discovering wholesale afterwards, is how makers end up supplying shops at a loss and calling it exposure.</p>
+
+<h2>Worked example</h2>
+<p>A candle retailing at $44.00, true cost $14.57, plus $0.30 per item in bulk packaging on a wholesale order. At the standard 50% of retail, the wholesale price is <strong>$22.00</strong>. Profit per item is 22.00 − 14.87 = <strong>$7.13</strong>, a 32.4% margin at wholesale. An order of 24 brings in $528.00 and <strong>$171.12 profit</strong>. The minimum retail price that still leaves a 20% wholesale margin is $37.18, so the $44.00 retail price has room in it. Break-even sits at 33.8% of retail: any shop offer below that share loses money on every item.</p>
+
+<h2>Common wholesale pricing mistakes</h2>
+<h3>1. Agreeing to 50% of a retail price that was never built for it</h3>
+<p>If retail was set as cost plus a small markup, half of retail is often below cost. Check the break-even percentage above before the conversation, not during it.</p>
+<h3>2. Forgetting the costs that only exist on wholesale orders</h3>
+<p>Bulk packaging, delivery, invoice time and remakes for a shop's quality check are real costs. The extra cost field exists for them; leaving it at zero flatters the order.</p>
+<h3>3. No minimum order</h3>
+<p>An order for six items carries nearly the same admin as an order for sixty. Set a minimum quantity and check the order profit at exactly that quantity.</p>
+<h3>4. One wholesale percentage for every product</h3>
+<p>A product with a 60% retail margin can fund a 50% wholesale cut. A product with a 30% retail margin cannot. Run each product separately.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>What is the standard wholesale price for handmade goods?</h3><p>The common starting point is 50% of the retail price: a shop that buys at half of retail keeps the other half as its margin. It is a convention, not a rule. Some shops work on 40% of retail, some on 60%. Always work out what the offered percentage does to your profit before you agree.</p><h3>What do I do if the wholesale price is below my cost?</h3><p>Do not take the order at that price. Raise the retail price first, then re-check wholesale, or keep the item direct-only. A wholesale order multiplies whatever the per-item figure is, good or bad, by the order quantity.</p><h3>Should I set a minimum order for wholesale?</h3><p>Yes. Setup, packing and delivery time are spread across the order, so a small order costs more per item than a large one. Set a minimum quantity or a minimum order value, and check the order profit figure at that quantity before you publish your terms.</p></section>
+<div class="note"><strong>Need the retail price or the true cost first?</strong> Work the product out in the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>, then bring both figures back here. Not sure the product is viable at any volume? Run the <a href="break-even-calculator.html">Break-Even Calculator</a>.</div>
+<p class="small">Last updated: December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent or stored. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent or stored.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function recalc() {
+  const retail = num('retail'), cost = num('cost'), wspct = num('wspct') / 100,
+        extra = num('extra'), qty = num('qty'), target = num('targetmargin') / 100;
+  const effCost = cost + extra;
+  const wsPrice = retail * wspct;
+  const profit = wsPrice - effCost;
+  const margin = wsPrice > 0 ? profit / wsPrice : NaN;
+  const revenue = wsPrice * qty;
+  const orderProfit = profit * qty;
+  const minRetail = (wspct > 0 && (1 - target) > 0) ? (effCost / (1 - target)) / wspct : NaN;
+  const bePct = retail > 0 ? effCost / retail * 100 : NaN;
+  setMoney('r-wsprice', wsPrice);
+  setMoney('r-profit', profit);
+  setText('r-margin', isFinite(margin) ? (margin * 100).toFixed(1) + '%' : '-');
+  setMoney('r-revenue', revenue);
+  setMoney('r-orderprofit', orderProfit);
+  setMoney('r-minretail', minRetail);
+  setText('r-be', isFinite(bePct) ? bePct.toFixed(1) + '%' : '-');
+  const warn = document.getElementById('warn');
+  if (retail > 0 && wsPrice < effCost) {
+    warn.style.display = 'block';
+    warn.textContent = 'This wholesale price is below your cost per item, so every item in the order loses money. Raise the retail price, negotiate a higher wholesale share, or keep this item direct-only.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+</body>
+</html>
