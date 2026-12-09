@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Rise Calculator for Makers: What to Charge When Costs Go Up</title>
+<meta name="description" content="Free price rise calculator for makers who sell: your current price and true cost, the cost increase, and your selling fees in; the price that keeps your profit, the price that keeps your margin, and what doing nothing costs per month.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css?v=20261209-1">
+<link rel="canonical" href="https://priceyourmake.com/price-rise-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Price Rise Calculator for Makers: What to Charge When Costs Go Up">
+<meta property="og:description" content="Free price rise calculator: when costs rise, see the price that keeps your profit per sale, the price that keeps your margin, and the monthly cost of leaving the price where it is.">
+<meta property="og:url" content="https://priceyourmake.com/price-rise-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Price Rise Calculator", "url": "https://priceyourmake.com/price-rise-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free price rise calculator for makers who sell: current price and true cost, the cost increase and selling fees in; the price that keeps profit per sale, the price that keeps margin, and the monthly cost of not rising."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I raise my price when my costs go up?", "acceptedAnswer": {"@type": "Answer", "text": "At minimum, enough to keep the same profit per sale: divide the new true cost plus the fixed fee plus your current profit per sale by one minus the fee percentage. On a $25 product whose cost rises from $13 to $14.30 with Etsy fees, that is $26.44. Keeping the same margin percentage takes a higher price, $27.42 on the same figures, because the fee is charged on the higher price too."}}, {"@type": "Question", "name": "What happens if I do not raise my price when costs rise?", "acceptedAnswer": {"@type": "Answer", "text": "The whole cost increase comes out of your profit. A $1.30 cost rise on a product selling 40 a month costs $52 a month, $624 a year, if the price stays put. This calculator shows that figure before you decide, so absorbing a rise is a choice with a number on it, not an accident."}}, {"@type": "Question", "name": "Should I keep the same profit per sale or the same margin percentage?", "acceptedAnswer": {"@type": "Answer", "text": "Keeping the same profit per sale is the floor: it pays you what the work paid before. Keeping the same margin percentage also protects you against the next rise and against fees, which are charged as a percentage of the higher price. Most makers who sell through a platform should aim at the margin figure and treat the profit figure as the minimum."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Price Rise Calculator</h1>
+<p class="lede">Materials, postage and fees go up whether your price does or not. This tool takes one product, applies the cost rise, and shows the two prices that protect you: the one that keeps the same profit per sale, and the one that keeps the same margin. It also shows what leaving the price alone costs you each month, so absorbing a rise is a decision, not a drift.</p></div></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
+<!-- AD SLOT: price-rise-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example: a product selling at $25 with a true cost of $13 (materials, labour, packaging and overhead share, the figure the other calculators on this site work out), sold on Etsy, facing a 10% cost rise and selling 40 a month. Replace them with your own.</p>
+<div class="calc">
+<section class="panel" aria-label="Price rise inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="price">Current selling price ($)</label>
+<input type="number" inputmode="decimal" id="price" value="25" min="0" step="0.01">
+<label for="cost">Current true cost per unit: materials, labour, packaging and overhead share ($)</label>
+<input type="number" inputmode="decimal" id="cost" value="13" min="0" step="0.01">
+<label for="rise">Cost increase you are facing (%)</label>
+<input type="number" inputmode="decimal" id="rise" value="10" min="0" max="500" step="0.1">
+<label for="channel">Selling channel</label>
+<select id="channel">
+<option value="custom">Custom: set fees myself</option>
+<option value="etsy" selected>Etsy: 9.5% + $0.45</option>
+<option value="card">Market / in person, card reader: 1.9% + $0</option>
+<option value="none">Direct / cash: no fees</option>
+</select>
+<p class="small" id="channel-note"></p>
+<label for="feepct">Selling fees (% of price)</label>
+<input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
+<label for="fixedfee">Fixed fee per sale ($)</label>
+<input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
+<label for="units">Units sold per month at the current price</label>
+<input type="number" inputmode="decimal" id="units" value="40" min="0" step="1">
+<label for="candidate">A rise you are considering, to test it (%)</label>
+<input type="number" inputmode="decimal" id="candidate" value="5" min="0" max="500" step="0.1">
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Price rise results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Profit per sale now</span><span class="val" id="r-profit">-</span></div>
+<div class="result-row"><span>Margin now</span><span class="val" id="r-margin">-</span></div>
+<div class="result-row"><span>True cost per unit after the rise</span><span class="val" id="r-newcost">-</span></div>
+<div class="result-row"><span>Profit per sale if the price stays put</span><span class="val" id="r-flatprofit">-</span></div>
+<div class="result-row"><span>Margin if the price stays put</span><span class="val" id="r-flatmargin">-</span></div>
+<div class="result-row"><span>Profit lost per month if the price stays put</span><span class="val" id="r-monthlyloss">-</span></div>
+<div class="result-row total"><span>Price that keeps the same profit per sale</span><span class="val" id="r-keepprofit">-</span></div>
+<div class="result-row"><span>Rise that price needs</span><span class="val" id="r-keepprofitrise">-</span></div>
+<div class="result-row total"><span>Price that keeps the same margin</span><span class="val" id="r-keepmargin">-</span></div>
+<div class="result-row"><span>Rise that price needs</span><span class="val" id="r-keepmarginrise">-</span></div>
+<div class="result-row"><span>Margin-keeping price rounded up to the nearest $0.50</span><span class="val" id="r-rounded">-</span></div>
+<div class="result-row"><span>Sales you could lose at the margin-keeping price and still earn the same total profit</span><span class="val" id="r-tolerance">-</span></div>
+<div class="result-row"><span>Price at the rise you are considering</span><span class="val" id="r-candidate">-</span></div>
+<div class="result-row"><span>Profit per sale at that price</span><span class="val" id="r-candidateprofit">-</span></div>
+<div class="result-row"><span>Margin at that price</span><span class="val" id="r-candidatemargin">-</span></div>
+<p class="small"><strong>Which price to pick:</strong> the profit-keeping price is the floor. Anything below it pays you less per sale than the work paid before the cost rise. The margin-keeping price is the recommendation for anything sold through a platform, because the fee is a percentage of the price: every future rise in fees or costs lands on a margin that is already thinner if you only protected the dollars. The sales-loss line is the reassurance: at the margin-keeping price you can sell fewer units and still come out even, which is why a modest rise on a product with loyal buyers rarely costs the volume people fear.</p>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+
+<h2>How the price rise formula works</h2>
+<div class="formula">Profit per sale = price × (1 − fee %) − fixed fee − true cost<br>
+New true cost = current true cost × (1 + cost increase)<br>
+Price keeping the same profit = (new cost + fixed fee + current profit) ÷ (1 − fee %)<br>
+Price keeping the same margin = (new cost + fixed fee) ÷ (1 − fee % − current margin)<br>
+Sales you can lose = 1 − (current profit per sale ÷ profit per sale at the new price)</div>
+<p>Two details do the damage when makers rise by feel. First, the fee is charged on the new, higher price, so adding the cost increase to the old price under-recovers: a $1.30 cost rise needs more than a $1.30 price rise once a 9.5% fee takes its cut of the extra. Second, the two honest targets give different answers. Protecting the dollars keeps this month's pay; protecting the margin keeps the business's shape, and it is the margin that the next fee change, postage rise or discount offer will be taken out of.</p>
+
+<h2>Worked example</h2>
+<p>Price $25, true cost $13, Etsy fees 9.5% plus $0.45, costs up 10%. Profit now is 25 × 0.905 − 0.45 − 13 = <strong>$9.18 a sale</strong>, a margin of <strong>36.7%</strong>. The new cost is <strong>$14.30</strong>. Leave the price at $25 and profit falls to <strong>$7.88 a sale</strong> (margin 31.5%): at 40 sales a month that is <strong>$52 a month, $624 a year</strong>, gone. The price that keeps $9.18 a sale is (14.30 + 0.45 + 9.18) ÷ 0.905 = <strong>$26.44</strong>, a rise of 5.7%. The price that keeps the 36.7% margin is (14.30 + 0.45) ÷ (1 − 0.095 − 0.367) = <strong>$27.42</strong>, a rise of 9.7%, which rounds to a shelf price of <strong>$27.50</strong>. At $27.42 the profit per sale rises to $10.06, so this maker could sell <strong>8.8% fewer units</strong> and still earn the same total profit as before the cost rise. The timid option, a 5% rise to $26.25, still leaves profit at $9.01 a sale: better than nothing, short of whole.</p>
+
+<h2>Common price rise mistakes</h2>
+<h3>1. Adding the cost rise to the price, dollar for dollar</h3>
+<p>The platform fee takes a percentage of the increase as well. Dollar-for-dollar feels fair and quietly under-recovers on every sale, forever.</p>
+<h3>2. Absorbing one rise, then every rise</h3>
+<p>One absorbed rise is a choice. Three in a row is a pay cut you gave yourself in instalments. The monthly loss line in this calculator is the figure to look at before deciding a rise is too small to bother passing on.</p>
+<h3>3. Rising everything by the same percentage</h3>
+<p>Cost rises land on products unevenly: the one built on the material that went up needs the rise, the others may not. Run this per product, bestsellers first, and leave the rest until their own costs move.</p>
+<h3>4. Apologising for the arithmetic</h3>
+<p>Regulars and wholesale accounts get notice and a plain reason ("resin is up 12% this year, so this line moves to $27.50 from the first of next month"). One-off listing buyers need no announcement at all. What neither group needs is a discount offered in the same breath as the rise.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How much should I raise my price when my costs go up?</h3><p>At minimum, enough to keep the same profit per sale: divide the new true cost plus the fixed fee plus your current profit per sale by one minus the fee percentage. On a $25 product whose cost rises from $13 to $14.30 with Etsy fees, that is $26.44. Keeping the same margin percentage takes a higher price, $27.42 on the same figures, because the fee is charged on the higher price too.</p><h3>What happens if I do not raise my price when costs rise?</h3><p>The whole cost increase comes out of your profit. A $1.30 cost rise on a product selling 40 a month costs $52 a month, $624 a year, if the price stays put. This calculator shows that figure before you decide, so absorbing a rise is a choice with a number on it, not an accident.</p><h3>Should I keep the same profit per sale or the same margin percentage?</h3><p>Keeping the same profit per sale is the floor: it pays you what the work paid before. Keeping the same margin percentage also protects you against the next rise and against fees, which are charged as a percentage of the higher price. Most makers who sell through a platform should aim at the margin figure and treat the profit figure as the minimum.</p></section>
+<div class="note"><strong>Not sure of your true cost?</strong> Work it out first in the <a href="product-pricing-calculator.html">Product Pricing Calculator</a> or your trade's calculator, then bring that cost figure back here. If the rise pushes your volume down, re-check the month in the <a href="break-even-calculator.html">Break-Even Calculator</a>.</div>
+<p class="small">Last updated: December 2026. Fee presets checked December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent anywhere. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Products you choose to save on the Product Pricing Calculator are stored only in your browser's local storage, on your device.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function recalc() {
+  const price = num('price'), cost = num('cost'), rise = num('rise') / 100,
+        feePct = num('feepct') / 100, fixedFee = num('fixedfee'),
+        units = num('units'), candPct = num('candidate') / 100;
+  const profit = price * (1 - feePct) - fixedFee - cost;
+  const margin = price > 0 ? profit / price : NaN;
+  const newCost = cost * (1 + rise);
+  const flatProfit = price * (1 - feePct) - fixedFee - newCost;
+  const flatMargin = price > 0 ? flatProfit / price : NaN;
+  const monthlyLoss = (profit - flatProfit) * units;
+  const keepProfit = (1 - feePct) > 0 ? (newCost + fixedFee + profit) / (1 - feePct) : NaN;
+  const keepMargin = (1 - feePct - margin) > 0 ? (newCost + fixedFee) / (1 - feePct - margin) : NaN;
+  const rounded = isFinite(keepMargin) ? Math.ceil(keepMargin * 2) / 2 : NaN;
+  const keepMarginProfit = isFinite(keepMargin) ? keepMargin * (1 - feePct) - fixedFee - newCost : NaN;
+  const tolerance = (profit > 0 && keepMarginProfit > 0) ? (1 - profit / keepMarginProfit) * 100 : NaN;
+  const candPrice = price * (1 + candPct);
+  const candProfit = candPrice * (1 - feePct) - fixedFee - newCost;
+  const candMargin = candPrice > 0 ? candProfit / candPrice : NaN;
+  function pct(n) { return isFinite(n) ? n.toFixed(1) + '%' : '-'; }
+  function risePct(p) { return (isFinite(p) && price > 0) ? pct((p / price - 1) * 100) : '-'; }
+  setMoney('r-profit', profit);
+  setText('r-margin', pct(margin * 100));
+  setMoney('r-newcost', newCost);
+  setMoney('r-flatprofit', flatProfit);
+  setText('r-flatmargin', pct(flatMargin * 100));
+  setMoney('r-monthlyloss', monthlyLoss);
+  setMoney('r-keepprofit', keepProfit);
+  setText('r-keepprofitrise', risePct(keepProfit));
+  setMoney('r-keepmargin', keepMargin);
+  setText('r-keepmarginrise', risePct(keepMargin));
+  setMoney('r-rounded', rounded);
+  setText('r-tolerance', pct(tolerance));
+  setMoney('r-candidate', candPrice);
+  setMoney('r-candidateprofit', candProfit);
+  setText('r-candidatemargin', pct(candMargin * 100));
+  const warn = document.getElementById('warn');
+  if (flatProfit < 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'At the current price, the cost rise puts this product into loss on every sale. This is not a rise you can absorb: the price has to move, the cost has to come down, or the product has to be retired.';
+  } else if (profit <= 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'This product is not making a profit even before the rise. Re-price it from true cost in the Product Pricing Calculator first; a rise calculated from a loss-making base only preserves the loss.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+</body>
+</html>
