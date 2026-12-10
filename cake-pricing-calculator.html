@@ -106,7 +106,14 @@
 <p class="small">A chat window forgets your cakes when it closes. This page does not have to. Save a cake here and it stays in this browser, on this device, ready to load back into the calculator next visit. Nothing is sent anywhere, and there is no account. Load a saved cake to bring its figures back into the calculator; change any figure and save again under the same name to update it.</p>
 <label for="save-name">Cake name</label>
 <input type="text" id="save-name" placeholder="For example: Three-tier wedding cake, 24 servings">
-<p style="margin:14px 0 0"><button type="button" class="btn" id="save-btn">Save cake</button> <button type="button" class="btn secondary" id="print-btn">Print saved price list</button></p>
+<label for="quote-business">Your business name (for customer quotes)</label>
+<input type="text" id="quote-business" placeholder="For example: Mia Bakes">
+<label for="quote-deposit">Deposit to book the date (%)</label>
+<input type="number" id="quote-deposit" value="50" min="0" max="100" step="1">
+<label for="quote-valid">Quote valid for (days)</label>
+<input type="number" id="quote-valid" value="14" min="1" max="90" step="1">
+<p style="margin:14px 0 0"><button type="button" class="btn" id="save-btn">Save cake</button> <button type="button" class="btn secondary" id="print-btn">Print saved price list</button> <button type="button" class="btn secondary" id="quote-btn">Print customer quote</button></p>
+<p class="small">The customer quote shows only what a customer should see: your business name, each cake, its price and price per serving, the deposit, the balance and the date the quote is valid until. Your costs, profit and hourly rate never appear on it.</p>
 <p class="small" id="save-status" aria-live="polite"></p>
 <div id="saved-wrap" hidden>
 <table id="saved-table"><thead><tr><th>Cake</th><th>True cost</th><th>Price</th><th>Profit</th><th>Per serving</th><th></th></tr></thead><tbody id="saved-body"></tbody></table>
@@ -146,6 +153,12 @@ Price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div>
 <p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
 <p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Cakes you choose to save on this page, and products you save on the Product Pricing Calculator, are stored only in your browser's local storage, on your device.</p>
 </div></footer>
+<style>
+#quote-sheet{display:none}
+@media print{body.quote-mode header,body.quote-mode main,body.quote-mode footer{display:none!important}body.quote-mode #quote-sheet{display:block;font-family:Georgia,serif;color:#000}}
+#quote-sheet table{border-collapse:collapse;width:100%}#quote-sheet th,#quote-sheet td{border-bottom:1px solid #999;padding:6px 4px;text-align:left}
+</style>
+<div id="quote-sheet" aria-hidden="true"></div>
 <script src="assets/common.js"></script>
 <script>
 function recalc() {
@@ -269,6 +282,33 @@ initCalculator(recalc);
   if (printBtn) printBtn.addEventListener('click', function () {
     if (loadAll().length === 0) { status('Save a cake first, then print the list.'); return; }
     window.print();
+  });
+  function moneyNum(s) { var n = parseFloat(String(s || '').replace(/[^0-9.\-]/g, '')); return isNaN(n) ? 0 : n; }
+  function moneyFmt(sym, n) { return sym + n.toFixed(2); }
+  var quoteBtn = document.getElementById('quote-btn');
+  if (quoteBtn) quoteBtn.addEventListener('click', function () {
+    var list = loadAll();
+    if (list.length === 0) { status('Save a cake first, then print a customer quote.'); return; }
+    var bizEl = document.getElementById('quote-business');
+    var biz = (bizEl && bizEl.value || '').trim() || 'Price quote';
+    var depPct = Math.min(100, Math.max(0, parseFloat((document.getElementById('quote-deposit') || {}).value) || 0));
+    var validDays = Math.max(1, parseInt((document.getElementById('quote-valid') || {}).value, 10) || 14);
+    var now = new Date(); var until = new Date(now.getTime() + validDays * 86400000);
+    function dstr(d) { return d.toLocaleDateString('en-AU'); }
+    var sym = '$'; var first = list[0]; if (first && first.price) { var m = String(first.price).match(/^[^0-9.\-]+/); if (m) sym = m[0]; }
+    var sheet = document.getElementById('quote-sheet'); if (!sheet) return;
+    var html = '<h1>' + biz.replace(/</g, '&lt;') + '</h1><p>Quote date: ' + dstr(now) + '<br>Valid until: ' + dstr(until) + '</p><table><thead><tr><th>Cake</th><th>Servings</th><th>Price per serving</th><th>Price</th><th>Deposit (' + depPct + '%)</th><th>Balance</th></tr></thead><tbody>';
+    list.forEach(function (p) {
+      var price = moneyNum(p.price); var dep = price * depPct / 100; var bal = price - dep;
+      var servings = (p.inputs && p.inputs.servings) ? String(p.inputs.servings) : '';
+      html += '<tr><td>' + String(p.name).replace(/</g, '&lt;') + '</td><td>' + servings + '</td><td>' + p.perserving + '</td><td>' + p.price + '</td><td>' + moneyFmt(sym, dep) + '</td><td>' + moneyFmt(sym, bal) + '</td></tr>';
+    });
+    html += '</tbody></table><p>The date is booked once the deposit is paid. Please quote this cake name when you reply.</p>';
+    sheet.innerHTML = html;
+    if (document.body && document.body.classList) document.body.classList.add('quote-mode');
+    if (window.print) window.print();
+    if (document.body && document.body.classList) document.body.classList.remove('quote-mode');
+    status('Customer quote prepared for printing. It shows prices, deposit and balance only, never your costs or profit.');
   });
   render();
 })();
