@@ -35,7 +35,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Friends, Family and Custom Pricing Calculator</h1>
-<p class="lede">Two requests eat a maker's profit quietly: the mates rate for friends and family, and the one-off custom order priced by guesswork. This tool puts numbers on both. It shows the discount that still pays you, the floor below which every sale loses money, what your mates rate costs you per month, and a custom price built from the extra materials and time the job actually takes.</p></div><img class="page-head-img" src="assets/img/friends-gift.jpg" alt="Hands tying twine around a brown paper parcel" width="1200" height="801" srcset="assets/img/friends-gift.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
+<p class="lede">Two requests eat a maker's profit quietly: the mates rate for friends and family, and the one-off custom order priced by guesswork. This tool puts numbers on both. It shows the discount that still pays you, the floor below which every sale loses money, what your mates rate costs you per month, and a custom price built from the extra materials and time the job actually takes.</p></div><img class="page-head-img" src="assets/img/friends-gift.jpg" alt="Hands tying twine around a brown paper parcel" width="1200" height="801" srcset="assets/img/friends-gift-480.jpg 480w, assets/img/friends-gift-800.jpg 800w, assets/img/friends-gift.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 <p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <!-- AD SLOT: friends-family-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
@@ -179,6 +179,16 @@ function recalc() {
   } else { warn.style.display = 'none'; }
 }
 initCalculator(recalc);
+</script>
+<script>
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
+    t.dataset.pymRetry = '1';
+    var src = t.getAttribute('src');
+    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+  }
+}, true);
 </script>
 </body>
 </html>

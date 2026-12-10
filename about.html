@@ -69,5 +69,15 @@
 <p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
 <p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Products you choose to save on the Product Pricing Calculator are stored only in your browser's local storage, on your device.</p>
 </div></footer>
+<script>
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
+    t.dataset.pymRetry = '1';
+    var src = t.getAttribute('src');
+    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+  }
+}, true);
+</script>
 </body>
 </html>

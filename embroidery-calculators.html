@@ -33,10 +33,10 @@
 <main class="wrap" id="main">
 <h1>Embroidery: price per item and per order</h1>
 <p class="lede">For machine embroiderers taking custom and bulk orders. The trade tool costs thread by stitch count and spreads setup across the order, with a minimum charge for small jobs.</p>
-<img class="hub-img" src="assets/img/embroidery-hoop.jpg" alt="Hands stitching a floral sprig in a wooden embroidery hoop" width="1067" height="1600" loading="lazy" srcset="assets/img/embroidery-hoop.jpg 1067w" sizes="(max-width:1152px) calc(100vw - 32px), 1088px">
+<img class="hub-img" src="assets/img/embroidery-hoop.jpg" alt="Hands stitching a floral sprig in a wooden embroidery hoop" width="800" height="1200" loading="lazy" srcset="assets/img/embroidery-hoop-480.jpg 320w, assets/img/embroidery-hoop-800.jpg 800w, assets/img/embroidery-hoop.jpg 800w" sizes="(max-width:1152px) calc(100vw - 32px), 1088px">
 <h2>The tools for this trade</h2>
 <div class="grid">
-<div class="card photo"><img class="ph" src="assets/img/embroidery-hoop.jpg" alt="Hands stitching a floral sprig in a wooden embroidery hoop" width="1067" height="1600" loading="lazy" srcset="assets/img/embroidery-hoop.jpg 1067w" sizes="(max-width:640px) calc(100vw - 32px), 360px">
+<div class="card photo"><img class="ph" src="assets/img/embroidery-hoop.jpg" alt="Hands stitching a floral sprig in a wooden embroidery hoop" width="800" height="1200" loading="lazy" srcset="assets/img/embroidery-hoop-480.jpg 320w, assets/img/embroidery-hoop-800.jpg 800w, assets/img/embroidery-hoop.jpg 800w" sizes="(max-width:640px) calc(100vw - 32px), 360px">
 <div class="card-body"><h3>Embroidery Pricing Calculator</h3><p>Thread costed by stitch count, setup spread over the order, a minimum order charge, per item price and batch quote.</p><a class="btn" href="embroidery-pricing-calculator.html">Price an embroidery order</a></div></div><div class="card"><div class="card-body"><h3>Wholesale Pricing Calculator</h3><p>For teamwear and uniform orders at volume, check the wholesale price against true cost before you agree a per item rate.</p><a class="btn" href="wholesale-pricing-calculator.html">Check wholesale</a></div></div>
 </div>
 <h2>Tools every maker in this trade also needs</h2>
@@ -59,5 +59,15 @@
 <p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
 <p>Privacy: this site sets no cookies and runs no tracking or analytics; the calculators run entirely in your browser.</p>
 </div></footer>
+<script>
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
+    t.dataset.pymRetry = '1';
+    var src = t.getAttribute('src');
+    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+  }
+}, true);
+</script>
 </body>
 </html>

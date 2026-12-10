@@ -35,7 +35,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Price Rise Calculator</h1>
-<p class="lede">Materials, postage and fees go up whether your price does or not. This tool takes one product, applies the cost rise, and shows the two prices that protect you: the one that keeps the same profit per sale, and the one that keeps the same margin. It also shows what leaving the price alone costs you each month, so absorbing a rise is a decision, not a drift.</p></div><img class="page-head-img" src="assets/img/price-rise-tags.jpg" alt="Red sale tags on a red background" width="1200" height="800" srcset="assets/img/price-rise-tags.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
+<p class="lede">Materials, postage and fees go up whether your price does or not. This tool takes one product, applies the cost rise, and shows the two prices that protect you: the one that keeps the same profit per sale, and the one that keeps the same margin. It also shows what leaving the price alone costs you each month, so absorbing a rise is a decision, not a drift.</p></div><img class="page-head-img" src="assets/img/price-rise-tags.jpg" alt="Red sale tags on a red background" width="1200" height="800" srcset="assets/img/price-rise-tags-480.jpg 480w, assets/img/price-rise-tags-800.jpg 800w, assets/img/price-rise-tags.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 <p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <!-- AD SLOT: price-rise-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
@@ -172,6 +172,16 @@ function recalc() {
   } else { warn.style.display = 'none'; }
 }
 initCalculator(recalc);
+</script>
+<script>
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
+    t.dataset.pymRetry = '1';
+    var src = t.getAttribute('src');
+    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+  }
+}, true);
 </script>
 </body>
 </html>

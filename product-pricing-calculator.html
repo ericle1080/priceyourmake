@@ -35,7 +35,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Product Pricing Calculator</h1>
-<p class="lede">The general version, for anything you make and sell: a tote bag, a print, a piece of jewellery. Materials, packaging, your time and overhead go in. A price that actually delivers your target margin, after the selling fees, comes out, with the wholesale price beside it.</p></div><img class="page-head-img" src="assets/img/product-packing.jpg" alt="Hands applying a label to a product box, swing tags on the table" width="1600" height="957" srcset="assets/img/product-packing.jpg 1600w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
+<p class="lede">The general version, for anything you make and sell: a tote bag, a print, a piece of jewellery. Materials, packaging, your time and overhead go in. A price that actually delivers your target margin, after the selling fees, comes out, with the wholesale price beside it.</p></div><img class="page-head-img" src="assets/img/product-packing.jpg" alt="Hands applying a label to a product box, swing tags on the table" width="1200" height="718" srcset="assets/img/product-packing-480.jpg 480w, assets/img/product-packing-800.jpg 800w, assets/img/product-packing.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 <p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <!-- AD SLOT: product-pricing-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
@@ -279,6 +279,16 @@ initCalculator(recalc);
   });
   render();
 })();
+</script>
+<script>
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
+    t.dataset.pymRetry = '1';
+    var src = t.getAttribute('src');
+    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+  }
+}, true);
 </script>
 </body>
 </html>

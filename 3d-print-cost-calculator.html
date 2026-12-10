@@ -35,7 +35,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>3D Print Cost Calculator</h1>
-<p class="lede">Your slicer tells you the plastic costs $2. It doesn't tell you about five hours of machine time, the failed print before it, or your twenty minutes of support removal. This calculator counts all of it.</p></div><img class="page-head-img" src="assets/img/3d-printing.jpg" alt="A 3D printer extruding orange plastic while printing a part" width="1600" height="1067" srcset="assets/img/3d-printing.jpg 1600w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
+<p class="lede">Your slicer tells you the plastic costs $2. It doesn't tell you about five hours of machine time, the failed print before it, or your twenty minutes of support removal. This calculator counts all of it.</p></div><img class="page-head-img" src="assets/img/3d-printing.jpg" alt="A 3D printer extruding orange plastic while printing a part" width="1200" height="800" srcset="assets/img/3d-printing-480.jpg 480w, assets/img/3d-printing-800.jpg 800w, assets/img/3d-printing.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 <p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <!-- AD SLOT: 3d-print-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
@@ -202,6 +202,16 @@ initCalculator(recalc);
   if (document.addEventListener) { document.addEventListener('input', render); document.addEventListener('change', render); }
   render();
 })();
+</script>
+<script>
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
+    t.dataset.pymRetry = '1';
+    var src = t.getAttribute('src');
+    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+  }
+}, true);
 </script>
 </body>
 </html>

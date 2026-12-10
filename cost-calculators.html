@@ -35,7 +35,7 @@
 <main class="wrap" id="main">
 <h1>Cost Calculators</h1>
 <p class="lede">A cost calculator answers the prior question: what does one of these actually cost me? Not the materials alone, the materials, the packaging, the share of overhead, and the time. Every tool here builds that full figure; most also carry it through to a price, because cost is where pricing starts.</p>
-<img class="hub-img" src="assets/img/craft-materials.jpg" alt="Leather, tools and craft materials laid out on a workbench" width="1600" height="1067" loading="lazy" srcset="assets/img/craft-materials.jpg 1600w" sizes="(max-width:1152px) calc(100vw - 32px), 1088px">
+<img class="hub-img" src="assets/img/craft-materials.jpg" alt="Leather, tools and craft materials laid out on a workbench" width="1200" height="800" loading="lazy" srcset="assets/img/craft-materials-480.jpg 480w, assets/img/craft-materials-800.jpg 800w, assets/img/craft-materials.jpg 1200w" sizes="(max-width:1152px) calc(100vw - 32px), 1088px">
 
 <!-- AD SLOT: cost-hub-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
 
@@ -74,5 +74,15 @@
 <p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
 <p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Products you choose to save on the Product Pricing Calculator are stored only in your browser's local storage, on your device.</p>
 </div></footer>
+<script>
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
+    t.dataset.pymRetry = '1';
+    var src = t.getAttribute('src');
+    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+  }
+}, true);
+</script>
 </body>
 </html>

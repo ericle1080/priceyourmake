@@ -33,7 +33,7 @@
 <main class="wrap" id="main">
 <h1>Christmas pricing for makers</h1>
 <p class="lede">Christmas is the busiest selling season for most makers, and the easiest one to work hard at for very little money. The four jobs below are where the profit usually leaks: celebration cakes priced on ingredients, market stalls booked without a break-even number, gift items discounted before the fees are counted, and postage absorbed in December when postage costs the most. Each job has a free calculator that does the full maths.</p>
-<img class="hub-img" src="assets/img/market-stall.jpg" alt="Carved wooden rolling pins and bowls displayed at a market stall" width="1000" height="678" loading="lazy" srcset="assets/img/market-stall.jpg 1000w" sizes="(max-width:1152px) calc(100vw - 32px), 1088px">
+<img class="hub-img" src="assets/img/market-stall.jpg" alt="Carved wooden rolling pins and bowls displayed at a market stall" width="1000" height="678" loading="lazy" srcset="assets/img/market-stall-480.jpg 480w, assets/img/market-stall-800.jpg 800w, assets/img/market-stall.jpg 1000w" sizes="(max-width:1152px) calc(100vw - 32px), 1088px">
 <h2>Christmas cakes and baking</h2>
 <p>Fruit cake, gingerbread and Christmas baking carry the same trap as a birthday cake, only bigger: the ingredient bill looks modest and the hours are not. On the worked example on the cake calculator, labour is $80 of a $113 true cost, and decorating hours grow at Christmas while the ingredient bill barely moves. Price the cake from true cost per serving, and cost anything you bake in batches (biscuits, puddings, preserves for hampers) from pack prices so the part-used bags of dried fruit and spice are counted once, not forgotten.</p>
 <p><a class="btn" href="cake-pricing-calculator.html">Price a Christmas cake</a> <a class="btn" href="recipe-cost-calculator.html">Cost a Christmas recipe batch</a></p>
@@ -57,5 +57,15 @@
 <p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
 <p>Privacy: this site sets no cookies and runs no tracking or analytics; the calculators run entirely in your browser.</p>
 </div></footer>
+<script>
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
+    t.dataset.pymRetry = '1';
+    var src = t.getAttribute('src');
+    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+  }
+}, true);
+</script>
 </body>
 </html>
