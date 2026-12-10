@@ -27,6 +27,7 @@
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
 <nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
 <a href="pricing-calculators.html">Pricing Calculators</a>
 <a href="cost-calculators.html">Cost Calculators</a>
 <a href="etsy-fee-calculator.html">Etsy Fees</a>
@@ -35,8 +36,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Break-Even Calculator</h1>
-<p class="lede">The question underneath every pricing decision: how many do I have to sell each month before the business pays for itself? Fixed monthly costs and the true cost of one unit go in; the break-even volume, the revenue it represents, and the lowest viable price at your expected volume come out.</p></div><img class="page-head-img" src="assets/img/break-even-sums.jpg" alt="A hand using a calculator beside a notebook of handwritten sums" width="1000" height="667" srcset="assets/img/break-even-sums-480.jpg 480w, assets/img/break-even-sums-800.jpg 800w, assets/img/break-even-sums.jpg 1000w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
-<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+<p class="lede">How many sales a month before the business pays for itself? Enter your fixed costs and per-unit profit to find the number.</p></div><img class="page-head-img" src="assets/img/break-even-sums.jpg" alt="A hand using a calculator beside a notebook of handwritten sums" width="1000" height="667" srcset="assets/img/break-even-sums-480.jpg 480w, assets/img/break-even-sums-800.jpg 800w, assets/img/break-even-sums.jpg 1000w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
 <!-- AD SLOT: break-even-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
 
@@ -59,12 +59,16 @@
 <h3>Per unit</h3>
 <label for="price">Selling price per unit ($)</label>
 <input type="number" inputmode="decimal" id="price" value="24" min="0" step="0.01">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
 <label for="materials">Materials per unit ($)</label>
 <input type="number" inputmode="decimal" id="materials" value="5.20" min="0" step="0.01">
 <label for="unitpack">Packaging per unit ($)</label>
 <input type="number" inputmode="decimal" id="unitpack" value="0.80" min="0" step="0.01">
 <label for="labour">Labour per unit ($: your minutes × your rate, worked out)</label>
 <input type="number" inputmode="decimal" id="labour" value="6.00" min="0" step="0.01">
+<label for="volume">Units you expect to sell per month</label>
+<input type="number" inputmode="decimal" id="volume" value="60" min="1" step="1">
+</details>
 <details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
 <label for="channel">Selling channel (sets the two fee fields below)</label>
 <p class="small" id="channel-note">Channel fees checked December 2026. The list adapts to your country where your browser reports one; every rate is editable below.</p>
@@ -79,8 +83,6 @@
 <label for="fixedfee">Fixed fee per sale ($)</label>
 <input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
 </details>
-<label for="volume">Units you expect to sell per month</label>
-<input type="number" inputmode="decimal" id="volume" value="60" min="1" step="1">
 </section>
 
 <section class="panel results" aria-live="polite" aria-label="Break-even results">
@@ -93,11 +95,15 @@
 <div class="result-row"><span>Break-even price at <span id="r-vol">-</span> units/month</span><span class="val" id="r-beprice">-</span></div>
 <div class="result-row"><span>Profit at <span id="r-vol2">-</span> units/month</span><span class="val" id="r-profit">-</span></div>
 <div class="warn" id="warn"></div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
 </section>
 </div>
 
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
 <h2>Profit at different volumes</h2>
-<p>The same figures, run at volumes around your break-even point. The pattern matters more than any single row: profit grows by the contribution amount for every unit past break-even, and shrinks by the same amount for every unit short of it.</p>
+<p>The same figures, run at volumes around your break-even point.</p>
+<p>The pattern matters more than any single row: profit grows by the contribution amount for every unit past break-even, and shrinks by the same amount for every unit short of it.</p>
 <table>
 <thead><tr><th scope="col">Units per month</th><th scope="col">Revenue</th><th scope="col">Total costs</th><th scope="col">Profit</th></tr></thead>
 <tbody id="be-table"><tr><td colspan="4">Enter your figures to see the table.</td></tr></tbody>
@@ -107,10 +113,15 @@
 <div class="formula">Contribution per unit = price − variable cost per unit − selling fees at that price<br>
 Break-even units = fixed monthly costs ÷ contribution per unit<br>
 Break-even price at a given volume = (variable cost + fixed fee + fixed costs ÷ volume) ÷ (1 − fee %)</div>
-<p>Break-even is a volume question before it is a price question. Every unit sold contributes the same amount toward the fixed costs; the month turns profitable at the unit where those contributions finish paying the fixed bill. That is why the same product can be a sound business at 60 units a month and a slow loss at 25, nothing about the product changed.</p>
+<p>Break-even is a volume question before it is a price question. Every unit sold contributes the same amount toward the fixed costs; the month turns profitable at the unit where those contributions finish paying the fixed bill.</p>
+<p>That is why the same product can be a sound business at 60 units a month and a slow loss at 25, nothing about the product changed.</p>
 
 <h2>Worked example</h2>
-<p>Fixed costs: stall $180, software $29, insurance $45, other $46: <strong>$300 a month</strong>. A product at $24 with $5.20 materials, $0.80 packaging and $6.00 labour has a variable cost of $12.00; Etsy fees at that price take another $2.73, leaving a <strong>contribution of $9.27 per unit</strong>. Break-even is 300 ÷ 9.27 = 32.4, call it <strong>33 units a month</strong>, $792 in revenue. At the expected 60 units, profit is <strong>$256.20 a month</strong>, and the price could fall as low as $19.28 at that volume before the business stops covering its costs.</p>
+<p>Fixed costs: stall $180, software $29, insurance $45, other $46: <strong>$300 a month</strong>.</p>
+<p>A product at $24 with $5.20 materials, $0.80 packaging and $6.00 labour has a variable cost of $12.00;</p>
+<p>Etsy fees at that price take another $2.73, leaving a <strong>contribution of $9.27 per unit</strong>.</p>
+<p>Break-even is 300 ÷ 9.27 = 32.4, call it <strong>33 units a month</strong>, $792 in revenue.</p>
+<p>At the expected 60 units, profit is <strong>$256.20 a month</strong>, and the price could fall as low as $19.28 at that volume before the business stops covering its costs.</p>
 
 <h2>Common break-even mistakes</h2>
 <h3>1. Leaving labour out of variable cost</h3>
@@ -122,7 +133,10 @@ Break-even price at a given volume = (variable cost + fixed fee + fixed costs ÷
 <h3>4. Treating break-even as the goal</h3>
 <p>Break-even is the floor, not the target. It says nothing about paying you a wage beyond the labour already counted, replacing equipment, or surviving a quiet quarter, price above it, deliberately.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>What counts as a fixed cost for a home-based maker?</h3><p>Anything you pay whether you sell one item or none: stall or rent share, software subscriptions, insurance, website and listing costs, equipment leases, market fees paid in advance. Power and materials scale with what you make, so they belong in variable cost per unit instead.</p><h3>Should my own labour be in the break-even calculation?</h3><p>Yes, as a variable cost per unit, at the rate you would accept from an employer. A break-even point that only works with unpaid labour is not a break-even point, it is the sales level at which you stop losing money on everything except your time.</p><h3>What if my break-even volume is higher than I can produce?</h3><p>Then the numbers are telling you something specific: either the price rises, the variable cost falls, or the fixed costs come down. Run each option through this calculator before choosing, a $2 price rise and a $2 materials saving look identical here, but they are not identical in the market.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>What counts as a fixed cost for a home-based maker?</h3><p>Anything you pay whether you sell one item or none: stall or rent share, software subscriptions, insurance, website and listing costs, equipment leases, market fees paid in advance.</p>
+<p>Power and materials scale with what you make, so they belong in variable cost per unit instead.</p><h3>Should my own labour be in the break-even calculation?</h3><p>Yes, as a variable cost per unit, at the rate you would accept from an employer.</p>
+<p>A break-even point that only works with unpaid labour is not a break-even point, it is the sales level at which you stop losing money on everything except your time.</p><h3>What if my break-even volume is higher than I can produce?</h3><p>Then the numbers are telling you something specific: either the price rises, the variable cost falls, or the fixed costs come down.</p>
+<p>Run each option through this calculator before choosing, a $2 price rise and a $2 materials saving look identical here, but they are not identical in the market.</p></section>
 <div class="note"><strong>Break-even volume out of reach?</strong> Work the price first with the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>, then re-run this page. The two numbers, price and volume, have to be solved together.</div>
 <p class="small">Last updated: December 2026.</p>
 </main>

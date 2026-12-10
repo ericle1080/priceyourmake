@@ -27,6 +27,7 @@
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
 <nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
 <a href="pricing-calculators.html">Pricing Calculators</a>
 <a href="cost-calculators.html">Cost Calculators</a>
 <a href="etsy-fee-calculator.html">Etsy Fees</a>
@@ -35,8 +36,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Cake Pricing Calculator</h1>
-<p class="lede">Enter what a cake really costs you, including your hours, and get a price you can defend, per cake and per serving. The defaults below are a real worked example: a 24-serving custom cake.</p></div><img class="page-head-img" src="assets/img/cake-decorating.jpg" alt="Hand piping pink rosettes onto a layer cake" width="800" height="1200" srcset="assets/img/cake-decorating-480.jpg 320w, assets/img/cake-decorating-800.jpg 800w, assets/img/cake-decorating.jpg 800w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
-<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+<p class="lede">Enter what a cake really costs, including your hours, and get a price you can defend, per cake and per serving.</p></div><img class="page-head-img" src="assets/img/cake-decorating.jpg" alt="Hand piping pink rosettes onto a layer cake" width="800" height="1200" srcset="assets/img/cake-decorating-480.jpg 320w, assets/img/cake-decorating-800.jpg 800w, assets/img/cake-decorating.jpg 800w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
 <!-- AD SLOT: cake-pricing-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
 
@@ -56,13 +56,16 @@
 <input type="number" inputmode="decimal" id="hours" value="4" min="0" step="0.25">
 <label for="rate">Your hourly rate ($)</label>
 <input type="number" inputmode="decimal" id="rate" value="20" min="0" step="0.5">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
 <label for="overhead">Overhead share for this cake: power, equipment wear, spoilage ($)</label>
 <input type="number" inputmode="decimal" id="overhead" value="5" min="0" step="0.01">
-<p class="small">Using the fully loaded rate from the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a>? That rate already includes overhead, so set this field to 0. Or use that tool's labour component as your hourly rate here and keep this overhead figure. Never both for the same costs.</p>
+<p class="small">Using the fully loaded rate from the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a>? That rate already includes overhead, so set this field to 0.</p>
+<p class="small">Or use that tool's labour component as your hourly rate here and keep this overhead figure. Never both for the same costs.</p>
 <label for="servings">Servings</label>
 <input type="number" inputmode="decimal" id="servings" value="24" min="1" step="1">
 <label for="margin">Target profit margin (% of the selling price)</label>
 <input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
+</details>
 <details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
 <label for="channel">Selling channel (sets the two fee fields below)</label>
 <p class="small" id="channel-note">Channel fees checked December 2026. The list adapts to your country where your browser reports one; every rate is editable below.</p>
@@ -97,13 +100,18 @@
 <p class="small bb-note">Percentages are rounded to the nearest whole number and may not add up to 100%.</p>
 </div>
 <div class="warn" id="warn"></div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
 </section>
 </div>
+
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 
 <section class="panel" aria-label="Saved cakes" style="margin:24px 0">
 <h3 style="margin-top:0">Save this cake</h3>
-<p class="small">A chat window forgets your cakes when it closes. This page does not have to. Save a cake here and it stays in this browser, on this device, ready to load back into the calculator next visit. Nothing is sent anywhere, and there is no account. Load a saved cake to bring its figures back into the calculator; change any figure and save again under the same name to update it.</p>
+<p class="small">A chat window forgets your cakes when it closes. This page does not have to.</p>
+<p class="small">Save a cake here and it stays in this browser, on this device, ready to load back into the calculator next visit.</p>
+<p class="small">Nothing is sent anywhere, and there is no account. Load a saved cake to bring its figures back into the calculator; change any figure and save again under the same name to update it.</p>
 <label for="save-name">Cake name</label>
 <input type="text" id="save-name" placeholder="For example: Three-tier wedding cake, 24 servings">
 <label for="quote-business">Your business name (for customer quotes)</label>
@@ -113,7 +121,8 @@
 <label for="quote-valid">Quote valid for (days)</label>
 <input type="number" id="quote-valid" value="14" min="1" max="90" step="1">
 <p style="margin:14px 0 0"><button type="button" class="btn" id="save-btn">Save cake</button> <button type="button" class="btn secondary" id="print-btn">Print saved price list</button> <button type="button" class="btn secondary" id="quote-btn">Print customer quote</button></p>
-<p class="small">The customer quote shows only what a customer should see: your business name, each cake, its price and price per serving, the deposit, the balance and the date the quote is valid until. Your costs, profit and hourly rate never appear on it.</p>
+<p class="small">The customer quote shows only what a customer should see: your business name, each cake, its price and price per serving, the deposit, the balance and the date the quote is valid until.</p>
+<p class="small">Your costs, profit and hourly rate never appear on it.</p>
 <p class="small" id="save-status" aria-live="polite"></p>
 <div id="saved-wrap" hidden>
 <table id="saved-table"><thead><tr><th>Cake</th><th>True cost</th><th>Price</th><th>Profit</th><th>Per serving</th><th></th></tr></thead><tbody id="saved-body"></tbody></table>
@@ -124,16 +133,25 @@
 <h2>How the cake pricing formula works</h2>
 <div class="formula">True cost = ingredients + decorations + packaging + (hours × hourly rate) + overhead<br>
 Price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div>
-<p>Two ideas do the heavy lifting. First, <strong>your time is a cost, not the profit</strong>. In the default example, the ingredients are $18 but the four hours of work are $80, about 71% of the $113 true cost. A cake priced off ingredients alone is priced off barely a quarter of its real cost. Second, <strong>margin is a share of the selling price, not a mark-up on cost</strong>. Adding 30% to a $113 cost gives $146.90, which is only a 23% margin. Dividing by (1 − 0.30) gives $161.43, which actually leaves 30%. At four cakes a week, that one distinction is worth roughly $3,000 a year.</p>
+<p>Two ideas do the heavy lifting. First, <strong>your time is a cost, not the profit</strong>. In the default example, the ingredients are $18 but the four hours of work are $80, about 71% of the $113 true cost.</p>
+<p>A cake priced off ingredients alone is priced off barely a quarter of its real cost.</p>
+<p>Second, <strong>margin is a share of the selling price, not a mark-up on cost</strong>. Adding 30% to a $113 cost gives $146.90, which is only a 23% margin.</p>
+<p>Dividing by (1 − 0.30) gives $161.43, which actually leaves 30%. At four cakes a week, that one distinction is worth roughly $3,000 a year.</p>
 
 <h2>Worked example</h2>
-<p>A 24-serving custom cake: $18 ingredients, $6 decorations, $4 board and box, 4 hours at $20/hour ($80), $5 overhead. True cost <strong>$113</strong>. At a 30% target margin with no selling fees, the price is $113 ÷ 0.70 = <strong>$161.43</strong>, $6.73 per serving, $48.43 profit, and effective earnings of ($48.43 + $80) ÷ 4 = <strong>$32.11 per hour</strong>. That is a price you can say out loud without apologising.</p>
+<p>A 24-serving custom cake: $18 ingredients, $6 decorations, $4 board and box, 4 hours at $20/hour ($80), $5 overhead. True cost <strong>$113</strong>.</p>
+<p>At a 30% target margin with no selling fees, the price is $113 ÷ 0.70 = <strong>$161.43</strong>, $6.73 per serving, $48.43 profit, and effective earnings of ($48.43 + $80) ÷ 4 = <strong>$32.11 per hour</strong>.</p>
+<p>That is a price you can say out loud without apologising.</p>
 
-<p>One decision to make before you quote: which serving chart you count from. Wilton's wedding chart cuts smaller slices (about 2.5 × 5 cm) and returns more servings from the same tin than its party chart. Either is defensible; mixing them is not. Name the chart in the quote and use it for every cake, or your per-serving price means something different each time.</p>
+<p>One decision to make before you quote: which serving chart you count from.</p>
+<p>Wilton's wedding chart cuts smaller slices (about 2.5 × 5 cm) and returns more servings from the same tin than its party chart.</p>
+<p>Either is defensible; mixing them is not. Name the chart in the quote and use it for every cake, or your per-serving price means something different each time.</p>
 
 <h2>Common cake pricing mistakes</h2>
 <h3>1. The ingredients × 3 trap</h3>
-<p>The old rule of thumb, triple the ingredient cost, gives $18 × 3 = <strong>$54</strong> for the cake above. Against a true cost of $113, you would pay $59 of your own money and time for the privilege of baking it. The rule dates from an era of cheap ingredients and uncounted home labour. Ignore it.</p>
+<p>The old rule of thumb, triple the ingredient cost, gives $18 × 3 = <strong>$54</strong> for the cake above.</p>
+<p>Against a true cost of $113, you would pay $59 of your own money and time for the privilege of baking it.</p>
+<p>The rule dates from an era of cheap ingredients and uncounted home labour. Ignore it.</p>
 <h3>2. Forgetting the invisible hours</h3>
 <p>Shopping, answering messages, washing up, delivery. If it happens because of the order, it goes in the hours box.</p>
 <h3>3. Pricing against the supermarket</h3>

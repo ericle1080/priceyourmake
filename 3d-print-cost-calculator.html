@@ -27,6 +27,7 @@
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
 <nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
 <a href="pricing-calculators.html">Pricing Calculators</a>
 <a href="cost-calculators.html">Cost Calculators</a>
 <a href="etsy-fee-calculator.html">Etsy Fees</a>
@@ -35,8 +36,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>3D Print Cost Calculator</h1>
-<p class="lede">Your slicer tells you the plastic costs $2. It doesn't tell you about five hours of machine time, the failed print before it, or your twenty minutes of support removal. This calculator counts all of it.</p></div><img class="page-head-img" src="assets/img/3d-printing.jpg" alt="A 3D printer extruding orange plastic while printing a part" width="1200" height="800" srcset="assets/img/3d-printing-480.jpg 480w, assets/img/3d-printing-800.jpg 800w, assets/img/3d-printing.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
-<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+<p class="lede">Your slicer says the plastic costs $2. It leaves out machine time, failed prints and your labour. This tool adds them all.</p></div><img class="page-head-img" src="assets/img/3d-printing.jpg" alt="A 3D printer extruding orange plastic while printing a part" width="1200" height="800" srcset="assets/img/3d-printing-480.jpg 480w, assets/img/3d-printing-800.jpg 800w, assets/img/3d-printing.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
 <!-- AD SLOT: 3d-print-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
 
@@ -56,6 +56,7 @@
 <input type="number" inputmode="decimal" id="hours" value="5" min="0" step="0.1">
 <label for="watts">Printer power draw (watts: ~150 FDM, ~50 resin)</label>
 <input type="number" inputmode="decimal" id="watts" value="150" min="0" step="5">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
 <label for="kwh">Electricity price ($ per kWh)</label>
 <input type="number" inputmode="decimal" id="kwh" value="0.30" min="0" step="0.01">
 <label for="wear">Machine wear &amp; depreciation ($ per print hour: nozzles, FEP, build plate, the printer itself)</label>
@@ -70,6 +71,7 @@
 <input type="number" inputmode="decimal" id="pack" value="1.40" min="0" step="0.01">
 <label for="margin">Target profit margin (% of the selling price)</label>
 <input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
+</details>
 <details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
 <label for="channel">Selling channel (sets the two fee fields below)</label>
 <p class="small" id="channel-note">Channel fees checked December 2026. The list adapts to your country where your browser reports one; every rate is editable below.</p>
@@ -104,8 +106,11 @@
 <p class="small bb-note">Percentages are rounded to the nearest whole number and may not add up to 100%.</p>
 </div>
 <div class="warn" id="warn"></div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
 </section>
 </div>
+
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <h2>How the 3D print cost formula works</h2>
 <div class="formula">Material = (material used ÷ spool size) × spool price<br>
@@ -113,22 +118,22 @@ Electricity = (watts ÷ 1000) × print hours × price per kWh<br>
 Failure buffer = failure % × (material + electricity + machine wear)<br>
 True cost = material + electricity + machine wear + failure buffer + post-processing labour + packaging<br>
 Selling price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div>
-<p>A print has four cost pillars, and the slicer only shows you one of them. Material is the visible one. Machine time is the quiet one: electricity is small, but wear is real, nozzles, FEP film, build plates and eventually the printer itself are consumed by the hour. Failure is the one most often left out: at a 10% failure rate, one print in ten is pure cost, and the nine good ones have to carry it. Labour is the one sellers most often give away: twenty minutes of support removal, washing, curing and packing is skilled time, priced here at your rate like any other job.</p>
+<p>A print has four cost pillars, and the slicer only shows you one of them. Material is the visible one.</p><p>Machine time is the quiet one: electricity is small, but wear is real, nozzles, FEP film, build plates and eventually the printer itself are consumed by the hour.</p><p>Failure is the one most often left out: at a 10% failure rate, one print in ten is pure cost, and the nine good ones have to carry it.</p><p>Labour is the one sellers most often give away: twenty minutes of support removal, washing, curing and packing is skilled time, priced here at your rate like any other job.</p>
 
 <h2>Worked example</h2>
-<p>A 100 g PLA part from a $25/kg spool: material $2.50. Five print hours at 150 W and $0.30/kWh: $0.23 electricity, plus machine wear at $0.50/hour = $2.50. Failure buffer at 10% of ($2.50 + $0.23 + $2.50) = $0.52. Twenty minutes of post-processing at $25/hour = $8.33, packaging $1.40. <strong>True cost: $15.48</strong>, for a part whose plastic costs two dollars fifty. Sold on Etsy at a 30% margin with fees built in: <strong>$26.33</strong>.</p>
+<p>A 100 g PLA part from a $25/kg spool: material $2.50. Five print hours at 150 W and $0.30/kWh: $0.23 electricity, plus machine wear at $0.50/hour = $2.50.</p><p>Failure buffer at 10% of ($2.50 + $0.23 + $2.50) = $0.52. Twenty minutes of post-processing at $25/hour = $8.33, packaging $1.40.</p><p><strong>True cost: $15.48</strong>, for a part whose plastic costs two dollars fifty. Sold on Etsy at a 30% margin with fees built in: <strong>$26.33</strong>.</p>
 
 <h2>Common 3D print pricing mistakes</h2>
 <h3>1. Pricing from the slicer's material figure</h3>
 <p>The slicer prices plastic. It does not price the five hours your printer couldn't print anything else, or your evening with a flush cutter. See the worked example: material was 16% of the true cost.</p>
 <h3>2. Pretending failures don't happen</h3>
-<p>Warping, bed adhesion, support failure mid-print. If you don't load a failure buffer, your good prints are subsidising your failed ones, set the % to what your last month actually looked like (10% FDM and 15% resin are common starting points).</p>
+<p>Warping, bed adhesion, support failure mid-print. If you don't load a failure buffer, your good prints are subsidising your failed ones.</p><p>Set the % to what your last month actually looked like (10% FDM and 15% resin are common starting points).</p>
 <h3>3. Forgetting resin consumables</h3>
 <p>Resin sellers: gloves, IPA, paper towel and FEP wear are real per-print costs. Add them into packaging or raise the wear rate, just don't leave them at zero.</p>
 <h3>4. Quoting per part from a full plate</h3>
 <p>Batch printing divides machine time beautifully, but only enter the per-part hours and material, or you'll charge eight customers for the same plate.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>What failure rate should I enter?</h3><p>Your actual rate from the last month of printing is the only correct figure. If you have not tracked it, 10% for FDM and 15% for resin are reasonable starting points, then measure and update it.</p><h3>Do I enter grams or millilitres?</h3><p>Use the unit your material is sold and measured in: grams for filament, millilitres for resin. The spool or bottle size must be in the same unit as the amount used per part.</p><h3>Why is electricity so small compared with machine wear?</h3><p>A typical FDM printer draws about 150 W, so five hours uses under one kilowatt-hour. Wear is different: nozzles, build plates, FEP film and the printer itself are consumed in proportion to hours run, and replacing them costs far more than the power.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>What failure rate should I enter?</h3><p>Your actual rate from the last month of printing is the only correct figure. If you have not tracked it, 10% for FDM and 15% for resin are reasonable starting points, then measure and update it.</p><h3>Do I enter grams or millilitres?</h3><p>Use the unit your material is sold and measured in: grams for filament, millilitres for resin. The spool or bottle size must be in the same unit as the amount used per part.</p><h3>Why is electricity so small compared with machine wear?</h3><p>A typical FDM printer draws about 150 W, so five hours uses under one kilowatt-hour.</p><p>Wear is different: nozzles, build plates, FEP film and the printer itself are consumed in proportion to hours run, and replacing them costs far more than the power.</p></section>
 <div class="note"><strong>Selling prints on Etsy?</strong> Cross-check the selling price in the <a href="etsy-fee-calculator.html">Etsy Fee &amp; Profit Calculator</a>, especially with Offsite Ads switched on. Costing food or craft products too? See the <a href="cake-pricing-calculator.html">Cake Pricing Calculator</a>.</div>
 <p class="small">Last updated: December 2026. Fee defaults checked against Etsy’s published policy, December 2026.</p>
 </main>

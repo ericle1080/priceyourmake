@@ -27,6 +27,7 @@
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
 <nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
 <a href="pricing-calculators.html">Pricing Calculators</a>
 <a href="cost-calculators.html">Cost Calculators</a>
 <a href="etsy-fee-calculator.html">Etsy Fees</a>
@@ -35,8 +36,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Etsy Fee &amp; Profit Calculator</h1>
-<p class="lede">Etsy takes its cut in at least four places, and one of them, Offsite Ads, only shows up on some orders. Put in a price and your costs; see every fee, and what is actually left.</p></div><img class="page-head-img" src="assets/img/market-stall.jpg" alt="Carved wooden rolling pins and bowls displayed at a market stall" width="1000" height="678" srcset="assets/img/market-stall-480.jpg 480w, assets/img/market-stall-800.jpg 800w, assets/img/market-stall.jpg 1000w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
-<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter. The fee percentages start at the published defaults and can be changed in the fields below, so check them against your own shop before you rely on the result.</p>
+<p class="lede">Etsy takes its cut in at least four places, and Offsite Ads only shows up on some orders. See every fee on your price.</p></div><img class="page-head-img" src="assets/img/market-stall.jpg" alt="Carved wooden rolling pins and bowls displayed at a market stall" width="1000" height="678" srcset="assets/img/market-stall-480.jpg 480w, assets/img/market-stall-800.jpg 800w, assets/img/market-stall.jpg 1000w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
 <!-- AD SLOT: etsy-fee-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
 
@@ -57,6 +57,7 @@
 <label for="packcost">Packaging cost ($)</label>
 <input type="number" inputmode="decimal" id="packcost" value="0.50" min="0" step="0.01">
 
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
 <h3>Fee settings (defaults are Etsy's published US rates: edit to match your shop)</h3>
 <label for="transpct">Transaction fee (%)</label>
 <input type="number" inputmode="decimal" id="transpct" value="6.5" min="0" step="0.1">
@@ -73,6 +74,7 @@
 <select id="offsiterate"><option value="15" selected>15%</option><option value="12">12%</option></select>
 <label for="offsitecap">Offsite Ads cap per order (Etsy caps this fee at US$100; if your shop prices in another currency, enter US$100 converted into that currency)</label>
 <input type="number" inputmode="decimal" id="offsitecap" value="100" min="0" step="0.01">
+</details>
 </section>
 
 <section class="panel results" aria-live="polite" aria-label="Etsy fee results">
@@ -89,29 +91,46 @@
 <div class="result-row"><span>Profit margin (of what the buyer paid)</span><span class="val" id="r-margin">-</span></div>
 <div class="result-row"><span>Net profit if this order had NO Offsite Ads fee</span><span class="val" id="r-profitnoads">-</span></div>
 <div class="warn" id="warn"></div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
 </section>
 </div>
+
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter.</p>
+<p class="estimate-note">The fee percentages start at the published defaults and can be changed in the fields below, so check them against your own shop before you rely on the result.</p>
 
 <h2>How Etsy fees work</h2>
 <div class="formula">Fees are charged on the total the buyer pays: item price + shipping charged.<br>
 Transaction 6.5% · Payment processing 3% + $0.25 (US) · Listing $0.20 per item · Regulatory fee where it applies · Offsite Ads 15%, or 12% once a shop has reached the US$10,000 threshold, on orders that come from Etsy's ads (capped at US$100 per order; the cap field above is editable so you can enter that cap in your own currency).</div>
-<p>The detail sellers miss is the base: most Etsy fees apply to <strong>price plus shipping charged</strong>, not just the item price, so "free shipping" built into a higher price and shipping charged separately can produce different fee bills for the same money in your pocket. Payment processing rates and regulatory fees vary by country, which is why every figure here is editable: set them once from your own Etsy payment account page and save a note of them.</p>
+<p>The detail sellers miss is the base: most Etsy fees apply to <strong>price plus shipping charged</strong>, not just the item price.</p>
+<p>So "free shipping" built into a higher price and shipping charged separately can produce different fee bills for the same money in your pocket.</p>
+<p>Payment processing rates and regulatory fees vary by country, which is why every figure here is editable: set them once from your own Etsy payment account page and save a note of them.</p>
 
-<p class="small"><strong>Fee sources:</strong> Etsy’s published fee policy and Help Centre, as of December 2026: transaction fee 6.5% of price + shipping; US payment processing 3% + $0.25; listing fee $0.20 per item; Offsite Ads 15% (shops that have always made under US$10,000 in any 365-day period; those shops may opt out) or 12% once a shop has reached US$10,000 in any 365-day period (participation is then mandatory for the life of the shop), capped at US$100 per order; regulatory operating fee applies in some countries and is 0% in the US. Rates change and vary by country, confirm against your own Etsy payment account.</p>
+<p class="small"><strong>Fee sources:</strong> Etsy’s published fee policy and Help Centre, as of December 2026: transaction fee 6.5% of price + shipping; US payment processing 3% + $0.25; listing fee $0.20 per item.</p>
+<p class="small">Offsite Ads 15% (shops that have always made under US$10,000 in any 365-day period; those shops may opt out).</p>
+<p class="small">Or 12% once a shop has reached US$10,000 in any 365-day period (participation is then mandatory for the life of the shop), capped at US$100 per order.</p>
+<p class="small">Regulatory operating fee applies in some countries and is 0% in the US. Rates change and vary by country, confirm against your own Etsy payment account.</p>
 <h2>Worked example</h2>
-<p>A $25 item with $5 shipping charged: the buyer pays $30. Transaction fee 6.5% = $1.95; payment processing 3% + $0.25 = $1.15; listing $0.20. Total fees <strong>$3.30</strong>. Against $6.00 item cost, $4.50 postage and $0.50 packaging, net profit is <strong>$15.70</strong>, a 52.3% margin. Now tick the Offsite Ads box on the same order at 15%, the rate for a shop under the US$10,000 threshold: the fee jumps by $4.50 and profit falls to $11.20. Same product, same price, a quarter of the profit gone to an ad you didn't choose to run.</p>
+<p>A $25 item with $5 shipping charged: the buyer pays $30. Transaction fee 6.5% = $1.95; payment processing 3% + $0.25 = $1.15; listing $0.20. Total fees <strong>$3.30</strong>.</p>
+<p>Against $6.00 item cost, $4.50 postage and $0.50 packaging, net profit is <strong>$15.70</strong>, a 52.3% margin.</p>
+<p>Now tick the Offsite Ads box on the same order at 15%, the rate for a shop under the US$10,000 threshold: the fee jumps by $4.50 and profit falls to $11.20.</p>
+<p>Same product, same price, a quarter of the profit gone to an ad you didn't choose to run.</p>
 
 <h2>Common Etsy fee mistakes</h2>
 <h3>1. Costing fees on the item price only</h3>
 <p>Fees ride on shipping too. Price your shipping with the same care as your item.</p>
 <h3>2. Forgetting Offsite Ads exists until it bills you</h3>
-<p>Shops that have reached US$10,000 in sales in any 365-day period cannot opt out, and pay the discounted 12% for the life of the shop. Shops below the threshold pay 15% but can opt out. If an Offsite Ads order loses money at your current price, this calculator will tell you. The fix is a higher price or a higher-value product, because the ads will keep coming.</p>
+<p>Shops that have reached US$10,000 in sales in any 365-day period cannot opt out, and pay the discounted 12% for the life of the shop.</p>
+<p>Shops below the threshold pay 15% but can opt out. If an Offsite Ads order loses money at your current price, this calculator will tell you.</p>
+<p>The fix is a higher price or a higher-value product, because the ads will keep coming.</p>
 <h3>3. Treating the listing fee as free</h3>
 <p>$0.20 sounds like nothing until a low-priced item renews through several listing cycles unsold. On a $5 item, two renewals are 8% of the price.</p>
 <h3>4. Using another country's fee figures</h3>
-<p>Payment processing and regulatory fees differ by where your shop is based. The defaults here are US rates; if you're in the UK, France, Italy, Spain, Canada or Türkiye, add your regulatory fee, and check your dashboard for your processing rate.</p>
+<p>Payment processing and regulatory fees differ by where your shop is based.</p>
+<p>The defaults here are US rates; if you're in the UK, France, Italy, Spain, Canada or Türkiye, add your regulatory fee, and check your dashboard for your processing rate.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>Why are Etsy fees charged on shipping as well?</h3><p>Most Etsy fees are calculated on the total the buyer pays, item price plus shipping charged. That is Etsy’s published fee basis, and it is why the shipping figure belongs in the calculation, not beside it.</p><h3>Can I opt out of Offsite Ads?</h3><p>Shops that have made US$10,000 or more in any consecutive 365-day period cannot opt out, and pay 12% for the life of the shop. Shops below that threshold pay 15% and can opt out in settings. The toggle above shows what each order type is worth to you either way.</p><h3>Are the fee rates in this calculator current?</h3><p>The defaults are Etsy’s published US rates as of December 2026, listed in the source note on this page. Rates vary by country and change over time; every figure is editable, and your Etsy payment account shows the rates that apply to your shop.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>Why are Etsy fees charged on shipping as well?</h3><p>Most Etsy fees are calculated on the total the buyer pays, item price plus shipping charged. That is Etsy’s published fee basis, and it is why the shipping figure belongs in the calculation, not beside it.</p><h3>Can I opt out of Offsite Ads?</h3><p>Shops that have made US$10,000 or more in any consecutive 365-day period cannot opt out, and pay 12% for the life of the shop.</p>
+<p>Shops below that threshold pay 15% and can opt out in settings. The toggle above shows what each order type is worth to you either way.</p><h3>Are the fee rates in this calculator current?</h3><p>The defaults are Etsy’s published US rates as of December 2026, listed in the source note on this page.</p>
+<p>Rates vary by country and change over time; every figure is editable, and your Etsy payment account shows the rates that apply to your shop.</p></section>
 <div class="note"><strong>Pricing something to sell on Etsy?</strong> Work out the price first with the <a href="cake-pricing-calculator.html">Cake Pricing Calculator</a>, <a href="candle-cost-calculator.html">Candle Cost Calculator</a> or <a href="3d-print-cost-calculator.html">3D Print Cost Calculator</a>, each has Etsy presets built in, then verify it here, fee by fee.</div>
 <p class="small">Last updated: December 2026. Fees checked against Etsy’s published fee policy, December 2026.</p>
 </main>
@@ -119,7 +138,8 @@ Transaction 6.5% · Payment processing 3% + $0.25 (US) · Listing $0.20 per item
 <footer class="site"><div class="wrap">
 <p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
 <p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
-<p>All calculations happen in your browser; nothing is sent anywhere. Fee defaults are Etsy's published US rates at time of writing and are fully editable, your Etsy payment account is the source of truth for your shop. Planning tool only, not financial advice.</p>
+<p>All calculations happen in your browser; nothing is sent anywhere.</p>
+<p>Fee defaults are Etsy's published US rates at time of writing and are fully editable, your Etsy payment account is the source of truth for your shop. Planning tool only, not financial advice.</p>
 <p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
 <p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Products you choose to save on the Product Pricing Calculator are stored only in your browser's local storage, on your device.</p>
 </div></footer>

@@ -27,6 +27,7 @@
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
 <nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
 <a href="pricing-calculators.html">Pricing Calculators</a>
 <a href="cost-calculators.html">Cost Calculators</a>
 <a href="etsy-fee-calculator.html">Etsy Fees</a>
@@ -35,8 +36,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Soap Cost Calculator</h1>
-<p class="lede">Soap is made in batches and sold by the bar, so cost the batch, honestly, and divide by the bars you actually get. Then price the bar at the margin you choose, fees included.</p></div><img class="page-head-img" src="assets/img/soap-making.jpg" alt="Lavender soap setting in pink silicone moulds" width="1000" height="750" srcset="assets/img/soap-making-480.jpg 480w, assets/img/soap-making-800.jpg 800w, assets/img/soap-making.jpg 1000w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
-<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+<p class="lede">Soap is made in batches and sold by the bar. Cost the batch honestly, then divide by the bars you can actually sell.</p></div><img class="page-head-img" src="assets/img/soap-making.jpg" alt="Lavender soap setting in pink silicone moulds" width="1000" height="750" srcset="assets/img/soap-making-480.jpg 480w, assets/img/soap-making-800.jpg 800w, assets/img/soap-making.jpg 1000w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
 <section class="faq"><h2>Frequently asked questions</h2><h3>Is this a lye calculator?</h3><p>No. This calculator works out costs only. It does not calculate lye quantities. Verify every recipe with a dedicated lye calculator and follow your supplier’s safety instructions for handling lye.</p><h3>Should curing time count as labour?</h3><p>No. Curing is shelf time, not hands-on time. It affects cash flow and storage, not the labour cost of the batch. Count making, cutting, bevelling, wrapping and packing time only.</p><h3>How many bars should I divide the batch cost by?</h3><p>The saleable bars after cutting and trimming, not the number the mould could theoretically produce. Offcuts and damaged bars are a cost the saleable bars have to carry.</p></section>
 <div class="note"><strong>Important:</strong> this is a <strong>cost</strong> calculator only. It does not work out lye quantities and it is not a lye calculator. Always follow your supplier's safety instructions for handling lye, and verify every recipe with a dedicated lye calculator before you make it.</div>
@@ -59,17 +59,20 @@
 <input type="number" inputmode="decimal" id="additives" value="2.00" min="0" step="0.01">
 <label for="packbar">Packaging, per bar: wrap, label, box ($)</label>
 <input type="number" inputmode="decimal" id="packbar" value="0.60" min="0" step="0.01">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
 <label for="minutes">Hands-on minutes per batch (making, cutting, wrapping)</label>
 <input type="number" inputmode="decimal" id="minutes" value="60" min="0" step="1">
 <label for="rate">Your hourly rate ($)</label>
 <input type="number" inputmode="decimal" id="rate" value="20" min="0" step="0.5">
 <label for="overhead">Overhead per batch: power, mould wear, software share ($)</label>
 <input type="number" inputmode="decimal" id="overhead" value="3.00" min="0" step="0.01">
-<p class="small">Using the fully loaded rate from the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a>? That rate already includes overhead, so set this field to 0. Or use that tool's labour component as your hourly rate here and keep this overhead figure. Never both for the same costs.</p>
+<p class="small">Using the fully loaded rate from the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a>? That rate already includes overhead, so set this field to 0.</p>
+<p class="small">Or use that tool's labour component as your hourly rate here and keep this overhead figure. Never both for the same costs.</p>
 <label for="bars">Bars per batch (after cutting &amp; trimming)</label>
 <input type="number" inputmode="decimal" id="bars" value="10" min="1" step="1">
 <label for="margin">Target profit margin (% of the selling price)</label>
 <input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
+</details>
 <details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
 <label for="channel">Selling channel (sets the two fee fields below)</label>
 <p class="small" id="channel-note">Channel fees checked December 2026. The list adapts to your country where your browser reports one; every rate is editable below.</p>
@@ -103,13 +106,18 @@
 <p class="small bb-note">Percentages are rounded to the nearest whole number and may not add up to 100%.</p>
 </div>
 <div class="warn" id="warn"></div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
 </section>
 </div>
+
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 
 <section class="panel" aria-label="Saved soap batches" style="margin:24px 0">
 <h3 style="margin-top:0">Save this soap batch</h3>
-<p class="small">A chat window forgets your soap batches when it closes. This page does not have to. Save a batch here and it stays in this browser, on this device, ready to load back into the calculator next visit. Nothing is sent anywhere, and there is no account. Load a saved batch to bring its figures back into the calculator; change any figure and save again under the same name to update it.</p>
+<p class="small">A chat window forgets your soap batches when it closes. This page does not have to. Save a batch here and it stays in this browser, on this device, ready to load back into the calculator next visit.</p>
+<p class="small">Nothing is sent anywhere, and there is no account. Load a saved batch to bring its figures back into the calculator;</p>
+<p class="small">change any figure and save again under the same name to update it.</p>
 <label for="save-name">Soap batch name</label>
 <input type="text" id="save-name" placeholder="For example: Lavender bars, 10 per batch">
 <p style="margin:14px 0 0"><button type="button" class="btn" id="save-btn">Save soap batch</button> <button type="button" class="btn secondary" id="print-btn">Print saved price list</button></p>
@@ -124,10 +132,16 @@
 <div class="formula">Batch cost = oils + lye + fragrance + additives + (packaging per bar × bars) + labour + overhead<br>
 Cost per bar = batch cost ÷ bars per batch<br>
 Price per bar = (cost per bar + fixed fee) ÷ (1 − target margin − fee %)</div>
-<p>Batch thinking is what makes soap maths work. A fragrance that costs $4 a batch sounds cheap until you realise a small batch only yields eight saleable bars, that's 50 cents a bar before oils. And note what is <em>not</em> in the time box: curing time. Your bars sit for four to six weeks, but that's shelf time, not your labour, it belongs in your cash-flow planning, not in the cost per bar.</p>
+<p>Batch thinking is what makes soap maths work. A fragrance that costs $4 a batch sounds cheap until you realise a small batch only yields eight saleable bars, that's 50 cents a bar before oils.</p>
+<p>And note what is <em>not</em> in the time box: curing time.</p>
+<p>Your bars sit for four to six weeks, but that's shelf time, not your labour, it belongs in your cash-flow planning, not in the cost per bar.</p>
 
 <h2>Worked example</h2>
-<p>A batch with $12.50 of oils, $1.25 lye, $4.00 fragrance and $2.00 of colourants and additives: $19.75 of ingredients. Packaging at $0.60 × 10 bars adds $6.00, an hour of your time at $20 adds $20.00, overhead $3.00. <strong>Batch cost $48.75, cost per bar $4.88.</strong> At a 30% margin, selling on Etsy (9.5% fees + $0.45 fixed), the price per bar is ($4.875 + $0.45) ÷ (1 − 0.30 − 0.095) = <strong>$8.80</strong> (the $4.875 cost per bar is shown rounded to $4.88 in the results above; the price uses the unrounded figure, which is why the rounded figures alone would give $8.81), leaving about $2.64 profit per bar.</p>
+<p>A batch with $12.50 of oils, $1.25 lye, $4.00 fragrance and $2.00 of colourants and additives: $19.75 of ingredients.</p>
+<p>Packaging at $0.60 × 10 bars adds $6.00, an hour of your time at $20 adds $20.00, overhead $3.00.</p>
+<p><strong>Batch cost $48.75, cost per bar $4.88.</strong></p>
+<p>At a 30% margin, selling on Etsy (9.5% fees + $0.45 fixed), the price per bar is ($4.875 + $0.45) ÷ (1 − 0.30 − 0.095) = <strong>$8.80</strong></p>
+<p>(the $4.875 cost per bar is shown rounded to $4.88 in the results above; the price uses the unrounded figure, which is why the rounded figures alone would give $8.81), leaving about $2.64 profit per bar.</p>
 
 <h2>Common soap pricing mistakes</h2>
 <h3>1. Dividing by the bars you hoped for</h3>

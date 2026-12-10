@@ -27,6 +27,7 @@
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
 <nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
 <a href="pricing-calculators.html">Pricing Calculators</a>
 <a href="cost-calculators.html">Cost Calculators</a>
 <a href="etsy-fee-calculator.html">Etsy Fees</a>
@@ -35,8 +36,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Candle Cost Calculator</h1>
-<p class="lede">What does one candle actually cost you? Add up wax, fragrance at your real load, vessel, labour and overhead, then set a retail price by markup and see the wholesale price a shop will expect.</p></div><img class="page-head-img" src="assets/img/candle-making.jpg" alt="Pouring melted wax into jar candles on a wooden table" width="1200" height="800" srcset="assets/img/candle-making-480.jpg 480w, assets/img/candle-making-800.jpg 800w, assets/img/candle-making.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
-<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+<p class="lede">What does one candle actually cost you? Add wax, fragrance, vessel, labour and overhead, then set a price with margin.</p></div><img class="page-head-img" src="assets/img/candle-making.jpg" alt="Pouring melted wax into jar candles on a wooden table" width="1200" height="800" srcset="assets/img/candle-making-480.jpg 480w, assets/img/candle-making-800.jpg 800w, assets/img/candle-making.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
 <!-- AD SLOT: candle-cost-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
 
@@ -56,6 +56,7 @@
 <input type="number" inputmode="decimal" id="fragprice" value="80" min="0" step="0.01">
 <label for="wick">Wick &amp; sticker, per candle ($)</label>
 <input type="number" inputmode="decimal" id="wick" value="0.15" min="0" step="0.01">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
 <label for="vessel">Vessel / jar &amp; lid, per candle ($)</label>
 <input type="number" inputmode="decimal" id="vessel" value="1.50" min="0" step="0.01">
 <label for="label">Label, per candle ($)</label>
@@ -70,9 +71,10 @@
 <input type="number" inputmode="decimal" id="rate" value="25" min="0" step="0.5">
 <label for="overhead">Overhead per candle: power, equipment, stall/software share ($)</label>
 <input type="number" inputmode="decimal" id="overhead" value="0.50" min="0" step="0.01">
-<p class="small">Using the fully loaded rate from the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a>? That rate already includes overhead, so set this field to 0. Or use that tool's labour component as your hourly rate here and keep this overhead figure. Never both for the same costs.</p>
+<p class="small">Using the fully loaded rate from the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a>? That rate already includes overhead, so set this field to 0.</p><p class="small">Or use that tool's labour component as your hourly rate here and keep this overhead figure. Never both for the same costs.</p>
 <label for="markup">Retail markup multiple (× cost)</label>
 <input type="number" inputmode="decimal" id="markup" value="3" min="1" step="0.25">
+</details>
 </section>
 
 <section class="panel results" aria-live="polite" aria-label="Candle cost results">
@@ -93,18 +95,21 @@
 <ul class="bb-legend"><li id="bb-leg1"><span class="bb-dot bb-s1"></span><span id="bb-lab1"></span></li><li id="bb-leg2"><span class="bb-dot bb-s2"></span><span id="bb-lab2"></span></li><li id="bb-leg3"><span class="bb-dot bb-s3"></span><span id="bb-lab3"></span></li><li id="bb-leg4"><span class="bb-dot bb-s4"></span><span id="bb-lab4"></span></li><li id="bb-leg5"><span class="bb-dot bb-s5"></span><span id="bb-lab5"></span></li><li id="bb-leg6"><span class="bb-dot bb-s6"></span><span id="bb-lab6"></span></li></ul>
 <p class="small bb-note">Percentages are rounded to the nearest whole number and may not add up to 100%.</p>
 </div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
 </section>
 </div>
+
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <h2>How the candle cost formula works</h2>
 <div class="formula">Fragrance per candle = wax grams × fragrance load %<br>
 Materials = wax + fragrance + wick + vessel + label + packaging, plus waste %<br>
 True cost = materials + (minutes ÷ 60 × hourly rate) + overhead<br>
 Retail = true cost × markup multiple &nbsp;·&nbsp; Wholesale = retail × 50%</div>
-<p>Fragrance is costed from <em>your</em> load percentage, not an average: a 10% load candle costs meaningfully more than a 6% one, and pricing them the same quietly transfers money from you to your strongest-scented product. For reference, common container soy waxes such as soy wax 464 are typically run at a 6–10% load, with many makers settling at 8%, the example above uses 8% for that reason. Labour is entered per candle, take your batch time (melting, pouring, finishing, packing) and divide by the candles the batch makes.</p>
+<p>Fragrance is costed from <em>your</em> load percentage, not an average: a 10% load candle costs meaningfully more than a 6% one, and pricing them the same quietly transfers money from you to your strongest-scented product.</p><p>For reference, common container soy waxes such as soy wax 464 are typically run at a 6–10% load, with many makers settling at 8%, the example above uses 8% for that reason.</p><p>Labour is entered per candle, take your batch time (melting, pouring, finishing, packing) and divide by the candles the batch makes.</p>
 
 <h2>Worked example</h2>
-<p>A 200 g candle: wax at $30/kg costs $6.00. At an 8% fragrance load that's 16 g of fragrance oil at $80/kg = $1.28. Wick $0.15, vessel $1.50, label $0.10, packaging $0.40, materials $9.43, plus 5% waste = $9.90. Ten minutes of labour at $25/hour adds $4.17, overhead $0.50. <strong>True cost: $14.57.</strong> At a 3× markup, retail is <strong>$43.70</strong> and wholesale <strong>$21.85</strong>, still above cost, so both channels work.</p>
+<p>A 200 g candle: wax at $30/kg costs $6.00. At an 8% fragrance load that's 16 g of fragrance oil at $80/kg = $1.28.</p><p>Wick $0.15, vessel $1.50, label $0.10, packaging $0.40, materials $9.43, plus 5% waste = $9.90. Ten minutes of labour at $25/hour adds $4.17, overhead $0.50.</p><p><strong>True cost: $14.57.</strong> At a 3× markup, retail is <strong>$43.70</strong> and wholesale <strong>$21.85</strong>, still above cost, so both channels work.</p>
 
 <h2>Common candle pricing mistakes</h2>
 <h3>1. Pricing the wax and forgetting the vessel</h3>
@@ -116,7 +121,7 @@ Retail = true cost × markup multiple &nbsp;·&nbsp; Wholesale = retail × 50%</
 <h3>4. Not counting testers and failed pours</h3>
 <p>Wick testing is a real production cost. The waste % line exists for exactly that; 5% is a gentle starting point.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>What markup do candle makers usually apply?</h3><p>Retail prices at 2 to 4 times true cost are common practice, with wholesale at half of retail. The right multiple is the one that keeps wholesale above your cost, check both figures above before settling on a multiple.</p><h3>Why does the fragrance load change the cost so much?</h3><p>Fragrance oil is usually the most expensive ingredient per gram. At a 10% load a 200 g candle carries 20 g of oil; at 6% it carries 12 g. Pricing both candles the same means the stronger candle is subsidised by the weaker one.</p><h3>Should wholesale always be 50% of retail?</h3><p>Half of retail is the standard expectation for boutique wholesale in this category. It is a convention, not a rule, but if you set retail without checking the wholesale figure, the convention decides your margin for you.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>What markup do candle makers usually apply?</h3><p>Retail prices at 2 to 4 times true cost are common practice, with wholesale at half of retail. The right multiple is the one that keeps wholesale above your cost, check both figures above before settling on a multiple.</p><h3>Why does the fragrance load change the cost so much?</h3><p>Fragrance oil is usually the most expensive ingredient per gram. At a 10% load a 200 g candle carries 20 g of oil; at 6% it carries 12 g.</p><p>Pricing both candles the same means the stronger candle is subsidised by the weaker one.</p><h3>Should wholesale always be 50% of retail?</h3><p>Half of retail is the standard expectation for boutique wholesale in this category. It is a convention, not a rule, but if you set retail without checking the wholesale figure, the convention decides your margin for you.</p></section>
 <div class="note"><strong>Also making soap?</strong> The <a href="soap-cost-calculator.html">Soap Cost Calculator</a> works the same way, batch by batch. Selling candles on Etsy? Check the retail price against real fees in the <a href="etsy-fee-calculator.html">Etsy Fee &amp; Profit Calculator</a>.</div>
 <p class="small">Last updated: December 2026.</p>
 </main>

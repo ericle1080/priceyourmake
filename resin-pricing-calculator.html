@@ -27,6 +27,7 @@
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
 <nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
 <a href="pricing-calculators.html">Pricing Calculators</a>
 <a href="cost-calculators.html">Cost Calculators</a>
 <a href="etsy-fee-calculator.html">Etsy Fees</a>
@@ -35,8 +36,7 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Resin Pricing Calculator</h1>
-<p class="lede">For resin artists selling coasters, trays, keychains and custom pours. Resin is costed by the millilitre from your bottle price, the mould is spread over its working life, and your demoulding and finishing time is counted, then priced at your margin, with a bulk quote for the full order.</p></div><img class="page-head-img" src="assets/img/resin-craft.jpg" alt="Pouring resin into a round silicone mould" width="800" height="1200" srcset="assets/img/resin-craft-480.jpg 320w, assets/img/resin-craft-800.jpg 800w, assets/img/resin-craft.jpg 800w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
-<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+<p class="lede">For resin artists selling coasters, trays, keychains and custom pours. Resin costed by the millilitre, mould cost spread over its life.</p></div><img class="page-head-img" src="assets/img/resin-craft.jpg" alt="Pouring resin into a round silicone mould" width="800" height="1200" srcset="assets/img/resin-craft-480.jpg 320w, assets/img/resin-craft-800.jpg 800w, assets/img/resin-craft.jpg 800w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
 <!-- AD SLOT: resin-pricing-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
 
@@ -56,6 +56,7 @@
 <input type="number" inputmode="decimal" id="pigment" value="0.15" min="0" step="0.01">
 <label for="inclusions">Inclusions per piece: foil, flowers, glitter ($)</label>
 <input type="number" inputmode="decimal" id="inclusions" value="0.10" min="0" step="0.01">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
 <label for="mouldprice">Mould price ($)</label>
 <input type="number" inputmode="decimal" id="mouldprice" value="24" min="0" step="0.01">
 <label for="mouldlife">Pours you expect from this mould</label>
@@ -70,9 +71,13 @@
 <input type="number" inputmode="decimal" id="rate" value="22" min="0" step="0.5">
 <label for="overhead">Overhead per piece: gloves, cups, power, workspace share ($)</label>
 <input type="number" inputmode="decimal" id="overhead" value="0.40" min="0" step="0.01">
-<p class="small">Using the fully loaded rate from the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a>? That rate already includes overhead, so set this field to 0. Or use that tool's labour component as your hourly rate here and keep this overhead figure. Never both for the same costs.</p>
+<p class="small">Using the fully loaded rate from the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a>? That rate already includes overhead, so set this field to 0.</p>
+<p class="small">Or use that tool's labour component as your hourly rate here and keep this overhead figure. Never both for the same costs.</p>
 <label for="margin">Target profit margin (% of the selling price)</label>
 <input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
+<label for="qty">Quote quantity (pieces in this order)</label>
+<input type="number" inputmode="decimal" id="qty" value="12" min="1" step="1">
+</details>
 <details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
 <label for="channel">Selling channel (sets the two fee fields below)</label>
 <p class="small" id="channel-note">Channel fees checked December 2026. The list adapts to your country where your browser reports one; every rate is editable below.</p>
@@ -87,8 +92,6 @@
 <label for="fixedfee">Fixed fee per sale ($)</label>
 <input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
 </details>
-<label for="qty">Quote quantity (pieces in this order)</label>
-<input type="number" inputmode="decimal" id="qty" value="12" min="1" step="1">
 </section>
 
 <section class="panel results" aria-live="polite" aria-label="Resin pricing results">
@@ -109,18 +112,24 @@
 <p class="small bb-note">Percentages are rounded to the nearest whole number and may not add up to 100%.</p>
 </div>
 <div class="warn" id="warn"></div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
 </section>
 </div>
+
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <h2>How the resin pricing formula works</h2>
 <div class="formula">Resin per piece = ml used × (kit price ÷ kit volume)<br>
 Materials = resin + pigments + inclusions + (mould price ÷ mould life) + packaging, plus waste %<br>
 True cost = materials + (minutes ÷ 60 × hourly rate) + overhead<br>
 Price = (true cost + fixed fee) ÷ (1 − margin − fee %)</div>
-<p>Two lines decide most resin pricing. The first is volume: a deep tray can hold three times the resin of a coaster from the same mould set, so cost by the millilitre, never "per pour". The second is finishing time, demoulding, sanding edges and polishing a piece routinely takes longer than pouring it, and it is the time most resin pricing quietly leaves out.</p>
+<p>Two lines decide most resin pricing. The first is volume: a deep tray can hold three times the resin of a coaster from the same mould set, so cost by the millilitre, never "per pour".</p>
+<p>The second is finishing time, demoulding, sanding edges and polishing a piece routinely takes longer than pouring it, and it is the time most resin pricing quietly leaves out.</p>
 
 <h2>Worked example</h2>
-<p>A coaster using 90 ml from a 1-litre kit at $48: resin <strong>$4.32</strong>. Pigments $0.15, inclusions $0.10, mould wear $24 ÷ 200 pours = $0.12, packaging $0.60, materials $5.29, plus 8% waste for the pour that stuck and the batch that bloomed = $5.71. Fifteen minutes at $22/hour adds $5.50, overhead $0.40. <strong>True cost: $11.61.</strong> At a 30% margin with Etsy fees (9.5% + $0.45), the price is <strong>$19.94</strong> per coaster, and a set order of 12 quotes at <strong>$239.27</strong>.</p>
+<p>A coaster using 90 ml from a 1-litre kit at $48: resin <strong>$4.32</strong>. Pigments $0.15, inclusions $0.10, mould wear $24 ÷ 200 pours = $0.12, packaging $0.60, materials $5.29,</p>
+<p>plus 8% waste for the pour that stuck and the batch that bloomed = $5.71. Fifteen minutes at $22/hour adds $5.50, overhead $0.40.</p>
+<p><strong>True cost: $11.61.</strong> At a 30% margin with Etsy fees (9.5% + $0.45), the price is <strong>$19.94</strong> per coaster, and a set order of 12 quotes at <strong>$239.27</strong>.</p>
 
 <h2>Common resin pricing mistakes</h2>
 <h3>1. Pricing by the piece instead of by the millilitre</h3>
@@ -132,7 +141,10 @@ Price = (true cost + fixed fee) ÷ (1 − margin − fee %)</div>
 <h3>4. Forgetting the consumables</h3>
 <p>Gloves, mixing cups, stir sticks, sandpaper, polishing compound. Individually small, collectively a real line. That is what the overhead figure is for.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>How do I cost resin that comes as Part A and Part B?</h3><p>Cost the mixed volume. Add the two parts together (a 2:1 kit used at 90 ml total means 60 ml of A and 30 ml of B), then price that total against the kit's total volume and price. The ratio changes the mix, not the cost per millilitre.</p><h3>How long does a silicone mould last?</h3><p>A well-kept platinum-cure silicone mould typically gives 100–300 pours before fine detail softens, less with aggressive demoulding or resin that runs hot. Divide the mould price by the pours you honestly expect, if the mould cost per piece comes out under 20 cents, it is rarely the line that decides the price.</p><h3>Should bulk orders get a discount?</h3><p>A small one, funded by the time you actually save: setup, mixing and packing are shared across the batch, so per-piece labour falls. Discount from the labour saving, not from the materials, resin costs the same per millilitre whether you pour one piece or fifty.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>How do I cost resin that comes as Part A and Part B?</h3><p>Cost the mixed volume. Add the two parts together (a 2:1 kit used at 90 ml total means 60 ml of A and 30 ml of B),</p>
+<p>then price that total against the kit's total volume and price. The ratio changes the mix, not the cost per millilitre.</p><h3>How long does a silicone mould last?</h3><p>A well-kept platinum-cure silicone mould typically gives 100–300 pours before fine detail softens, less with aggressive demoulding or resin that runs hot.</p>
+<p>Divide the mould price by the pours you honestly expect, if the mould cost per piece comes out under 20 cents, it is rarely the line that decides the price.</p><h3>Should bulk orders get a discount?</h3><p>A small one, funded by the time you actually save: setup, mixing and packing are shared across the batch, so per-piece labour falls.</p>
+<p>Discount from the labour saving, not from the materials, resin costs the same per millilitre whether you pour one piece or fifty.</p></section>
 <div class="note"><strong>Printing instead of pouring?</strong> The <a href="3d-print-cost-calculator.html">3D Print Cost Calculator</a> handles filament and resin printing, including machine time and failed prints. For a product that is neither, use the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>.</div>
 <p class="small">Last updated: December 2026.</p>
 </main>

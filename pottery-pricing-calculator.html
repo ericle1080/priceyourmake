@@ -27,6 +27,7 @@
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
 <nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
 <a href="pricing-calculators.html">Pricing Calculators</a>
 <a href="cost-calculators.html">Cost Calculators</a>
 <a href="etsy-fee-calculator.html">Etsy Fees</a>
@@ -35,12 +36,11 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Pottery Pricing Calculator</h1>
-<p class="lede">Pottery is priced badly when the kiln and the failures are left out. A mug carries two firings, and the glaze load holds fewer pieces than the bisque load because glazed ware cannot touch. One piece in ten may crack or come out a second, and its clay, firing and labour still have to be paid for. This tool counts all of it: clay by wet weight with a trimmings allowance, each firing split per piece at its own load count, and the whole cost divided by the share of pieces that come out sellable.</p></div><img class="page-head-img" src="assets/img/pottery-making.jpg" alt="Hands shaping a clay pot on a pottery wheel" width="1200" height="800" srcset="assets/img/pottery-making-480.jpg 480w, assets/img/pottery-making-800.jpg 800w, assets/img/pottery-making.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
-<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+<p class="lede">Pottery priced without the kiln and the failures is priced badly. Cost two firings and your seconds rate, per sellable piece.</p></div><img class="page-head-img" src="assets/img/pottery-making.jpg" alt="Hands shaping a clay pot on a pottery wheel" width="1200" height="800" srcset="assets/img/pottery-making-480.jpg 480w, assets/img/pottery-making-800.jpg 800w, assets/img/pottery-making.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
 <!-- AD SLOT: pottery-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
 
-<p class="small">The pre-filled figures are a worked example: a stoneware mug thrown from 800 grams of wet clay out of a 10 kilogram bag at $30, with 10% of the clay lost as trimmings that are not reclaimed, two firings, 40 minutes of work at $24 an hour, a 10% seconds rate, sold on Etsy at a 30% target margin. If a studio fires your work for a fee per load, enter that fee as the load cost.</p>
+<p class="small">The pre-filled figures are a worked example: a stoneware mug thrown from 800 grams of wet clay out of a 10 kilogram bag at $30, with 10% of the clay lost as trimmings that are not reclaimed.</p><p class="small">Two firings, 40 minutes of work at $24 an hour, a 10% seconds rate, sold on Etsy at a 30% target margin.</p><p class="small">If a studio fires your work for a fee per load, enter that fee as the load cost.</p>
 <div class="calc">
 <section class="panel" aria-label="Pottery inputs">
 <label for="currency">Currency symbol</label>
@@ -56,6 +56,7 @@
 <input type="number" inputmode="decimal" id="claywaste" value="10" min="0" max="90" step="1">
 <label for="glaze">Glaze and underglaze per piece ($)</label>
 <input type="number" inputmode="decimal" id="glaze" value="1.36" min="0" step="0.01">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
 <label for="bisqueload">Bisque firing: cost per load, electricity and kiln wear ($)</label>
 <input type="number" inputmode="decimal" id="bisqueload" value="18" min="0" step="0.01">
 <label for="bisquepieces">Bisque firing: pieces in that load</label>
@@ -90,6 +91,7 @@
 <input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
 <label for="wholesalepct">Wholesale price as a share of retail (%)</label>
 <input type="number" inputmode="decimal" id="wholesalepct" value="50" min="0" max="100" step="1">
+</details>
 </section>
 
 <section class="panel results" aria-live="polite" aria-label="Pottery results">
@@ -106,10 +108,13 @@
 <div class="result-row"><span>Wholesale price (your share of retail, sold direct, no channel fee)</span><span class="val" id="r-wholesale">-</span></div>
 <div class="result-row"><span>Profit per piece at the wholesale price</span><span class="val" id="r-wsprofit">-</span></div>
 <div class="result-row"><span>Retail value of 10 sellable pieces</span><span class="val" id="r-batch">-</span></div>
-<p class="small"><strong>Read the two cost lines together.</strong> The first is what a piece costs to start. The second is what a piece that can actually be sold costs, once the cracked and second-quality pieces have taken their share. Prices set off the first line quietly donate the difference.</p>
+<p class="small"><strong>Read the two cost lines together.</strong> The first is what a piece costs to start. The second is what a piece that can actually be sold costs, once the cracked and second-quality pieces have taken their share.</p><p class="small">Prices set off the first line quietly donate the difference.</p>
 <div class="warn" id="warn"></div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
 </section>
 </div>
+
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <h2>How the pottery formula works</h2>
 <div class="formula">Clay cost = grams drawn ÷ bag grams × bag price × (1 + trimmings %)<br>
@@ -117,10 +122,10 @@ Firing per piece = bisque load cost ÷ bisque pieces + glaze load cost ÷ glaze 
 Cost per piece started = clay + glaze + firing + labour + packaging + overhead share<br>
 True cost per sellable piece = cost per piece started ÷ (1 − seconds %)<br>
 Retail price = (true cost + fixed fee) ÷ (1 − target margin − fee %)</div>
-<p>Two choices in this formula matter more than the arithmetic. The first is costing the two firings separately. Greenware can be stacked and nested, glazed ware cannot touch, so the same mugs take more room in the glaze firing and each one carries a bigger share of that load. A single average firing figure hides that. The second is the seconds divisor. Failures are not a materials problem only: a piece that cracks in the glaze firing has already consumed its clay, both firings and most of its labour. Dividing the whole cost by the sellable share is the only treatment that charges those losses to the pieces that can pay for them.</p>
+<p>Two choices in this formula matter more than the arithmetic. The first is costing the two firings separately.</p><p>Greenware can be stacked and nested, glazed ware cannot touch, so the same mugs take more room in the glaze firing and each one carries a bigger share of that load. A single average firing figure hides that.</p><p>The second is the seconds divisor. Failures are not a materials problem only: a piece that cracks in the glaze firing has already consumed its clay, both firings and most of its labour.</p><p>Dividing the whole cost by the sellable share is the only treatment that charges those losses to the pieces that can pay for them.</p>
 
 <h2>Worked example</h2>
-<p>Clay: 800 grams drawn from a 10 kilogram bag at $30 is $2.40, and with 10% lost as trimmings that are not reclaimed the clay cost is <strong>$2.64</strong>. Add glaze $1.36 and materials come to <strong>$4.00</strong>. Firing: the $18 bisque load over 30 pieces is $0.60, the $36 glaze load over 20 pieces is $1.80, so firing is <strong>$2.40</strong> per piece. Labour is 40 minutes at $24, <strong>$16.00</strong>. With packaging $2.00 and overhead $2.60, the cost per piece started is <strong>$27.00</strong>. At a 10% seconds rate the true cost per sellable piece is 27.00 ÷ 0.9 = <strong>$30.00</strong>. On Etsy (9.5% plus $0.45) at a 30% target margin, the price is (30 + 0.45) ÷ (1 − 0.30 − 0.095) = <strong>$50.33</strong>, the fees are <strong>$5.23</strong> and the profit is <strong>$15.10</strong>. The wholesale check is the warning: at half of retail, $25.17, each piece loses <strong>$4.83</strong>, because the retail margin was never thick enough to give half of it away.</p>
+<p>Clay: 800 grams drawn from a 10 kilogram bag at $30 is $2.40, and with 10% lost as trimmings that are not reclaimed the clay cost is <strong>$2.64</strong>. Add glaze $1.36 and materials come to <strong>$4.00</strong>.</p><p>Firing: the $18 bisque load over 30 pieces is $0.60, the $36 glaze load over 20 pieces is $1.80, so firing is <strong>$2.40</strong> per piece. Labour is 40 minutes at $24, <strong>$16.00</strong>.</p><p>With packaging $2.00 and overhead $2.60, the cost per piece started is <strong>$27.00</strong>. At a 10% seconds rate the true cost per sellable piece is 27.00 ÷ 0.9 = <strong>$30.00</strong>.</p><p>On Etsy (9.5% plus $0.45) at a 30% target margin, the price is (30 + 0.45) ÷ (1 − 0.30 − 0.095) = <strong>$50.33</strong>, the fees are <strong>$5.23</strong> and the profit is <strong>$15.10</strong>.</p><p>The wholesale check is the warning: at half of retail, $25.17, each piece loses <strong>$4.83</strong>, because the retail margin was never thick enough to give half of it away.</p>
 
 <h2>Common pottery pricing mistakes</h2>
 <h3>1. Leaving the kiln out, or counting one firing</h3>
@@ -132,7 +137,7 @@ Retail price = (true cost + fixed fee) ÷ (1 − target margin − fee %)</div>
 <h3>4. Costing clay at the finished weight</h3>
 <p>A mug is costed on the wet clay it drew from the bag, including the trimmings that went to slop rather than back into the bag. Finished weight understates what the piece actually consumed.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>How do I price handmade pottery?</h3><p>Cost the clay by the wet weight the piece draws from the bag, including trimmings you cannot reclaim, add glaze, split each kiln firing's load cost across the pieces in that load (bisque and glaze loads hold different counts), add your labour, packaging and overhead, then divide by the share of pieces that come out sellable. Solve for the price at your target margin after selling fees. On the worked example here, a stoneware mug with a $27 cost per attempted piece and a 10% seconds rate has a $30 cost per sellable piece and prices at $50.33 on Etsy at a 30% margin.</p><h3>How much does kiln firing add to the cost of a mug?</h3><p>More than most potters count, because a piece is fired twice and the two loads pack differently. On the worked example, an $18 bisque load holding 30 pieces adds $0.60 per piece and a $36 glaze load holding 20 pieces adds $1.80, so firing is $2.40 of a $27 cost. Glazed ware cannot touch in the kiln, so a glaze load almost always holds fewer pieces than the bisque load for the same ware.</p><h3>How should I count seconds and cracked pieces?</h3><p>As a divisor, not an afterthought. If one piece in ten cracks, warps or comes out as a second, the clay, firing and labour spent on the failed pieces still has to be paid for by the nine that sell. Dividing the cost per attempted piece by the sellable share (0.9 at a 10% failure rate) puts that cost where it belongs: on the pieces that can carry it.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>How do I price handmade pottery?</h3><p>Cost the clay by the wet weight the piece draws from the bag, including trimmings you cannot reclaim, add glaze.</p><p>Split each kiln firing's load cost across the pieces in that load (bisque and glaze loads hold different counts), add your labour, packaging and overhead, then divide by the share of pieces that come out sellable.</p><p>Solve for the price at your target margin after selling fees.</p><p>On the worked example here, a stoneware mug with a $27 cost per attempted piece and a 10% seconds rate has a $30 cost per sellable piece and prices at $50.33 on Etsy at a 30% margin.</p><h3>How much does kiln firing add to the cost of a mug?</h3><p>More than most potters count, because a piece is fired twice and the two loads pack differently.</p><p>On the worked example, an $18 bisque load holding 30 pieces adds $0.60 per piece and a $36 glaze load holding 20 pieces adds $1.80, so firing is $2.40 of a $27 cost.</p><p>Glazed ware cannot touch in the kiln, so a glaze load almost always holds fewer pieces than the bisque load for the same ware.</p><h3>How should I count seconds and cracked pieces?</h3><p>As a divisor, not an afterthought. If one piece in ten cracks, warps or comes out as a second, the clay, firing and labour spent on the failed pieces still has to be paid for by the nine that sell.</p><p>Dividing the cost per attempted piece by the sellable share (0.9 at a 10% failure rate) puts that cost where it belongs: on the pieces that can carry it.</p></section>
 <div class="note"><strong>Not sure what your time is worth?</strong> Work it out in the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a> before you settle for the wage a low price offers.</div>
 <p class="small">Last updated: December 2026. Fee presets checked December 2026.</p>
 </main>

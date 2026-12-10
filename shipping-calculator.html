@@ -27,6 +27,7 @@
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
 <nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
 <a href="pricing-calculators.html">Pricing Calculators</a>
 <a href="cost-calculators.html">Cost Calculators</a>
 <a href="etsy-fee-calculator.html">Etsy Fees</a>
@@ -35,12 +36,12 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Shipping and Free Shipping Pricing Calculator</h1>
-<p class="lede">Free shipping is never free. Somebody pays the postage, and if the price does not change, that somebody is you. This tool shows what postage really costs you after platform fees, the product price that makes free shipping pay the same profit, and the sales increase free shipping has to deliver before it earns anything.</p></div><img class="page-head-img" src="assets/img/shipping-parcels.jpg" alt="Packing handmade orders into cardboard boxes with shredded paper" width="1200" height="801" srcset="assets/img/shipping-parcels-480.jpg 480w, assets/img/shipping-parcels-800.jpg 800w, assets/img/shipping-parcels.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
-<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+<p class="lede">Free shipping is never free: if the price does not change, you pay the postage. See what absorbing it really costs.</p></div><img class="page-head-img" src="assets/img/shipping-parcels.jpg" alt="Packing handmade orders into cardboard boxes with shredded paper" width="1200" height="801" srcset="assets/img/shipping-parcels-480.jpg 480w, assets/img/shipping-parcels-800.jpg 800w, assets/img/shipping-parcels.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
 <!-- AD SLOT: shipping-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
 
-<p class="small">The pre-filled figures are a worked example: a $45 product with a $20 true cost, $9.50 postage and $1.50 packaging, sold on Etsy, where the buyer currently pays $6.95 toward postage and 60 sell a month. Replace them with your own.</p>
+<p class="small">The pre-filled figures are a worked example: a $45 product with a $20 true cost, $9.50 postage and $1.50 packaging, sold on Etsy,</p>
+<p class="small">where the buyer currently pays $6.95 toward postage and 60 sell a month. Replace them with your own.</p>
 <div class="calc">
 <section class="panel" aria-label="Shipping inputs">
 <label for="currency">Currency symbol</label>
@@ -56,6 +57,7 @@
 <input type="number" inputmode="decimal" id="pack" value="1.50" min="0" step="0.01">
 <label for="shipcharged">Postage the buyer pays you per order ($, 0 if you already offer free shipping)</label>
 <input type="number" inputmode="decimal" id="shipcharged" value="6.95" min="0" step="0.01">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
 <label for="channel">Selling channel</label>
 <select id="channel">
 <option value="custom">Custom: set fees myself</option>
@@ -72,6 +74,7 @@
 <input type="number" inputmode="decimal" id="units" value="60" min="0" step="1">
 <label for="targetmargin">Target margin if you rebuild the price around free shipping (%)</label>
 <input type="number" inputmode="decimal" id="targetmargin" value="30" min="0" max="90" step="1">
+</details>
 </section>
 
 <section class="panel results" aria-live="polite" aria-label="Shipping results">
@@ -86,20 +89,34 @@
 <div class="result-row"><span>Extra sales needed at that price just to earn the same total profit</span><span class="val" id="r-extra">-</span></div>
 <div class="result-row total"><span>Free-shipping product price that keeps the full-postage profit</span><span class="val" id="r-freeprice">-</span></div>
 <div class="result-row total"><span>Free-shipping price at your target margin</span><span class="val" id="r-marginprice">-</span></div>
-<p class="small"><strong>Which way to go:</strong> free shipping built into the price is the honest version of the offer, because the postage is in the price where buyers can see the whole cost, and the fee is charged once on a price that was set to carry it. Absorbing postage at an unchanged price is a discount you give on every sale, including the sales you would have made anyway. If the extra-sales line says you need 40% or 60% more orders just to stand still, the offer has to be priced in, not absorbed.</p>
+<p class="small"><strong>Which way to go:</strong> free shipping built into the price is the honest version of the offer, because the postage is in the price where buyers can see the whole cost,</p>
+<p class="small">and the fee is charged once on a price that was set to carry it.</p>
+<p class="small">Absorbing postage at an unchanged price is a discount you give on every sale, including the sales you would have made anyway.</p>
+<p class="small">If the extra-sales line says you need 40% or 60% more orders just to stand still, the offer has to be priced in, not absorbed.</p>
 <div class="warn" id="warn"></div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
 </section>
 </div>
+
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <h2>How the shipping formula works</h2>
 <div class="formula">Profit per sale = (price + postage charged) × (1 − fee %) − fixed fee − true cost − postage paid − packaging<br>
 Free-shipping price keeping the same profit = (true cost + postage + packaging + fixed fee + target profit) ÷ (1 − fee %)<br>
 Free-shipping price at a target margin = (true cost + postage + packaging + fixed fee) ÷ (1 − fee % − target margin)<br>
 Extra sales needed = (current profit per sale ÷ profit per sale absorbing postage) − 1</div>
-<p>The detail most makers miss is the fee on postage. Marketplaces charge their percentage on the total the buyer pays, so a postage charge is taxed by the platform before it reaches you, while the post office charges you the full amount. The second detail is that absorbing postage is not a marketing cost paid once: it is a per-sale cost that scales with your success, which is why the extra-sales line matters more than the per-sale line.</p>
+<p>The detail most makers miss is the fee on postage.</p>
+<p>Marketplaces charge their percentage on the total the buyer pays, so a postage charge is taxed by the platform before it reaches you, while the post office charges you the full amount.</p>
+<p>The second detail is that absorbing postage is not a marketing cost paid once: it is a per-sale cost that scales with your success, which is why the extra-sales line matters more than the per-sale line.</p>
 
 <h2>Worked example</h2>
-<p>Price $45, true cost $20, postage $9.50, packaging $1.50, buyer pays $6.95 postage, Etsy fees 9.5% plus $0.45, 60 orders a month. The buyer pays $51.95 in total; after fees, cost, postage and packaging, profit is <strong>$15.56 a sale</strong>, a margin of <strong>30.0%</strong> on the total. The platform keeps <strong>$0.66</strong> of the $6.95 postage charge. Charge postage in full and profit rises to <strong>$17.87 a sale</strong>: the gap, <strong>$2.31 a sale</strong> after the fee effect, is what the partial postage subsidy costs, <strong>$138.47 a month</strong> at 60 orders. Go fully free at the same $45 price and profit falls to <strong>$9.28 a sale</strong>, so you would need <strong>67.8% more sales</strong> just to earn the same total profit. The free-shipping price that keeps the full-postage profit is (20 + 9.50 + 1.50 + 0.45 + 17.87) ÷ 0.905 = <strong>$54.50</strong>, and the price that delivers a 30% margin with postage built in is <strong>$51.98</strong>.</p>
+<p>Price $45, true cost $20, postage $9.50, packaging $1.50, buyer pays $6.95 postage, Etsy fees 9.5% plus $0.45, 60 orders a month.</p>
+<p>The buyer pays $51.95 in total; after fees, cost, postage and packaging, profit is <strong>$15.56 a sale</strong>, a margin of <strong>30.0%</strong> on the total.</p>
+<p>The platform keeps <strong>$0.66</strong> of the $6.95 postage charge.</p>
+<p>Charge postage in full and profit rises to <strong>$17.87 a sale</strong>: the gap, <strong>$2.31 a sale</strong> after the fee effect, is what the partial postage subsidy costs, <strong>$138.47 a month</strong> at 60 orders.</p>
+<p>Go fully free at the same $45 price and profit falls to <strong>$9.28 a sale</strong>, so you would need <strong>67.8% more sales</strong> just to earn the same total profit.</p>
+<p>The free-shipping price that keeps the full-postage profit is (20 + 9.50 + 1.50 + 0.45 + 17.87) ÷ 0.905 = <strong>$54.50</strong>,</p>
+<p>and the price that delivers a 30% margin with postage built in is <strong>$51.98</strong>.</p>
 
 <h2>Common shipping mistakes</h2>
 <h3>1. Offering free shipping at the old price</h3>
@@ -111,7 +128,11 @@ Extra sales needed = (current profit per sale ÷ profit per sale absorbing posta
 <h3>4. A free-shipping threshold set below your average order</h3>
 <p>A threshold only earns its keep when it pulls orders up: set it above what buyers already spend, by roughly one small add-on item, or it just gives postage away on orders that were coming anyway.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>How do I price free shipping into my product?</h3><p>Work out the profit you make when postage is charged in full, then set the free-shipping price so the same profit survives after the fee is taken on the higher price: divide true cost plus postage, packaging, the fixed fee and that target profit by one minus the fee percentage. On a $45 product with $9.50 postage on Etsy, that price is $54.50.</p><h3>Does the platform fee apply to postage I charge the buyer?</h3><p>On Etsy and most marketplaces, yes: the percentage fee is charged on the total the buyer pays, postage included. Charging $6.95 postage on Etsy at 9.5% hands $0.66 of it straight to the platform, so the postage line never recovers the full postage cost.</p><h3>How much extra do I need to sell for free shipping to pay off?</h3><p>Divide your current monthly profit by the smaller profit per sale you make when postage is absorbed. If free shipping at the current price cuts profit per sale from $15.56 to $9.28, you need about 68% more sales just to stand still, before free shipping earns anything.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>How do I price free shipping into my product?</h3><p>Work out the profit you make when postage is charged in full, then set the free-shipping price so the same profit survives after the fee is taken on the higher price:</p>
+<p>divide true cost plus postage, packaging, the fixed fee and that target profit by one minus the fee percentage.</p>
+<p>On a $45 product with $9.50 postage on Etsy, that price is $54.50.</p><h3>Does the platform fee apply to postage I charge the buyer?</h3><p>On Etsy and most marketplaces, yes: the percentage fee is charged on the total the buyer pays, postage included.</p>
+<p>Charging $6.95 postage on Etsy at 9.5% hands $0.66 of it straight to the platform, so the postage line never recovers the full postage cost.</p><h3>How much extra do I need to sell for free shipping to pay off?</h3><p>Divide your current monthly profit by the smaller profit per sale you make when postage is absorbed.</p>
+<p>If free shipping at the current price cuts profit per sale from $15.56 to $9.28, you need about 68% more sales just to stand still, before free shipping earns anything.</p></section>
 <div class="note"><strong>Not sure of your true cost?</strong> Work it out first in the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>, and check what the platform itself takes in the <a href="etsy-fee-calculator.html">Etsy Fee Calculator</a>.</div>
 <p class="small">Last updated: December 2026. Fee presets checked December 2026.</p>
 </main>

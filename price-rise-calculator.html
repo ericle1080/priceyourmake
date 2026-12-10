@@ -27,6 +27,7 @@
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
 <nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
 <a href="pricing-calculators.html">Pricing Calculators</a>
 <a href="cost-calculators.html">Cost Calculators</a>
 <a href="etsy-fee-calculator.html">Etsy Fees</a>
@@ -35,12 +36,12 @@
 
 <main class="wrap" id="main">
 <div class="page-head"><div class="page-head-text"><h1>Price Rise Calculator</h1>
-<p class="lede">Materials, postage and fees go up whether your price does or not. This tool takes one product, applies the cost rise, and shows the two prices that protect you: the one that keeps the same profit per sale, and the one that keeps the same margin. It also shows what leaving the price alone costs you each month, so absorbing a rise is a decision, not a drift.</p></div><img class="page-head-img" src="assets/img/price-rise-tags.jpg" alt="Red sale tags on a red background" width="1200" height="800" srcset="assets/img/price-rise-tags-480.jpg 480w, assets/img/price-rise-tags-800.jpg 800w, assets/img/price-rise-tags.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
-<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+<p class="lede">Materials, postage and fees rise whether your price does or not. Apply a cost rise to one product and see the new price.</p></div><img class="page-head-img" src="assets/img/price-rise-tags.jpg" alt="Red sale tags on a red background" width="1200" height="800" srcset="assets/img/price-rise-tags-480.jpg 480w, assets/img/price-rise-tags-800.jpg 800w, assets/img/price-rise-tags.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
 <!-- AD SLOT: price-rise-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
 
-<p class="small">The pre-filled figures are a worked example: a product selling at $25 with a true cost of $13 (materials, labour, packaging and overhead share, the figure the other calculators on this site work out), sold on Etsy, facing a 10% cost rise and selling 40 a month. Replace them with your own.</p>
+<p class="small">The pre-filled figures are a worked example: a product selling at $25 with a true cost of $13 (materials, labour, packaging and overhead share, the figure the other calculators on this site work out).</p>
+<p class="small">Sold on Etsy, facing a 10% cost rise and selling 40 a month. Replace them with your own.</p>
 <div class="calc">
 <section class="panel" aria-label="Price rise inputs">
 <label for="currency">Currency symbol</label>
@@ -62,12 +63,14 @@
 <p class="small" id="channel-note"></p>
 <label for="feepct">Selling fees (% of price)</label>
 <input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
 <label for="fixedfee">Fixed fee per sale ($)</label>
 <input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
 <label for="units">Units sold per month at the current price</label>
 <input type="number" inputmode="decimal" id="units" value="40" min="0" step="1">
 <label for="candidate">A rise you are considering, to test it (%)</label>
 <input type="number" inputmode="decimal" id="candidate" value="5" min="0" max="500" step="0.1">
+</details>
 </section>
 
 <section class="panel results" aria-live="polite" aria-label="Price rise results">
@@ -87,10 +90,16 @@
 <div class="result-row"><span>Price at the rise you are considering</span><span class="val" id="r-candidate">-</span></div>
 <div class="result-row"><span>Profit per sale at that price</span><span class="val" id="r-candidateprofit">-</span></div>
 <div class="result-row"><span>Margin at that price</span><span class="val" id="r-candidatemargin">-</span></div>
-<p class="small"><strong>Which price to pick:</strong> the profit-keeping price is the floor. Anything below it pays you less per sale than the work paid before the cost rise. The margin-keeping price is the recommendation for anything sold through a platform, because the fee is a percentage of the price: every future rise in fees or costs lands on a margin that is already thinner if you only protected the dollars. The sales-loss line is the reassurance: at the margin-keeping price you can sell fewer units and still come out even, which is why a modest rise on a product with loyal buyers rarely costs the volume people fear.</p>
+<p class="small"><strong>Which price to pick:</strong> the profit-keeping price is the floor. Anything below it pays you less per sale than the work paid before the cost rise.</p>
+<p class="small">The margin-keeping price is the recommendation for anything sold through a platform, because the fee is a percentage of the price.</p>
+<p class="small">Every future rise in fees or costs lands on a margin that is already thinner if you only protected the dollars.</p>
+<p class="small">The sales-loss line is the reassurance: at the margin-keeping price you can sell fewer units and still come out even, which is why a modest rise on a product with loyal buyers rarely costs the volume people fear.</p>
 <div class="warn" id="warn"></div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
 </section>
 </div>
+
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <h2>How the price rise formula works</h2>
 <div class="formula">Profit per sale = price × (1 − fee %) − fixed fee − true cost<br>
@@ -98,22 +107,37 @@ New true cost = current true cost × (1 + cost increase)<br>
 Price keeping the same profit = (new cost + fixed fee + current profit) ÷ (1 − fee %)<br>
 Price keeping the same margin = (new cost + fixed fee) ÷ (1 − fee % − current margin)<br>
 Sales you can lose = 1 − (current profit per sale ÷ profit per sale at the new price)</div>
-<p>Two details do the damage when makers rise by feel. First, the fee is charged on the new, higher price, so adding the cost increase to the old price under-recovers: a $1.30 cost rise needs more than a $1.30 price rise once a 9.5% fee takes its cut of the extra. Second, the two honest targets give different answers. Protecting the dollars keeps this month's pay; protecting the margin keeps the business's shape, and it is the margin that the next fee change, postage rise or discount offer will be taken out of.</p>
+<p>Two details do the damage when makers rise by feel. First, the fee is charged on the new, higher price, so adding the cost increase to the old price under-recovers.</p>
+<p>A $1.30 cost rise needs more than a $1.30 price rise once a 9.5% fee takes its cut of the extra.</p>
+<p>Second, the two honest targets give different answers. Protecting the dollars keeps this month's pay; protecting the margin keeps the business's shape.</p>
+<p>And it is the margin that the next fee change, postage rise or discount offer will be taken out of.</p>
 
 <h2>Worked example</h2>
-<p>Price $25, true cost $13, Etsy fees 9.5% plus $0.45, costs up 10%. Profit now is 25 × 0.905 − 0.45 − 13 = <strong>$9.18 a sale</strong>, a margin of <strong>36.7%</strong>. The new cost is <strong>$14.30</strong>. Leave the price at $25 and profit falls to <strong>$7.88 a sale</strong> (margin 31.5%): at 40 sales a month that is <strong>$52 a month, $624 a year</strong>, gone. The price that keeps $9.18 a sale is (14.30 + 0.45 + 9.18) ÷ 0.905 = <strong>$26.44</strong>, a rise of 5.7%. The price that keeps the 36.7% margin is (14.30 + 0.45) ÷ (1 − 0.095 − 0.367) = <strong>$27.42</strong>, a rise of 9.7%, which rounds to a shelf price of <strong>$27.50</strong>. At $27.42 the profit per sale rises to $10.06, so this maker could sell <strong>8.8% fewer units</strong> and still earn the same total profit as before the cost rise. The timid option, a 5% rise to $26.25, still leaves profit at $9.01 a sale: better than nothing, short of whole.</p>
+<p>Price $25, true cost $13, Etsy fees 9.5% plus $0.45, costs up 10%. Profit now is 25 × 0.905 − 0.45 − 13 = <strong>$9.18 a sale</strong>, a margin of <strong>36.7%</strong>. The new cost is <strong>$14.30</strong>.</p>
+<p>Leave the price at $25 and profit falls to <strong>$7.88 a sale</strong> (margin 31.5%): at 40 sales a month that is <strong>$52 a month, $624 a year</strong>, gone.</p>
+<p>The price that keeps $9.18 a sale is (14.30 + 0.45 + 9.18) ÷ 0.905 = <strong>$26.44</strong>, a rise of 5.7%.</p>
+<p>The price that keeps the 36.7% margin is (14.30 + 0.45) ÷ (1 − 0.095 − 0.367) = <strong>$27.42</strong>, a rise of 9.7%, which rounds to a shelf price of <strong>$27.50</strong>.</p>
+<p>At $27.42 the profit per sale rises to $10.06, so this maker could sell <strong>8.8% fewer units</strong> and still earn the same total profit as before the cost rise.</p>
+<p>The timid option, a 5% rise to $26.25, still leaves profit at $9.01 a sale: better than nothing, short of whole.</p>
 
 <h2>Common price rise mistakes</h2>
 <h3>1. Adding the cost rise to the price, dollar for dollar</h3>
 <p>The platform fee takes a percentage of the increase as well. Dollar-for-dollar feels fair and quietly under-recovers on every sale, forever.</p>
 <h3>2. Absorbing one rise, then every rise</h3>
-<p>One absorbed rise is a choice. Three in a row is a pay cut you gave yourself in instalments. The monthly loss line in this calculator is the figure to look at before deciding a rise is too small to bother passing on.</p>
+<p>One absorbed rise is a choice. Three in a row is a pay cut you gave yourself in instalments.</p>
+<p>The monthly loss line in this calculator is the figure to look at before deciding a rise is too small to bother passing on.</p>
 <h3>3. Rising everything by the same percentage</h3>
 <p>Cost rises land on products unevenly: the one built on the material that went up needs the rise, the others may not. Run this per product, bestsellers first, and leave the rest until their own costs move.</p>
 <h3>4. Apologising for the arithmetic</h3>
-<p>Regulars and wholesale accounts get notice and a plain reason ("resin is up 12% this year, so this line moves to $27.50 from the first of next month"). One-off listing buyers need no announcement at all. What neither group needs is a discount offered in the same breath as the rise.</p>
+<p>Regulars and wholesale accounts get notice and a plain reason ("resin is up 12% this year, so this line moves to $27.50 from the first of next month").</p>
+<p>One-off listing buyers need no announcement at all. What neither group needs is a discount offered in the same breath as the rise.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>How much should I raise my price when my costs go up?</h3><p>At minimum, enough to keep the same profit per sale: divide the new true cost plus the fixed fee plus your current profit per sale by one minus the fee percentage. On a $25 product whose cost rises from $13 to $14.30 with Etsy fees, that is $26.44. Keeping the same margin percentage takes a higher price, $27.42 on the same figures, because the fee is charged on the higher price too.</p><h3>What happens if I do not raise my price when costs rise?</h3><p>The whole cost increase comes out of your profit. A $1.30 cost rise on a product selling 40 a month costs $52 a month, $624 a year, if the price stays put. This calculator shows that figure before you decide, so absorbing a rise is a choice with a number on it, not an accident.</p><h3>Should I keep the same profit per sale or the same margin percentage?</h3><p>Keeping the same profit per sale is the floor: it pays you what the work paid before. Keeping the same margin percentage also protects you against the next rise and against fees, which are charged as a percentage of the higher price. Most makers who sell through a platform should aim at the margin figure and treat the profit figure as the minimum.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>How much should I raise my price when my costs go up?</h3><p>At minimum, enough to keep the same profit per sale: divide the new true cost plus the fixed fee plus your current profit per sale by one minus the fee percentage.</p>
+<p>On a $25 product whose cost rises from $13 to $14.30 with Etsy fees, that is $26.44.</p>
+<p>Keeping the same margin percentage takes a higher price, $27.42 on the same figures, because the fee is charged on the higher price too.</p><h3>What happens if I do not raise my price when costs rise?</h3><p>The whole cost increase comes out of your profit. A $1.30 cost rise on a product selling 40 a month costs $52 a month, $624 a year, if the price stays put.</p>
+<p>This calculator shows that figure before you decide, so absorbing a rise is a choice with a number on it, not an accident.</p><h3>Should I keep the same profit per sale or the same margin percentage?</h3><p>Keeping the same profit per sale is the floor: it pays you what the work paid before.</p>
+<p>Keeping the same margin percentage also protects you against the next rise and against fees, which are charged as a percentage of the higher price.</p>
+<p>Most makers who sell through a platform should aim at the margin figure and treat the profit figure as the minimum.</p></section>
 <div class="note"><strong>Not sure of your true cost?</strong> Work it out first in the <a href="product-pricing-calculator.html">Product Pricing Calculator</a> or your trade's calculator, then bring that cost figure back here. If the rise pushes your volume down, re-check the month in the <a href="break-even-calculator.html">Break-Even Calculator</a>.</div>
 <p class="small">Last updated: December 2026. Fee presets checked December 2026.</p>
 </main>
