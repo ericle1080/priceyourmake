@@ -44,18 +44,19 @@
 
 <h2>Ingredients</h2>
 <table>
-<thead><tr><th scope="col">Ingredient</th><th scope="col">Qty used</th><th scope="col">Unit</th><th scope="col">Pack qty</th><th scope="col">Unit</th><th scope="col">Pack price ($)</th><th scope="col">Cost</th></tr></thead>
+<thead><tr><th scope="col">Ingredient</th><th scope="col">Qty used</th><th scope="col">Unit</th><th scope="col">Pack qty</th><th scope="col">Unit</th><th scope="col">Pack price ($)</th><th scope="col">Yield %</th><th scope="col">Cost</th></tr></thead>
 <tbody>
-<tr><td><input type="text" id="n1" value="Plain flour" aria-label="Ingredient 1 name"></td><td><input type="number" inputmode="decimal" id="q1" value="500" min="0" step="any" aria-label="Ingredient 1 quantity used"></td><td><select id="u1" aria-label="Ingredient 1 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq1" value="1000" min="0" step="any" aria-label="Ingredient 1 pack quantity"></td><td><select id="pu1" aria-label="Ingredient 1 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp1" value="1.80" min="0" step="0.01" aria-label="Ingredient 1 pack price"></td><td class="val" id="c1">-</td></tr>
-<tr><td><input type="text" id="n2" value="Butter" aria-label="Ingredient 2 name"></td><td><input type="number" inputmode="decimal" id="q2" value="250" min="0" step="any" aria-label="Ingredient 2 quantity used"></td><td><select id="u2" aria-label="Ingredient 2 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq2" value="500" min="0" step="any" aria-label="Ingredient 2 pack quantity"></td><td><select id="pu2" aria-label="Ingredient 2 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp2" value="4.50" min="0" step="0.01" aria-label="Ingredient 2 pack price"></td><td class="val" id="c2">-</td></tr>
-<tr><td><input type="text" id="n3" value="Caster sugar" aria-label="Ingredient 3 name"></td><td><input type="number" inputmode="decimal" id="q3" value="220" min="0" step="any" aria-label="Ingredient 3 quantity used"></td><td><select id="u3" aria-label="Ingredient 3 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq3" value="1000" min="0" step="any" aria-label="Ingredient 3 pack quantity"></td><td><select id="pu3" aria-label="Ingredient 3 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp3" value="2.20" min="0" step="0.01" aria-label="Ingredient 3 pack price"></td><td class="val" id="c3">-</td></tr>
-<tr><td><input type="text" id="n4" value="Chocolate chips" aria-label="Ingredient 4 name"></td><td><input type="number" inputmode="decimal" id="q4" value="300" min="0" step="any" aria-label="Ingredient 4 quantity used"></td><td><select id="u4" aria-label="Ingredient 4 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq4" value="500" min="0" step="any" aria-label="Ingredient 4 pack quantity"></td><td><select id="pu4" aria-label="Ingredient 4 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp4" value="5.00" min="0" step="0.01" aria-label="Ingredient 4 pack price"></td><td class="val" id="c4">-</td></tr>
-<tr><td><input type="text" id="n5" value="Eggs" aria-label="Ingredient 5 name"></td><td><input type="number" inputmode="decimal" id="q5" value="2" min="0" step="any" aria-label="Ingredient 5 quantity used"></td><td><select id="u5" aria-label="Ingredient 5 quantity unit"><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each" selected>each</option></select></td><td><input type="number" inputmode="decimal" id="pq5" value="12" min="0" step="any" aria-label="Ingredient 5 pack quantity"></td><td><select id="pu5" aria-label="Ingredient 5 pack unit"><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each" selected>each</option></select></td><td><input type="number" inputmode="decimal" id="pp5" value="6.00" min="0" step="0.01" aria-label="Ingredient 5 pack price"></td><td class="val" id="c5">-</td></tr>
-<tr><td><input type="text" id="n6" value="Vanilla extract" aria-label="Ingredient 6 name"></td><td><input type="number" inputmode="decimal" id="q6" value="5" min="0" step="any" aria-label="Ingredient 6 quantity used"></td><td><select id="u6" aria-label="Ingredient 6 quantity unit"><option value="g">g</option><option value="kg">kg</option><option value="ml" selected>ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq6" value="50" min="0" step="any" aria-label="Ingredient 6 pack quantity"></td><td><select id="pu6" aria-label="Ingredient 6 pack unit"><option value="g">g</option><option value="kg">kg</option><option value="ml" selected>ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp6" value="8.00" min="0" step="0.01" aria-label="Ingredient 6 pack price"></td><td class="val" id="c6">-</td></tr>
-<tr><td><input type="text" id="n7" value="Baking powder" aria-label="Ingredient 7 name"></td><td><input type="number" inputmode="decimal" id="q7" value="10" min="0" step="any" aria-label="Ingredient 7 quantity used"></td><td><select id="u7" aria-label="Ingredient 7 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq7" value="125" min="0" step="any" aria-label="Ingredient 7 pack quantity"></td><td><select id="pu7" aria-label="Ingredient 7 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp7" value="2.50" min="0" step="0.01" aria-label="Ingredient 7 pack price"></td><td class="val" id="c7">-</td></tr>
-<tr><td><input type="text" id="n8" value="Salt" aria-label="Ingredient 8 name"></td><td><input type="number" inputmode="decimal" id="q8" value="5" min="0" step="any" aria-label="Ingredient 8 quantity used"></td><td><select id="u8" aria-label="Ingredient 8 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq8" value="500" min="0" step="any" aria-label="Ingredient 8 pack quantity"></td><td><select id="pu8" aria-label="Ingredient 8 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp8" value="1.50" min="0" step="0.01" aria-label="Ingredient 8 pack price"></td><td class="val" id="c8">-</td></tr>
+<tr><td><input type="text" id="n1" value="Plain flour" aria-label="Ingredient 1 name"></td><td><input type="number" inputmode="decimal" id="q1" value="500" min="0" step="any" aria-label="Ingredient 1 quantity used"></td><td><select id="u1" aria-label="Ingredient 1 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq1" value="1000" min="0" step="any" aria-label="Ingredient 1 pack quantity"></td><td><select id="pu1" aria-label="Ingredient 1 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp1" value="1.80" min="0" step="0.01" aria-label="Ingredient 1 pack price"></td><td><input type="number" inputmode="decimal" id="y1" value="100" min="1" max="999" step="1" aria-label="Ingredient 1 yield percent"></td><td class="val" id="c1">-</td></tr>
+<tr><td><input type="text" id="n2" value="Butter" aria-label="Ingredient 2 name"></td><td><input type="number" inputmode="decimal" id="q2" value="250" min="0" step="any" aria-label="Ingredient 2 quantity used"></td><td><select id="u2" aria-label="Ingredient 2 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq2" value="500" min="0" step="any" aria-label="Ingredient 2 pack quantity"></td><td><select id="pu2" aria-label="Ingredient 2 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp2" value="4.50" min="0" step="0.01" aria-label="Ingredient 2 pack price"></td><td><input type="number" inputmode="decimal" id="y2" value="100" min="1" max="999" step="1" aria-label="Ingredient 2 yield percent"></td><td class="val" id="c2">-</td></tr>
+<tr><td><input type="text" id="n3" value="Caster sugar" aria-label="Ingredient 3 name"></td><td><input type="number" inputmode="decimal" id="q3" value="220" min="0" step="any" aria-label="Ingredient 3 quantity used"></td><td><select id="u3" aria-label="Ingredient 3 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq3" value="1000" min="0" step="any" aria-label="Ingredient 3 pack quantity"></td><td><select id="pu3" aria-label="Ingredient 3 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp3" value="2.20" min="0" step="0.01" aria-label="Ingredient 3 pack price"></td><td><input type="number" inputmode="decimal" id="y3" value="100" min="1" max="999" step="1" aria-label="Ingredient 3 yield percent"></td><td class="val" id="c3">-</td></tr>
+<tr><td><input type="text" id="n4" value="Chocolate chips" aria-label="Ingredient 4 name"></td><td><input type="number" inputmode="decimal" id="q4" value="300" min="0" step="any" aria-label="Ingredient 4 quantity used"></td><td><select id="u4" aria-label="Ingredient 4 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq4" value="500" min="0" step="any" aria-label="Ingredient 4 pack quantity"></td><td><select id="pu4" aria-label="Ingredient 4 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp4" value="5.00" min="0" step="0.01" aria-label="Ingredient 4 pack price"></td><td><input type="number" inputmode="decimal" id="y4" value="100" min="1" max="999" step="1" aria-label="Ingredient 4 yield percent"></td><td class="val" id="c4">-</td></tr>
+<tr><td><input type="text" id="n5" value="Eggs" aria-label="Ingredient 5 name"></td><td><input type="number" inputmode="decimal" id="q5" value="2" min="0" step="any" aria-label="Ingredient 5 quantity used"></td><td><select id="u5" aria-label="Ingredient 5 quantity unit"><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each" selected>each</option></select></td><td><input type="number" inputmode="decimal" id="pq5" value="12" min="0" step="any" aria-label="Ingredient 5 pack quantity"></td><td><select id="pu5" aria-label="Ingredient 5 pack unit"><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each" selected>each</option></select></td><td><input type="number" inputmode="decimal" id="pp5" value="6.00" min="0" step="0.01" aria-label="Ingredient 5 pack price"></td><td><input type="number" inputmode="decimal" id="y5" value="100" min="1" max="999" step="1" aria-label="Ingredient 5 yield percent"></td><td class="val" id="c5">-</td></tr>
+<tr><td><input type="text" id="n6" value="Vanilla extract" aria-label="Ingredient 6 name"></td><td><input type="number" inputmode="decimal" id="q6" value="5" min="0" step="any" aria-label="Ingredient 6 quantity used"></td><td><select id="u6" aria-label="Ingredient 6 quantity unit"><option value="g">g</option><option value="kg">kg</option><option value="ml" selected>ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq6" value="50" min="0" step="any" aria-label="Ingredient 6 pack quantity"></td><td><select id="pu6" aria-label="Ingredient 6 pack unit"><option value="g">g</option><option value="kg">kg</option><option value="ml" selected>ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp6" value="8.00" min="0" step="0.01" aria-label="Ingredient 6 pack price"></td><td><input type="number" inputmode="decimal" id="y6" value="100" min="1" max="999" step="1" aria-label="Ingredient 6 yield percent"></td><td class="val" id="c6">-</td></tr>
+<tr><td><input type="text" id="n7" value="Baking powder" aria-label="Ingredient 7 name"></td><td><input type="number" inputmode="decimal" id="q7" value="10" min="0" step="any" aria-label="Ingredient 7 quantity used"></td><td><select id="u7" aria-label="Ingredient 7 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq7" value="125" min="0" step="any" aria-label="Ingredient 7 pack quantity"></td><td><select id="pu7" aria-label="Ingredient 7 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp7" value="2.50" min="0" step="0.01" aria-label="Ingredient 7 pack price"></td><td><input type="number" inputmode="decimal" id="y7" value="100" min="1" max="999" step="1" aria-label="Ingredient 7 yield percent"></td><td class="val" id="c7">-</td></tr>
+<tr><td><input type="text" id="n8" value="Salt" aria-label="Ingredient 8 name"></td><td><input type="number" inputmode="decimal" id="q8" value="5" min="0" step="any" aria-label="Ingredient 8 quantity used"></td><td><select id="u8" aria-label="Ingredient 8 quantity unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pq8" value="500" min="0" step="any" aria-label="Ingredient 8 pack quantity"></td><td><select id="pu8" aria-label="Ingredient 8 pack unit"><option value="g" selected>g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="each">each</option></select></td><td><input type="number" inputmode="decimal" id="pp8" value="1.50" min="0" step="0.01" aria-label="Ingredient 8 pack price"></td><td><input type="number" inputmode="decimal" id="y8" value="100" min="1" max="999" step="1" aria-label="Ingredient 8 yield percent"></td><td class="val" id="c8">-</td></tr>
 </tbody>
 </table>
+<p class="small">Yield % is what survives preparation: 100 means nothing is lost. Peeled, trimmed or strained ingredients yield less, so you cost the quantity you start with, not what lands in the bowl. Cooked rice and pasta can yield over 100.</p>
 
 <div class="calc">
 <section class="panel" aria-label="Recipe cost inputs">
@@ -116,10 +117,24 @@
 </section>
 </div>
 
+<section class="panel" aria-label="Saved recipes" style="margin:24px 0">
+<h3 style="margin-top:0">Save this recipe</h3>
+<p class="small">A chat window forgets your recipes when it closes. This page does not have to. Save a recipe here and it stays in this browser, on this device, ready to load back next visit.</p>
+<p class="small">Nothing is sent anywhere, and there is no account. Load a saved recipe to bring its figures back into the calculator; change any figure and save again under the same name to update it.</p>
+<label for="save-name">Recipe name</label>
+<input type="text" id="save-name" placeholder="For example: Choc chip biscuits, market batch">
+<p style="margin:14px 0 0"><button type="button" class="btn" id="save-btn">Save recipe</button> <button type="button" class="btn secondary" id="print-btn">Print saved price list</button></p>
+<p class="small" id="save-status" aria-live="polite"></p>
+<div id="saved-wrap" hidden>
+<table id="saved-table"><thead><tr><th>Recipe</th><th>Batch cost</th><th>Price per serving</th><th>Profit per serving</th><th></th></tr></thead><tbody id="saved-body"></tbody></table>
+<p class="small">Saved recipes live in this browser only. Clearing your browser data deletes them, and they do not follow you to another device.</p>
+</div>
+</section>
+
 <p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <h2>How the recipe cost formula works</h2>
-<div class="formula">Ingredient cost = (quantity used ÷ pack quantity) × pack price, converted to the same unit<br>
+<div class="formula">Ingredient cost = (quantity used ÷ yield %) ÷ pack quantity × pack price, converted to the same unit<br>
 Batch cost = ingredients + packaging + (minutes ÷ 60 × hourly rate) + overhead<br>
 Cost per serving = batch cost ÷ servings &nbsp;·&nbsp; Price per serving = (cost per serving + fixed fee) ÷ (1 − margin − fee %)</div>
 <p>Cost from pack prices, not shelf guesses. The price on the bag is what you paid; the recipe only uses part of the bag, and the conversion is where most home costings drift,</p>
@@ -154,7 +169,7 @@ Cost per serving = batch cost ÷ servings &nbsp;·&nbsp; Price per serving = (co
 <p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
 <p>All calculations happen in your browser; nothing is sent anywhere. Planning tool only, not financial advice.</p>
 <p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
-<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Products you choose to save on the Product Pricing Calculator are stored only in your browser's local storage, on your device.</p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Items you choose to save on a calculator are stored only in your browser's local storage, on your device.</p>
 </div></footer>
 <script src="assets/common.js"></script>
 <script>
@@ -166,7 +181,9 @@ function recalc() {
     const uf = FACTOR[document.getElementById('u' + i).value] || 1;
     const pf = FACTOR[document.getElementById('pu' + i).value] || 1;
     const packBase = pq * pf;
-    const cost = packBase > 0 ? (q * uf) / packBase * pp : 0;
+    const yf = num('y' + i) / 100;
+    const used = yf > 0 ? (q * uf) / yf : q * uf;
+    const cost = packBase > 0 ? used / packBase * pp : 0;
     ingredients += cost;
     setMoney('c' + i, cost);
   }
@@ -227,6 +244,74 @@ initCalculator(recalc);
     } catch (e) { }
   }
   if (document.addEventListener) { document.addEventListener('input', render); document.addEventListener('change', render); }
+  render();
+})();
+</script>
+<script>
+(function () {
+  // Saved recipes (ERIC-NOTES note 4, final rollout item): persist the
+  // calculator's inputs in this browser's local storage only.
+  var KEY = 'pym-saved-recipes-v1';
+  var FIELDS = ['currency', 'packaging', 'minutes', 'rate', 'overhead', 'servings', 'margin', 'channel', 'feepct', 'fixedfee', 'n1', 'q1', 'u1', 'pq1', 'pu1', 'pp1', 'y1', 'n2', 'q2', 'u2', 'pq2', 'pu2', 'pp2', 'y2', 'n3', 'q3', 'u3', 'pq3', 'pu3', 'pp3', 'y3', 'n4', 'q4', 'u4', 'pq4', 'pu4', 'pp4', 'y4', 'n5', 'q5', 'u5', 'pq5', 'pu5', 'pp5', 'y5', 'n6', 'q6', 'u6', 'pq6', 'pu6', 'pp6', 'y6', 'n7', 'q7', 'u7', 'pq7', 'pu7', 'pp7', 'y7', 'n8', 'q8', 'u8', 'pq8', 'pu8', 'pp8', 'y8'];
+  function store() { try { return window.localStorage || null; } catch (e) { return null; } }
+  function loadAll() {
+    var s = store(); if (!s) return [];
+    try { var v = JSON.parse(s.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function saveAll(list) { var s = store(); if (!s) return false; try { s.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+  function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+  function txt(id) { var e = document.getElementById(id); return e ? e.textContent : ''; }
+  function status(msg) { var e = document.getElementById('save-status'); if (e) e.textContent = msg; }
+  function render() {
+    var wrap = document.getElementById('saved-wrap'), body = document.getElementById('saved-body');
+    if (!wrap || !body) return;
+    var list = loadAll();
+    body.innerHTML = '';
+    wrap.hidden = list.length === 0;
+    list.forEach(function (p, idx) {
+      var tr = document.createElement('tr');
+      function td(t) { var c = document.createElement('td'); c.textContent = t; return c; }
+      tr.appendChild(td(p.name));
+      tr.appendChild(td(p.cost)); tr.appendChild(td(p.price)); tr.appendChild(td(p.profit));
+      var actions = document.createElement('td');
+      var load = document.createElement('button'); load.type = 'button'; load.className = 'btn secondary'; load.textContent = 'Load';
+      load.addEventListener('click', function () {
+        FIELDS.forEach(function (f) { var e = document.getElementById(f); if (e && p.inputs && p.inputs[f] !== undefined) e.value = p.inputs[f]; });
+        var cur = document.getElementById('currency');
+        if (cur) { currencySymbol = cur.value; }
+        if (typeof recalc === 'function') recalc();
+        status('Loaded "' + p.name + '". The figures above are its saved inputs; change any of them and save again to update it.');
+        window.scrollTo(0, 0);
+      });
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'btn secondary'; del.textContent = 'Delete';
+      del.addEventListener('click', function () {
+        var l = loadAll(); l.splice(idx, 1); if (!saveAll(l)) { status('Could not delete "' + p.name + '": this browser refused the change (storage may be full or blocked). Your saved list has not changed.'); return; } render(); status('Deleted "' + p.name + '".');
+      });
+      actions.appendChild(load); actions.appendChild(document.createTextNode(' ')); actions.appendChild(del);
+      tr.appendChild(actions);
+      body.appendChild(tr);
+    });
+  }
+  var btn = document.getElementById('save-btn');
+  if (btn) btn.addEventListener('click', function () {
+    if (!store()) { status('Saving is not available in this browser session. Your figures still calculate normally.'); return; }
+    var nameEl = document.getElementById('save-name');
+    var name = (nameEl && nameEl.value || '').trim();
+    if (!name) { status('Give the recipe a name first, so you can find it next visit.'); if (nameEl) nameEl.focus(); return; }
+    var inputs = {}; FIELDS.forEach(function (f) { inputs[f] = val(f); });
+    var entry = { name: name, inputs: inputs, cost: txt('r-batch'), price: txt('r-priceunit'), profit: txt('r-profit') };
+    var list = loadAll();
+    var existing = -1;
+    list.forEach(function (p, i) { if (p.name.toLowerCase() === name.toLowerCase()) existing = i; });
+    if (existing >= 0) list[existing] = entry; else list.push(entry);
+    if (!saveAll(list)) { status('Could not save "' + name + '": this browser refused the write (storage may be full or blocked). Your saved list has not changed, and the calculator above still works.'); return; } render();
+    status(existing >= 0 ? 'Updated "' + name + '" with the current figures.' : 'Saved "' + name + '". It will be here next time you open this page in this browser.');
+  });
+  var printBtn = document.getElementById('print-btn');
+  if (printBtn) printBtn.addEventListener('click', function () {
+    if (loadAll().length === 0) { status('Save a recipe first, then print the list.'); return; }
+    window.print();
+  });
   render();
 })();
 </script>
