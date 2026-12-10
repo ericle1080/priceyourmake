@@ -100,7 +100,7 @@
 
 <section class="panel" aria-label="Saved products" style="margin:24px 0">
 <h3 style="margin-top:0">Save this product</h3>
-<p class="small">A chat window forgets your products when it closes. This page does not have to. Save a product here and it stays in this browser, on this device, ready to load back into the calculator next visit. Nothing is sent anywhere, and there is no account. Change a material price once, load the product, and the price updates.</p>
+<p class="small">A chat window forgets your products when it closes. This page does not have to. Save a product here and it stays in this browser, on this device, ready to load back into the calculator next visit. Nothing is sent anywhere, and there is no account. Load a saved product to bring its figures back into the calculator; change any figure and save again under the same name to update it.</p>
 <label for="save-name">Product name</label>
 <input type="text" id="save-name" placeholder="For example: Linen tote, medium">
 <p style="margin:14px 0 0"><button type="button" class="btn" id="save-btn">Save product</button> <button type="button" class="btn secondary" id="print-btn">Print saved price list</button></p>
@@ -223,7 +223,7 @@ initCalculator(recalc);
     var s = store(); if (!s) return [];
     try { var v = JSON.parse(s.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
   }
-  function saveAll(list) { var s = store(); if (s) { try { s.setItem(KEY, JSON.stringify(list)); } catch (e) { } } }
+  function saveAll(list) { var s = store(); if (!s) return false; try { s.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
   function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
   function txt(id) { var e = document.getElementById(id); return e ? e.textContent : ''; }
   function status(msg) { var e = document.getElementById('save-status'); if (e) e.textContent = msg; }
@@ -250,7 +250,7 @@ initCalculator(recalc);
       });
       var del = document.createElement('button'); del.type = 'button'; del.className = 'btn secondary'; del.textContent = 'Delete';
       del.addEventListener('click', function () {
-        var l = loadAll(); l.splice(idx, 1); saveAll(l); render(); status('Deleted "' + p.name + '".');
+        var l = loadAll(); l.splice(idx, 1); if (!saveAll(l)) { status('Could not delete "' + p.name + '": this browser refused the change (storage may be full or blocked). Your saved list has not changed.'); return; } render(); status('Deleted "' + p.name + '".');
       });
       actions.appendChild(load); actions.appendChild(document.createTextNode(' ')); actions.appendChild(del);
       tr.appendChild(actions);
@@ -269,7 +269,7 @@ initCalculator(recalc);
     var existing = -1;
     list.forEach(function (p, i) { if (p.name.toLowerCase() === name.toLowerCase()) existing = i; });
     if (existing >= 0) list[existing] = entry; else list.push(entry);
-    saveAll(list); render();
+    if (!saveAll(list)) { status('Could not save "' + name + '": this browser refused the write (storage may be full or blocked). Your saved list has not changed, and the calculator above still works.'); return; } render();
     status(existing >= 0 ? 'Updated "' + name + '" with the current figures.' : 'Saved "' + name + '". It will be here next time you open this page in this browser.');
   });
   var printBtn = document.getElementById('print-btn');
