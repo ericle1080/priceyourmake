@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials Library for Makers: Pack Price to Cost Per Gram, ml or Item</title>
+<meta name="description" content="Free materials library for makers who sell: turn a pack price into cost per gram, per ml or per item, save your materials in your browser, and cost any amount you use.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css?v=20261209-1">
+<link rel="canonical" href="https://priceyourmake.com/materials-library.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Materials Library for Makers">
+<meta property="og:description" content="Pack price in, cost per gram, per ml or per item out. Your materials, saved in your browser, ready for every costing.">
+<meta property="og:url" content="https://priceyourmake.com/materials-library.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Materials Library", "url": "https://priceyourmake.com/materials-library.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free materials library for makers who sell: convert pack prices to cost per gram, ml or item, save materials in the browser, and cost any amount used."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out cost per gram from a pack price?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the pack price by the pack size in grams. A $24 pack of 500 g costs $0.048 per gram, so 35 g in a candle costs $1.68. For kilograms, divide by 1,000 to get the price per gram first, then multiply by the grams you use."}}, {"@type": "Question", "name": "Where are my materials stored?", "acceptedAnswer": {"@type": "Answer", "text": "In your own browser, on your own device, in local storage. Nothing is sent anywhere and there is no account. Clearing your browser data deletes the library, and it does not follow you to another device."}}, {"@type": "Question", "name": "Why keep a materials library instead of costing each product from scratch?", "acceptedAnswer": {"@type": "Answer", "text": "Because pack prices change once and products use them many times. Update the pack price in the library and every costing you redo starts from the current figure, instead of an old price buried in one product's notes."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Materials Library</h1>
+<p class="lede">Enter a pack price once and get the cost per gram, per ml or per item. Save the material and it is here next visit, in this browser only.</p></div></div>
+
+<p class="small">The pre-filled example is a 500 g bag of soy wax flakes at $24.00: $0.048 per gram, $4.80 per 100 g, and $1.68 for the 35 g in one candle. Replace it with your own material.</p>
+<div class="calc">
+<section class="panel" aria-label="Material inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+<label for="mat-name">Material name</label>
+<input type="text" id="mat-name" value="Soy wax flakes">
+<label for="packprice">Pack price ($)</label>
+<input type="number" inputmode="decimal" id="packprice" value="24" min="0" step="0.01">
+<label for="packsize">Pack size</label>
+<input type="number" inputmode="decimal" id="packsize" value="500" min="0" step="0.01">
+<label for="packunit">Pack size unit</label>
+<select id="packunit"><option value="g" selected>grams (g)</option><option value="kg">kilograms (kg)</option><option value="ml">millilitres (ml)</option><option value="L">litres (L)</option><option value="item">items (each)</option><option value="cm">centimetres (cm)</option><option value="m">metres (m)</option></select>
+<label for="supplier">Supplier (optional)</label>
+<input type="text" id="supplier" value="">
+<label for="checked">Price checked (optional)</label>
+<input type="text" id="checked" value="" placeholder="For example: December 2026">
+<h3 style="margin-top:1em">Cost of an amount you use</h3>
+<label for="useamt">Amount used</label>
+<input type="number" inputmode="decimal" id="useamt" value="35" min="0" step="0.01">
+<label for="useunit">Amount unit</label>
+<select id="useunit"><option value="g" selected>grams (g)</option><option value="kg">kilograms (kg)</option><option value="ml">millilitres (ml)</option><option value="L">litres (L)</option><option value="item">items (each)</option><option value="cm">centimetres (cm)</option><option value="m">metres (m)</option></select>
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Material cost results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Cost per unit</span><span class="val" id="r-unit">-</span></div>
+<div class="result-row"><span>Cost per 100 units</span><span class="val" id="r-hundred">-</span></div>
+<div class="result-row"><span>Cost per 1,000 units</span><span class="val" id="r-thousand">-</span></div>
+<div class="result-row total"><span>Cost of the amount used</span><span class="val" id="r-used">-</span></div>
+<div class="warn" id="warn"></div>
+<p class="small">Take the cost of the amount used into your trade calculator as the materials figure for that product.</p>
+<p class="small updated-line">Last updated December 2026.</p>
+</section>
+</div>
+
+<section class="panel" aria-label="Saved materials" style="margin:24px 0">
+<h3 style="margin-top:0">Save this material</h3>
+<p class="small">A chat window forgets your pack prices when it closes. This library does not have to. Save a material here and it stays in this browser, on this device, ready to load back next visit.</p>
+<p class="small">Nothing is sent anywhere, and there is no account. Load a saved material to bring its figures back; change the pack price and save again under the same name to update it.</p>
+<p style="margin:14px 0 0"><button type="button" class="btn" id="save-btn">Save material</button> <button type="button" class="btn secondary" id="print-btn">Print materials library</button></p>
+<p class="small" id="save-status" aria-live="polite"></p>
+<div id="saved-wrap" hidden>
+<table id="saved-table"><thead><tr><th>Material</th><th>Pack</th><th>Cost per unit</th><th>Supplier</th><th>Checked</th><th>Uses</th><th></th></tr></thead><tbody id="saved-body"></tbody></table>
+<p class="small">Saved materials live in this browser only. Clearing your browser data deletes them, and they do not follow you to another device.</p>
+</div>
+</section>
+
+<p class="estimate-note"><strong>Estimates only.</strong> This tool does arithmetic on the figures you enter. Check pack prices against your own receipts before you rely on a costing.</p>
+
+<h2>How the materials formula works</h2>
+<div class="formula">Cost per base unit = pack price ÷ pack size converted to base units (g, ml, cm or each)<br>
+Cost of an amount = cost per base unit × amount used, converted to the same base unit</div>
+<p>Pack prices are what you actually paid, and most products use only part of a pack. The conversion is where home costings drift: a price per kilogram typed into a grams field overstates a material a thousandfold.</p>
+<p>This library converts within a family only. Grams convert to kilograms, millilitres to litres, centimetres to metres, and it will not pretend a gram is a millilitre.</p>
+
+<h2>Worked example</h2>
+<p>Soy wax flakes cost <strong>$24.00 for 500 g</strong>, which is $24.00 ÷ 500 = <strong>$0.048 per gram</strong>.</p>
+<p>Per 100 g that is $4.80, and per kilogram $48.00. A candle using 35 g carries 35 × $0.048 = <strong>$1.68 of wax</strong>.</p>
+<p>Cost the same candle from the pack price without converting, and the wax line alone can swallow the whole price.</p>
+
+<h2>Common materials mistakes</h2>
+<h3>1. Costing from the shelf price of a new pack</h3>
+<p>Use the price you paid for the pack you are using. A replacement price belongs in the library the day you buy the replacement, not before.</p>
+<h3>2. Mixing units inside one costing</h3>
+<p>Resin sold by the litre and used by the millilitre, clay sold by the kilogram and used by the gram: convert first, every time, in the same family.</p>
+<h3>3. One price, remembered forever</h3>
+<p>Pack prices move. The checked date on each entry is there so a two year old price looks like what it is.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How do I work out cost per gram from a pack price?</h3><p>Divide the pack price by the pack size in grams. A $24 pack of 500 g costs $0.048 per gram, so 35 g in a candle costs $1.68. For kilograms, divide by 1,000 to get the price per gram first, then multiply by the grams you use.</p><h3>Where are my materials stored?</h3><p>In your own browser, on your own device, in local storage. Nothing is sent anywhere and there is no account. Clearing your browser data deletes the library, and it does not follow you to another device.</p><h3>Why keep a materials library instead of costing each product from scratch?</h3><p>Because pack prices change once and products use them many times. Update the pack price in the library and every costing you redo starts from the current figure, instead of an old price buried in one product's notes.</p></section>
+<div class="note"><strong>Next step.</strong> Cost a product with the library figures in the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>, or cost a whole batch in the <a href="overhead-calculator.html">Overhead Allocator and Batch Cost Calculator</a>.</div>
+<p class="small">Last updated: December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent anywhere. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: no cookies, no tracking, no analytics. Calculators run in your browser and nothing you enter is sent anywhere. Items you save are stored only in your browser, on your device.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+var FAMILIES = { g: ['mass', 1, 'g'], kg: ['mass', 1000, 'g'], ml: ['volume', 1, 'ml'], L: ['volume', 1000, 'ml'], item: ['count', 1, 'item'], cm: ['length', 1, 'cm'], m: ['length', 100, 'cm'] };
+function baseUnit(unit) { var f = FAMILIES[unit]; return f ? f[2] : unit; }
+function toBase(amount, unit) { var f = FAMILIES[unit]; return f ? amount * f[1] : NaN; }
+function recalc() {
+  var price = num('packprice'), size = num('packsize'), punit = document.getElementById('packunit').value;
+  var base = toBase(size, punit);
+  var per = base > 0 ? price / base : NaN;
+  var sym = currencySymbol || '$';
+  function fmt(v, dp) { return isFinite(v) ? sym + v.toFixed(dp) : '-'; }
+  var unitEl = document.getElementById('r-unit');
+  if (unitEl) unitEl.textContent = isFinite(per) ? fmt(per, per < 0.1 ? 4 : 2) + ' per ' + baseUnit(punit) : '-';
+  setText('r-hundred', isFinite(per) ? fmt(per * 100, 2) : '-');
+  setText('r-thousand', isFinite(per) ? fmt(per * 1000, 2) : '-');
+  var uamt = num('useamt'), uunit = document.getElementById('useunit').value;
+  var warn = document.getElementById('warn');
+  var sameFamily = FAMILIES[punit] && FAMILIES[uunit] && FAMILIES[punit][0] === FAMILIES[uunit][0];
+  var used = sameFamily && isFinite(per) ? per * toBase(uamt, uunit) : NaN;
+  setText('r-used', isFinite(used) ? fmt(used, 2) : '-');
+  if (!sameFamily) {
+    warn.style.display = 'block';
+    warn.textContent = 'The amount unit is not in the same family as the pack unit, so the used amount cannot be costed. Match grams with kilograms, millilitres with litres, or centimetres with metres.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+<script>
+(function () {
+  var KEY = 'pym-materials-v1';
+  var FIELDS = ['currency', 'mat-name', 'packprice', 'packsize', 'packunit', 'supplier', 'checked', 'useamt', 'useunit'];
+  function store() { try { return window.localStorage || null; } catch (e) { return null; } }
+  function loadAll() {
+    var s = store(); if (!s) return [];
+    try { var v = JSON.parse(s.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function saveAll(list) { var s = store(); if (!s) return false; try { s.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+  function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+  function txt(id) { var e = document.getElementById(id); return e ? e.textContent : ''; }
+  function status(msg) { var e = document.getElementById('save-status'); if (e) e.textContent = msg; }
+  function render() {
+    var wrap = document.getElementById('saved-wrap'), body = document.getElementById('saved-body');
+    if (!wrap || !body) return;
+    var list = loadAll();
+    body.innerHTML = '';
+    wrap.hidden = list.length === 0;
+    list.forEach(function (p, idx) {
+      var tr = document.createElement('tr');
+      function td(t) { var c = document.createElement('td'); c.textContent = t; return c; }
+      tr.appendChild(td(p.name));
+      tr.appendChild(td(p.pack));
+      tr.appendChild(td(p.unitcost));
+      tr.appendChild(td(p.supplier || ''));
+      tr.appendChild(td(p.checked || ''));
+      tr.appendChild(td(String(p.uses || 0)));
+      var actions = document.createElement('td');
+      var load = document.createElement('button'); load.type = 'button'; load.className = 'btn secondary'; load.textContent = 'Load';
+      load.addEventListener('click', function () {
+        FIELDS.forEach(function (f) { var e = document.getElementById(f); if (e && p.inputs && p.inputs[f] !== undefined) e.value = p.inputs[f]; });
+        var cur = document.getElementById('currency');
+        if (cur) { currencySymbol = cur.value; }
+        if (typeof recalc === 'function') recalc();
+        status('Loaded "' + p.name + '". The figures above are its saved inputs; change any of them and save again to update it.');
+        window.scrollTo(0, 0);
+      });
+      var use = document.createElement('button'); use.type = 'button'; use.className = 'btn secondary'; use.textContent = 'Used it';
+      use.addEventListener('click', function () {
+        var l = loadAll(); if (!l[idx]) return; l[idx].uses = (l[idx].uses || 0) + 1;
+        if (!saveAll(l)) { status('Could not update "' + p.name + '": this browser refused the change (storage may be full or blocked).'); return; }
+        render(); status('Counted one more use of "' + p.name + '".');
+      });
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'btn secondary'; del.textContent = 'Delete';
+      del.addEventListener('click', function () {
+        var l = loadAll(); l.splice(idx, 1); if (!saveAll(l)) { status('Could not delete "' + p.name + '": this browser refused the change (storage may be full or blocked). Your library has not changed.'); return; } render(); status('Deleted "' + p.name + '".');
+      });
+      actions.appendChild(load); actions.appendChild(document.createTextNode(' ')); actions.appendChild(use); actions.appendChild(document.createTextNode(' ')); actions.appendChild(del);
+      tr.appendChild(actions);
+      body.appendChild(tr);
+    });
+  }
+  var btn = document.getElementById('save-btn');
+  if (btn) btn.addEventListener('click', function () {
+    if (!store()) { status('Saving is not available in this browser session. Your figures still calculate normally.'); return; }
+    var nameEl = document.getElementById('mat-name');
+    var name = (nameEl && nameEl.value || '').trim();
+    if (!name) { status('Give the material a name first, so you can find it next visit.'); if (nameEl) nameEl.focus(); return; }
+    var inputs = {}; FIELDS.forEach(function (f) { inputs[f] = val(f); });
+    var entry = { name: name, inputs: inputs, pack: val('packprice') + ' for ' + val('packsize') + ' ' + val('packunit'), unitcost: txt('r-unit'), supplier: val('supplier'), checked: val('checked'), uses: 0 };
+    var list = loadAll();
+    var existing = -1;
+    list.forEach(function (p, i) { if (p.name.toLowerCase() === name.toLowerCase()) existing = i; });
+    if (existing >= 0) { entry.uses = list[existing].uses || 0; list[existing] = entry; } else list.push(entry);
+    if (!saveAll(list)) { status('Could not save "' + name + '": this browser refused the write (storage may be full or blocked). Your library has not changed, and the calculator above still works.'); return; } render();
+    status(existing >= 0 ? 'Updated "' + name + '" with the current figures.' : 'Saved "' + name + '". It will be here next time you open this page in this browser.');
+  });
+  var printBtn = document.getElementById('print-btn');
+  if (printBtn) printBtn.addEventListener('click', function () {
+    if (loadAll().length === 0) { status('Save a material first, then print the library.'); return; }
+    window.print();
+  });
+  render();
+})();
+</script>
+<script>
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
+    t.dataset.pymRetry = '1';
+    var src = t.getAttribute('src');
+    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+  }
+}, true);
+</script>
+</body>
+</html>
