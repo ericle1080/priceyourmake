@@ -232,6 +232,12 @@ initCalculator(recalc);
         if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
         if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
       });
+      for (var k2 = parts.length; k2 < 6; k2++) {
+        var oseg = document.getElementById('bb-seg' + (k2 + 1));
+        var oleg = document.getElementById('bb-leg' + (k2 + 1));
+        if (oseg) { oseg.style.display = 'none'; }
+        if (oleg) { oleg.style.display = 'none'; }
+      }
     } catch (e) { }
   }
   if (document.addEventListener) { document.addEventListener('input', render); document.addEventListener('change', render); }
