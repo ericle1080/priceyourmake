@@ -20,7 +20,7 @@
 <meta property="og:description" content="Free Etsy fee and profit calculator: transaction, payment processing, listing, regulatory and Offsite Ads fees taken out of your price.">
 <meta property="og:url" content="https://priceyourmake.com/etsy-fee-calculator.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Etsy Fee & Profit Calculator", "url": "https://priceyourmake.com/etsy-fee-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free Etsy fee and profit calculator: transaction, payment processing, listing, regulatory and Offsite Ads fees taken out of your price."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are Etsy fees charged on shipping as well?", "acceptedAnswer": {"@type": "Answer", "text": "Most Etsy fees are calculated on the total the buyer pays \u2014 item price plus shipping charged. That is Etsy’s published fee basis, and it is why the shipping figure belongs in the calculation, not beside it."}}, {"@type": "Question", "name": "Can I opt out of Offsite Ads?", "acceptedAnswer": {"@type": "Answer", "text": "Shops that have made US$10,000 or more in any consecutive 365-day period cannot opt out, and pay 12% for the life of the shop. Shops below that threshold pay 15% and can opt out in settings. The toggle above shows what each order type is worth to you either way."}}, {"@type": "Question", "name": "Are the fee rates in this calculator current?", "acceptedAnswer": {"@type": "Answer", "text": "The defaults are Etsy’s published US rates as of December 2026, listed in the source note on this page. Rates vary by country and change over time; every figure is editable, and your Etsy payment account shows the rates that apply to your shop."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are Etsy fees charged on shipping as well?", "acceptedAnswer": {"@type": "Answer", "text": "Most Etsy fees are calculated on the total the buyer pays \u2014 item price plus shipping charged. That is Etsy’s published fee basis, and it is why the shipping figure belongs in the calculation, not beside it."}}, {"@type": "Question", "name": "Can I opt out of Offsite Ads?", "acceptedAnswer": {"@type": "Answer", "text": "Shops that have made US$10,000 or more in any consecutive 365-day period cannot opt out, and pay 12% for the life of the shop. Shops below that threshold pay 15% and can opt out in settings. The toggle above shows what each order type is worth to you either way."}}, {"@type": "Question", "name": "Are the fee rates in this calculator current?", "acceptedAnswer": {"@type": "Answer", "text": "The defaults are Etsy’s published US rates as of December 2026, listed in the source note on this page. Rates vary by country and change over time; every figure is editable, and your Etsy payment account shows the rates that apply to your shop."}}, {"@type": "Question", "name": "What does Share & Save refund?", "acceptedAnswer": {"@type": "Answer", "text": "When a buyer orders within 30 days of clicking your Share & Save link, Etsy refunds 4% of the order total to your payment account, cutting the effective transaction fee from 6.5% to 2.5%. A holiday promotion refunds the full 6.5% until 4 January 2027. Orders whose last click was an Offsite Ad do not qualify."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -74,6 +74,9 @@
 <select id="offsiterate"><option value="15" selected>15%</option><option value="12">12%</option></select>
 <label for="offsitecap">Offsite Ads cap per order (Etsy caps this fee at US$100; if your shop prices in another currency, enter US$100 converted into that currency)</label>
 <input type="number" inputmode="decimal" id="offsitecap" value="100" min="0" step="0.01">
+<label><input type="checkbox" id="share"> This order came through my Share &amp; Save link</label>
+<label for="sharerate">Share &amp; Save refund (% of the order total: 4% standard; 6.5% under the holiday promotion, which ends 4 January 2027)</label>
+<input type="number" inputmode="decimal" id="sharerate" value="4" min="0" step="0.1">
 </details>
 </section>
 
@@ -85,6 +88,7 @@
 <div class="result-row"><span>Listing fee</span><span class="val" id="r-listing">-</span></div>
 <div class="result-row"><span>Regulatory fee</span><span class="val" id="r-reg">-</span></div>
 <div class="result-row"><span>Offsite Ads fee</span><span class="val" id="r-offsite">-</span></div>
+<div class="result-row"><span>Share &amp; Save refund</span><span class="val" id="r-share">-</span></div>
 <div class="result-row"><span>Total Etsy fees</span><span class="val" id="r-fees">-</span></div>
 <div class="result-row"><span>Your costs (item + shipping + packaging)</span><span class="val" id="r-costs">-</span></div>
 <div class="result-row total"><span>Net profit</span><span class="val" id="r-profit">-</span></div>
@@ -100,7 +104,7 @@
 
 <h2>How Etsy fees work</h2>
 <div class="formula">Fees are charged on the total the buyer pays: item price + shipping charged.<br>
-Transaction 6.5% · Payment processing 3% + $0.25 (US) · Listing $0.20 per item · Regulatory fee where it applies · Offsite Ads 15%, or 12% once a shop has reached the US$10,000 threshold, on orders that come from Etsy's ads (capped at US$100 per order; the cap field above is editable so you can enter that cap in your own currency).</div>
+Transaction 6.5% · Payment processing 3% + $0.25 (US) · Listing $0.20 per item · Regulatory fee where it applies · Offsite Ads 15%, or 12% once a shop has reached the US$10,000 threshold, on orders that come from Etsy's ads (capped at US$100 per order; the cap field above is editable so you can enter that cap in your own currency) · Share &amp; Save refunds 4% of the order total on orders that come through your own links.</div>
 <p>The detail sellers miss is the base: most Etsy fees apply to <strong>price plus shipping charged</strong>, not just the item price.</p>
 <p>So "free shipping" built into a higher price and shipping charged separately can produce different fee bills for the same money in your pocket.</p>
 <p>Payment processing rates and regulatory fees vary by country, which is why every figure here is editable: set them once from your own Etsy payment account page and save a note of them.</p>
@@ -108,11 +112,13 @@ Transaction 6.5% · Payment processing 3% + $0.25 (US) · Listing $0.20 per item
 <p class="small"><strong>Fee sources:</strong> Etsy’s published fee policy and Help Centre, as of December 2026: transaction fee 6.5% of price + shipping; US payment processing 3% + $0.25; listing fee $0.20 per item.</p>
 <p class="small">Offsite Ads 15% (shops that have always made under US$10,000 in any 365-day period; those shops may opt out).</p>
 <p class="small">Or 12% once a shop has reached US$10,000 in any 365-day period (participation is then mandatory for the life of the shop), capped at US$100 per order.</p>
+<p class="small">Share &amp; Save refunds 4% of the order total (price plus shipping) on orders a seller drives through their own links. A holiday promotion refunds the full 6.5% until 4 January 2027, when the standard 4% resumes. An order whose last click was an Offsite Ad does not qualify for the refund.</p>
 <p class="small">Regulatory operating fee applies in some countries and is 0% in the US. Rates change and vary by country, confirm against your own Etsy payment account.</p>
 <h2>Worked example</h2>
 <p>A $25 item with $5 shipping charged: the buyer pays $30. Transaction fee 6.5% = $1.95; payment processing 3% + $0.25 = $1.15; listing $0.20. Total fees <strong>$3.30</strong>.</p>
 <p>Against $6.00 item cost, $4.50 postage and $0.50 packaging, net profit is <strong>$15.70</strong>, a 52.3% margin.</p>
 <p>Now tick the Offsite Ads box on the same order at 15%, the rate for a shop under the US$10,000 threshold: the fee jumps by $4.50 and profit falls to $11.20.</p>
+<p>Or tick Share &amp; Save instead, for an order you drove through your own link: the 4% refund is $1.20, total fees fall to $2.10 and profit rises to $16.90.</p>
 <p>Same product, same price, a quarter of the profit gone to an ad you didn't choose to run.</p>
 
 <h2>Common Etsy fee mistakes</h2>
@@ -130,7 +136,7 @@ Transaction 6.5% · Payment processing 3% + $0.25 (US) · Listing $0.20 per item
 
 <section class="faq"><h2>Frequently asked questions</h2><h3>Why are Etsy fees charged on shipping as well?</h3><p>Most Etsy fees are calculated on the total the buyer pays, item price plus shipping charged. That is Etsy’s published fee basis, and it is why the shipping figure belongs in the calculation, not beside it.</p><h3>Can I opt out of Offsite Ads?</h3><p>Shops that have made US$10,000 or more in any consecutive 365-day period cannot opt out, and pay 12% for the life of the shop.</p>
 <p>Shops below that threshold pay 15% and can opt out in settings. The toggle above shows what each order type is worth to you either way.</p><h3>Are the fee rates in this calculator current?</h3><p>The defaults are Etsy’s published US rates as of December 2026, listed in the source note on this page.</p>
-<p>Rates vary by country and change over time; every figure is editable, and your Etsy payment account shows the rates that apply to your shop.</p></section>
+<p>Rates vary by country and change over time; every figure is editable, and your Etsy payment account shows the rates that apply to your shop.</p><h3>What does Share &amp; Save refund?</h3><p>When a buyer orders within 30 days of clicking your Share &amp; Save link, Etsy refunds 4% of the order total to your payment account, cutting the effective transaction fee from 6.5% to 2.5%. A holiday promotion refunds the full 6.5% until 4 January 2027. Orders whose last click was an Offsite Ad do not qualify.</p></section>
 <div class="note"><strong>Pricing something to sell on Etsy?</strong> Work out the price first with the <a href="cake-pricing-calculator.html">Cake Pricing Calculator</a>, <a href="candle-cost-calculator.html">Candle Cost Calculator</a> or <a href="3d-print-cost-calculator.html">3D Print Cost Calculator</a>, each has Etsy presets built in, then verify it here, fee by fee.</div>
 <p class="small">Last updated: December 2026. Fees checked against Etsy’s published fee policy, December 2026.</p>
 </main>
@@ -151,13 +157,18 @@ function recalc() {
         transpct = num('transpct') / 100, paypct = num('paypct') / 100, payfixed = num('payfixed'),
         listing = num('listing'), regpct = num('regpct') / 100,
         offsiteOn = document.getElementById('offsite').checked,
-        offsiterate = num('offsiterate') / 100;
+        offsiterate = num('offsiterate') / 100,
+        shareOn = document.getElementById('share').checked,
+        sharerate = num('sharerate') / 100;
   const gross = price + shipcharged;
   const trans = gross * transpct;
   const pay = gross * paypct + payfixed;
   const reg = gross * regpct;
   const offsite = offsiteOn ? Math.min(gross * offsiterate, num('offsitecap')) : 0;
-  const fees = trans + pay + listing + reg + offsite;
+  // Etsy's last-click rule: an order whose last click was an Offsite Ad does not
+  // qualify for the Share & Save refund, so the refund is zero when Offsite Ads applies.
+  const share = (shareOn && !offsiteOn) ? gross * sharerate : 0;
+  const fees = trans + pay + listing + reg + offsite - share;
   const costs = itemcost + shipcost + packcost;
   const profit = gross - fees - costs;
   const profitNoAds = gross - (fees - offsite) - costs;
@@ -167,6 +178,7 @@ function recalc() {
   setMoney('r-listing', listing);
   setMoney('r-reg', reg);
   setMoney('r-offsite', offsite);
+  setMoney('r-share', share);
   setMoney('r-fees', fees);
   setMoney('r-costs', costs);
   setMoney('r-profit', profit);
