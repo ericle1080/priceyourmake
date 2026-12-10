@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jewellery Pricing Calculator for Makers: Metal, Stones, Findings and Labour</title>
+<meta name="description" content="Free jewellery pricing calculator for makers who sell: metal costed by weight and price per gram, stones and findings costed separately, labour and overhead in, a retail price at your target margin after channel fees, plus the wholesale check.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css?v=20261209-1">
+<link rel="canonical" href="https://priceyourmake.com/jewellery-pricing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jewellery Pricing Calculator for Makers">
+<meta property="og:description" content="Free calculator: metal by the gram, stones and findings costed separately, labour counted, retail price at your margin after fees, and the wholesale check.">
+<meta property="og:url" content="https://priceyourmake.com/jewellery-pricing-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Jewellery Pricing Calculator", "url": "https://priceyourmake.com/jewellery-pricing-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free jewellery pricing calculator for makers who sell: metal costed by weight, stones, findings and labour in; true cost, retail price at a target margin after fees, profit and a wholesale check out."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I price handmade jewellery?", "acceptedAnswer": {"@type": "Answer", "text": "Cost every component separately (metal by weight at its current price per gram, stones, findings), add your labour, packaging and an overhead share to get the true cost, then solve for the price at your target margin after selling fees: price equals (true cost plus the fixed fee) divided by (1 minus target margin minus fee percentage). On the worked example here, a $58 true cost prices at $96.61 on Etsy at a 30% margin."}}, {"@type": "Question", "name": "Why does the wholesale price lose money on my jewellery?", "acceptedAnswer": {"@type": "Answer", "text": "Wholesale is usually half the retail price, and on component-heavy pieces the metal and stones alone can exceed that half. If the wholesale line shows a loss, the retail price was built for direct sales only: either raise the retail price so the wholesale half still clears true cost, or sell that piece direct only."}}, {"@type": "Question", "name": "Should I price metal at what I paid or what it costs to replace?", "acceptedAnswer": {"@type": "Answer", "text": "At replacement cost. Metal prices move, and a price set on last year's silver buys less silver this year. Enter the price per gram you would pay today, and re-run the calculator when your supplier's per-gram price moves by more than about 10%."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Jewellery Pricing Calculator</h1>
+<p class="lede">Jewellery is priced badly when the components are lumped into one materials guess. Metal, stones and findings move at different prices and fail at different rates, so this tool costs them separately: metal by weight at today's price per gram, stones and findings as their own lines, then your labour, packaging and overhead, and a retail price solved for your margin after the channel fee.</p></div></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
+<!-- AD SLOT: jewellery-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example: a bracelet using 3 grams of metal at $7 a gram, $8 of stones, $2.50 of findings, an hour of labour at $20, sold on Etsy at a 30% target margin. Replace them with your own, and enter metal at the price per gram you would pay today, not what you paid when you bought your stock.</p>
+<div class="calc">
+<section class="panel" aria-label="Jewellery inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="metalweight">Metal used per piece (grams)</label>
+<input type="number" inputmode="decimal" id="metalweight" value="3" min="0" step="0.1">
+<label for="metalprice">Metal price per gram, at today's replacement cost ($)</label>
+<input type="number" inputmode="decimal" id="metalprice" value="7" min="0" step="0.01">
+<label for="stones">Stones and beads per piece ($)</label>
+<input type="number" inputmode="decimal" id="stones" value="8" min="0" step="0.01">
+<label for="findings">Findings per piece: clasps, ear wires, chain, jump rings ($)</label>
+<input type="number" inputmode="decimal" id="findings" value="2.50" min="0" step="0.01">
+<label for="other">Other materials per piece: wire, solder, stringing, consumables ($)</label>
+<input type="number" inputmode="decimal" id="other" value="1.50" min="0" step="0.01">
+<label for="minutes">Your time per piece (minutes)</label>
+<input type="number" inputmode="decimal" id="minutes" value="60" min="0" step="1">
+<label for="rate">Your hourly rate ($)</label>
+<input type="number" inputmode="decimal" id="rate" value="20" min="0" step="0.01">
+<label for="packaging">Packaging per piece: box, pouch, card ($)</label>
+<input type="number" inputmode="decimal" id="packaging" value="2" min="0" step="0.01">
+<label for="overhead">Overhead share per piece: bench, tools, insurance, stall or shop costs ($)</label>
+<input type="number" inputmode="decimal" id="overhead" value="3" min="0" step="0.01">
+<label for="margin">Target margin (%)</label>
+<input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
+<label for="channel">Selling channel</label>
+<select id="channel">
+<option value="custom">Custom: set fees myself</option>
+<option value="etsy" selected>Etsy: 9.5% + $0.45</option>
+<option value="card">Market / in person, card reader: 1.9% + $0</option>
+<option value="none">Direct / cash: no fees</option>
+</select>
+<p class="small" id="channel-note"></p>
+<label for="feepct">Selling fees (% of price)</label>
+<input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
+<label for="fixedfee">Fixed fee per sale ($)</label>
+<input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
+<label for="wholesalepct">Wholesale price as a share of retail (%)</label>
+<input type="number" inputmode="decimal" id="wholesalepct" value="50" min="0" max="100" step="1">
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Jewellery results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Metal cost per piece</span><span class="val" id="r-metal">-</span></div>
+<div class="result-row"><span>All components per piece: metal, stones, findings and other materials</span><span class="val" id="r-components">-</span></div>
+<div class="result-row"><span>Your labour per piece</span><span class="val" id="r-labour">-</span></div>
+<div class="result-row"><span>True cost per piece</span><span class="val" id="r-cost">-</span></div>
+<div class="result-row"><span>Selling fees at the retail price</span><span class="val" id="r-fees">-</span></div>
+<div class="result-row total"><span>Retail price at your target margin</span><span class="val" id="r-price">-</span></div>
+<div class="result-row"><span>Profit per piece at that price</span><span class="val" id="r-profit">-</span></div>
+<div class="result-row"><span>Wholesale price (your share of retail, sold direct, no channel fee)</span><span class="val" id="r-wholesale">-</span></div>
+<div class="result-row"><span>Profit per piece at the wholesale price</span><span class="val" id="r-wsprofit">-</span></div>
+<div class="result-row"><span>Retail value of a run of 10 pieces</span><span class="val" id="r-batch">-</span></div>
+<p class="small"><strong>Read the wholesale line before you offer wholesale.</strong> On component-heavy pieces the metal and stones alone can pass half the retail price, which is why the worked example loses money at wholesale. That is information, not an error: it means this piece, at this retail price, is a direct-sales piece, or its retail price has to rise before a shop can take its half.</p>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+
+<h2>How the jewellery formula works</h2>
+<div class="formula">Metal cost = grams used × price per gram at replacement cost<br>
+True cost = metal + stones + findings + other materials + labour + packaging + overhead share<br>
+Retail price = (true cost + fixed fee) ÷ (1 − target margin − fee %)<br>
+Wholesale profit = wholesale price − true cost (wholesale here is sold direct, so no channel fee is taken out)</div>
+<p>Two choices in this formula matter more than the arithmetic. The first is replacement cost for metal: silver and gold move, and a price built on what you paid for stock two years ago quietly donates the difference to the buyer. The second is costing components separately. A design that swaps a $2 finding for an $8 stone changes its true cost by $6; a single materials lump hides that until the profit is already gone.</p>
+
+<h2>Worked example</h2>
+<p>Metal 3 grams at $7 a gram is <strong>$21.00</strong>. Add stones $8, findings $2.50 and other materials $1.50 and the components come to <strong>$33.00</strong>. Labour is one hour at $20, packaging $2 and overhead $3, so the true cost is <strong>$58.00</strong>. On Etsy (9.5% plus $0.45) at a 30% target margin, the retail price is (58 + 0.45) ÷ (1 − 0.30 − 0.095) = <strong>$96.61</strong>, the fees are <strong>$9.63</strong> and the profit is <strong>$28.98</strong> a piece. At wholesale, half of retail is <strong>$48.31</strong>, which is <strong>$9.69 below true cost</strong>: this piece cannot be wholesaled at this retail price, and the calculator says so instead of letting the first wholesale order find out.</p>
+
+<h2>Common jewellery pricing mistakes</h2>
+<h3>1. Pricing metal at the price you paid for it</h3>
+<p>Stock bought cheap is a one-off gain, not a pricing basis. The next length of wire or sheet is bought at today's price, so today's price is what the retail price has to carry.</p>
+<h3>2. One materials figure for every design</h3>
+<p>Designs differ in exactly the lines this tool separates. Cost metal, stones and findings per design, or your stone-heavy pieces subsidise the plain ones and still lose money.</p>
+<h3>3. Offering wholesale at half a direct-sales price</h3>
+<p>A retail price built to clear fees and a margin on a marketplace has no room for a shop's half unless it was built with wholesale in mind from the start. Check the wholesale line here first, and use the <a href="wholesale-pricing-calculator.html">Wholesale Pricing Calculator</a> for the full order picture.</p>
+<h3>4. Forgetting findings and consumables</h3>
+<p>Clasps, ear wires, solder and polishing consumables are small per piece and real per month. If they are not a line here, they come out of the profit line instead.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How do I price handmade jewellery?</h3><p>Cost every component separately (metal by weight at its current price per gram, stones, findings), add your labour, packaging and an overhead share to get the true cost, then solve for the price at your target margin after selling fees: price equals (true cost plus the fixed fee) divided by (1 minus target margin minus fee percentage). On the worked example here, a $58 true cost prices at $96.61 on Etsy at a 30% margin.</p><h3>Why does the wholesale price lose money on my jewellery?</h3><p>Wholesale is usually half the retail price, and on component-heavy pieces the metal and stones alone can exceed that half. If the wholesale line shows a loss, the retail price was built for direct sales only: either raise the retail price so the wholesale half still clears true cost, or sell that piece direct only.</p><h3>Should I price metal at what I paid or what it costs to replace?</h3><p>At replacement cost. Metal prices move, and a price set on last year's silver buys less silver this year. Enter the price per gram you would pay today, and re-run the calculator when your supplier's per-gram price moves by more than about 10%.</p></section>
+<div class="note"><strong>Not sure what your time is worth?</strong> Work it out in the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a>, and check a finished Etsy price fee by fee in the <a href="etsy-fee-calculator.html">Etsy Fee Calculator</a>.</div>
+<p class="small">Last updated: December 2026. Fee presets checked December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent anywhere. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Products you choose to save on the Product Pricing Calculator are stored only in your browser's local storage, on your device.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function recalc() {
+  const metal = num('metalweight') * num('metalprice'), stones = num('stones'),
+        findings = num('findings'), other = num('other'),
+        labour = num('minutes') / 60 * num('rate'),
+        components = metal + stones + findings + other,
+        cost = components + labour + num('packaging') + num('overhead'),
+        margin = num('margin') / 100, feepct = num('feepct') / 100,
+        fixedfee = num('fixedfee'), wholesalepct = num('wholesalepct') / 100;
+  const denom = 1 - margin - feepct;
+  const price = denom > 0 ? (cost + fixedfee) / denom : NaN;
+  const fees = isFinite(price) ? price * feepct + fixedfee : NaN;
+  const profit = isFinite(price) ? price - fees - cost : NaN;
+  const wholesale = isFinite(price) ? price * wholesalepct : NaN;
+  const wsProfit = isFinite(price) ? wholesale - cost : NaN;
+  setMoney('r-metal', metal);
+  setMoney('r-components', components);
+  setMoney('r-labour', labour);
+  setMoney('r-cost', cost);
+  setMoney('r-fees', fees);
+  setMoney('r-price', price);
+  setMoney('r-profit', profit);
+  setMoney('r-wholesale', wholesale);
+  setMoney('r-wsprofit', wsProfit);
+  setMoney('r-batch', isFinite(price) ? price * 10 : NaN);
+  const warn = document.getElementById('warn');
+  if (denom <= 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'Target margin plus selling fees add up to 100% or more, so no price can deliver that margin. Lower the margin or the fee %.';
+  } else if (isFinite(wsProfit) && wsProfit < 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'At this retail price, the wholesale price is below true cost, so every wholesale sale would lose money. Raise the retail price, lower the wholesale share a shop is offered, or keep this piece to direct sales.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+</body>
+</html>

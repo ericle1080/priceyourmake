@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crochet Pricing Calculator: Price Crochet by Your Hours, Not the Yarn</title>
+<meta name="description" content="Free crochet pricing calculator for makers who sell: yarn costed by the grams you actually use, finishing time and a complexity allowance in, a price at your target margin after channel fees, plus the hourly wage a typical market price would really pay you.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css?v=20261209-1">
+<link rel="canonical" href="https://priceyourmake.com/crochet-pricing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crochet Pricing Calculator for Makers">
+<meta property="og:description" content="Free calculator: yarn by the gram used, your hours including finishing, a complexity allowance, a price at your margin after fees, and the hourly wage a market price really pays.">
+<meta property="og:url" content="https://priceyourmake.com/crochet-pricing-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crochet Pricing Calculator", "url": "https://priceyourmake.com/crochet-pricing-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free crochet pricing calculator for makers who sell: yarn costed by grams used, labour including finishing and a complexity allowance, true cost, a price at target margin after fees, and the effective hourly wage at a market price."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I price a crochet item?", "acceptedAnswer": {"@type": "Answer", "text": "Cost the yarn you actually use (grams used divided by skein size, times the skein price), add notions, packaging and an overhead share, and count every hour including seaming, weaving in ends and assembly at your hourly rate, with a complexity allowance for detailed work. Then solve for the price at your target margin after selling fees. On the worked example here, a beanie with a $60 true cost prices at $99.92 on Etsy at a 30% margin."}}, {"@type": "Question", "name": "Why is the formula price higher than crochet prices I see on Etsy?", "acceptedAnswer": {"@type": "Answer", "text": "Because most listed crochet is priced off the yarn, not the hours. Yarn is often under $10 while the work takes two to four hours, so a price that looks normal for the market can pay only a few dollars an hour once fees and other costs come out. The market price check on this page shows the hourly wage any price you enter would really pay, so you can decide with the number in front of you."}}, {"@type": "Question", "name": "Does materials times three work for crochet?", "acceptedAnswer": {"@type": "Answer", "text": "No. The rule multiplies the smallest part of a crochet item's cost. On the worked example, materials times three gives $19.50 for a beanie whose true cost is $60, which works out to about $2.88 an hour for the making. The rule was built for material-heavy crafts; crochet is labour-heavy, at 83% of true cost in the example."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+
+<main class="wrap" id="main">
+<div class="page-head"><div class="page-head-text"><h1>Crochet Pricing Calculator</h1>
+<p class="lede">Crochet is priced badly when it is priced off the yarn. The yarn in a beanie might cost $6 while the making takes two and a half hours, so this tool works the other way round: yarn costed by the grams you actually use, every hour counted including finishing, a complexity allowance for detailed work, and a price solved for your margin after the channel fee. It also shows the hourly wage a typical market price would really pay you, because that is the number most crochet listings never check.</p></div></div>
+<p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
+
+<!-- AD SLOT: crochet-top: AdSense unit to be inserted here after AdSense approval. Do not add ad code before launch. -->
+
+<p class="small">The pre-filled figures are a worked example: a beanie using 75 grams from a 100 gram skein priced at $8, two and a half hours of work at $20 an hour, sold on Etsy at a 30% target margin. Weigh the finished piece to get your own grams used; that is more accurate than guessing a fraction of a skein.</p>
+<div class="calc">
+<section class="panel" aria-label="Crochet inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="yarngrams">Yarn used per item (grams, weighed on the finished piece)</label>
+<input type="number" inputmode="decimal" id="yarngrams" value="75" min="0" step="1">
+<label for="skeingrams">Skein size (grams)</label>
+<input type="number" inputmode="decimal" id="skeingrams" value="100" min="0" step="1">
+<label for="skeinprice">Skein price ($)</label>
+<input type="number" inputmode="decimal" id="skeinprice" value="8" min="0" step="0.01">
+<label for="other">Other materials per item: stuffing, safety eyes, buttons, labels ($)</label>
+<input type="number" inputmode="decimal" id="other" value="0.50" min="0" step="0.01">
+<label for="minutes">Your time per item (minutes), including seaming, weaving in ends, blocking and assembly</label>
+<input type="number" inputmode="decimal" id="minutes" value="150" min="0" step="1">
+<label for="rate">Your hourly rate ($)</label>
+<input type="number" inputmode="decimal" id="rate" value="20" min="0" step="0.01">
+<label for="complexity">Complexity of the pattern</label>
+<select id="complexity">
+<option value="1" selected>Simple (1.0): plain stitches, little finishing</option>
+<option value="1.15">Detailed (1.15): colour changes, shaping, some seaming</option>
+<option value="1.3">Complex (1.3): amigurumi assembly, many parts, heavy finishing</option>
+</select>
+<label for="packaging">Packaging per item ($)</label>
+<input type="number" inputmode="decimal" id="packaging" value="1.50" min="0" step="0.01">
+<label for="overhead">Overhead share per item: hooks, pattern costs, insurance, stall or shop costs ($)</label>
+<input type="number" inputmode="decimal" id="overhead" value="2" min="0" step="0.01">
+<label for="margin">Target margin (%)</label>
+<input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
+<label for="channel">Selling channel</label>
+<select id="channel">
+<option value="custom">Custom: set fees myself</option>
+<option value="etsy" selected>Etsy: 9.5% + $0.45</option>
+<option value="card">Market / in person, card reader: 1.9% + $0</option>
+<option value="none">Direct / cash: no fees</option>
+</select>
+<p class="small" id="channel-note"></p>
+<label for="feepct">Selling fees (% of price)</label>
+<input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
+<label for="fixedfee">Fixed fee per sale ($)</label>
+<input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
+<label for="marketprice">A price you see in the market, to check the wage it pays ($)</label>
+<input type="number" inputmode="decimal" id="marketprice" value="40" min="0" step="0.01">
+<label for="wholesalepct">Wholesale price as a share of retail (%)</label>
+<input type="number" inputmode="decimal" id="wholesalepct" value="50" min="0" max="100" step="1">
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Crochet results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Yarn cost per item (grams used, not the whole skein)</span><span class="val" id="r-yarn">-</span></div>
+<div class="result-row"><span>All materials per item</span><span class="val" id="r-materials">-</span></div>
+<div class="result-row"><span>Your labour per item, with the complexity allowance</span><span class="val" id="r-labour">-</span></div>
+<div class="result-row"><span>Labour share of true cost</span><span class="val" id="r-labourshare">-</span></div>
+<div class="result-row"><span>True cost per item</span><span class="val" id="r-cost">-</span></div>
+<div class="result-row"><span>Selling fees at the retail price</span><span class="val" id="r-fees">-</span></div>
+<div class="result-row total"><span>Retail price at your target margin</span><span class="val" id="r-price">-</span></div>
+<div class="result-row"><span>Profit per item at that price</span><span class="val" id="r-profit">-</span></div>
+<div class="result-row"><span>Materials times three, the shortcut price</span><span class="val" id="r-x3">-</span></div>
+<div class="result-row"><span>Hourly wage the shortcut price would pay you</span><span class="val" id="r-x3hourly">-</span></div>
+<div class="result-row"><span>Hourly wage the market price above would pay you</span><span class="val" id="r-markethourly">-</span></div>
+<div class="result-row"><span>Wholesale price (your share of retail, sold direct, no channel fee)</span><span class="val" id="r-wholesale">-</span></div>
+<div class="result-row"><span>Profit per item at the wholesale price</span><span class="val" id="r-wsprofit">-</span></div>
+<div class="result-row"><span>Retail value of a run of 10 items</span><span class="val" id="r-batch">-</span></div>
+<p class="small"><strong>Read the two wage lines before you match a market price.</strong> They take the price, remove the channel fee and every non-labour cost, and divide what is left by your actual hours. If the wage is below what you would accept for any other work, the price is the problem, not your speed.</p>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+
+<h2>How the crochet formula works</h2>
+<div class="formula">Yarn cost = grams used ÷ skein grams × skein price<br>
+Labour = minutes ÷ 60 × hourly rate × complexity allowance<br>
+True cost = yarn + other materials + labour + packaging + overhead share<br>
+Retail price = (true cost + fixed fee) ÷ (1 − target margin − fee %)<br>
+Wage a price pays = (price − its selling fees − all non-labour costs) ÷ your actual hours</div>
+<p>Two choices in this formula matter more than the arithmetic. The first is costing yarn by use, not by purchase: a skein bought for a project is not the project's yarn cost, and the leftover is stock, not a loss. Weighing the finished piece gives the grams in seconds. The second is the complexity allowance. An amigurumi with twelve parts takes longer per visible hour of stitching than a plain scarf, because assembly, stuffing and sewing are real work that a stopwatch on stitching alone misses. The allowance prices that finishing honestly instead of pretending it is free.</p>
+
+<h2>Worked example</h2>
+<p>Yarn: 75 grams used from a 100 gram skein at $8 is <strong>$6.00</strong>. Add other materials $0.50 and materials come to <strong>$6.50</strong>. Labour is two and a half hours at $20, <strong>$50.00</strong>, which is <strong>83.3%</strong> of the true cost once packaging $1.50 and overhead $2 are added: the true cost is <strong>$60.00</strong>. On Etsy (9.5% plus $0.45) at a 30% target margin, the price is (60 + 0.45) ÷ (1 − 0.30 − 0.095) = <strong>$99.92</strong>, the fees are <strong>$9.94</strong> and the profit is <strong>$29.98</strong>. The shortcut tells a different story: materials times three is <strong>$19.50</strong>, which after its fees and the non-labour costs pays about <strong>$2.88 an hour</strong>. A $40 market price, the kind routinely listed for a handmade beanie, pays about <strong>$10.30 an hour</strong>. Neither figure is an error in the tool. They are what those prices pay, stated plainly so the decision is yours.</p>
+
+<h2>Common crochet pricing mistakes</h2>
+<h3>1. Pricing off the yarn</h3>
+<p>Yarn is the visible cost and the smallest one. A price built on yarn alone pays for the skein and treats two to four hours of skilled work as a donation.</p>
+<h3>2. Counting stitching time only</h3>
+<p>Seaming, weaving in ends, blocking, stuffing and sewing parts together are part of the item. If they are not in the minutes or the complexity allowance, they come out of the wage.</p>
+<h3>3. Charging for the whole skein, or for none of it</h3>
+<p>Both are wrong in opposite directions. Cost the grams used at the skein's price per gram, and keep the leftover as stock for the next piece.</p>
+<h3>4. Matching market prices without checking the wage</h3>
+<p>Many listed prices were set by sellers who never ran this check, or who are content to earn a few dollars an hour. Matching them imports their wage. Run the market price through the wage line first, then decide.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How do I price a crochet item?</h3><p>Cost the yarn you actually use (grams used divided by skein size, times the skein price), add notions, packaging and an overhead share, and count every hour including seaming, weaving in ends and assembly at your hourly rate, with a complexity allowance for detailed work. Then solve for the price at your target margin after selling fees. On the worked example here, a beanie with a $60 true cost prices at $99.92 on Etsy at a 30% margin.</p><h3>Why is the formula price higher than crochet prices I see on Etsy?</h3><p>Because most listed crochet is priced off the yarn, not the hours. Yarn is often under $10 while the work takes two to four hours, so a price that looks normal for the market can pay only a few dollars an hour once fees and other costs come out. The market price check on this page shows the hourly wage any price you enter would really pay, so you can decide with the number in front of you.</p><h3>Does materials times three work for crochet?</h3><p>No. The rule multiplies the smallest part of a crochet item's cost. On the worked example, materials times three gives $19.50 for a beanie whose true cost is $60, which works out to about $2.88 an hour for the making. The rule was built for material-heavy crafts; crochet is labour-heavy, at 83% of true cost in the example.</p></section>
+<div class="note"><strong>Not sure what your time is worth?</strong> Work it out in the <a href="hourly-rate-calculator.html">Hourly Rate Calculator</a> before you accept the wage a market price offers.</div>
+<p class="small">Last updated: December 2026. Fee presets checked December 2026.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing is sent anywhere. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Products you choose to save on the Product Pricing Calculator are stored only in your browser's local storage, on your device.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function wageFor(price, feepct, fixedfee, nonLabour, hours) {
+  if (!isFinite(price) || hours <= 0) return NaN;
+  return (price - (price * feepct + fixedfee) - nonLabour) / hours;
+}
+function recalc() {
+  const skeinGrams = num('skeingrams');
+  const yarn = skeinGrams > 0 ? num('yarngrams') / skeinGrams * num('skeinprice') : NaN;
+  const materials = yarn + num('other');
+  const hours = num('minutes') / 60;
+  const complexity = parseFloat(document.getElementById('complexity').value) || 1;
+  const labour = hours * num('rate') * complexity;
+  const nonLabour = materials + num('packaging') + num('overhead');
+  const cost = labour + nonLabour;
+  const margin = num('margin') / 100, feepct = num('feepct') / 100,
+        fixedfee = num('fixedfee'), wholesalepct = num('wholesalepct') / 100;
+  const denom = 1 - margin - feepct;
+  const price = denom > 0 ? (cost + fixedfee) / denom : NaN;
+  const fees = isFinite(price) ? price * feepct + fixedfee : NaN;
+  const profit = isFinite(price) ? price - fees - cost : NaN;
+  const wholesale = isFinite(price) ? price * wholesalepct : NaN;
+  const wsProfit = isFinite(price) ? wholesale - cost : NaN;
+  const x3 = materials * 3;
+  setMoney('r-yarn', yarn);
+  setMoney('r-materials', materials);
+  setMoney('r-labour', labour);
+  document.getElementById('r-labourshare').textContent = (isFinite(cost) && cost > 0) ? (labour / cost * 100).toFixed(1) + '%' : '-';
+  setMoney('r-cost', cost);
+  setMoney('r-fees', fees);
+  setMoney('r-price', price);
+  setMoney('r-profit', profit);
+  setMoney('r-x3', x3);
+  setMoney('r-x3hourly', wageFor(x3, feepct, fixedfee, nonLabour, hours));
+  setMoney('r-markethourly', wageFor(num('marketprice'), feepct, fixedfee, nonLabour, hours));
+  setMoney('r-wholesale', wholesale);
+  setMoney('r-wsprofit', wsProfit);
+  setMoney('r-batch', isFinite(price) ? price * 10 : NaN);
+  const warn = document.getElementById('warn');
+  if (denom <= 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'Target margin plus selling fees add up to 100% or more, so no price can deliver that margin. Lower the margin or the fee %.';
+  } else if (isFinite(wsProfit) && wsProfit < 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'At this retail price, the wholesale price is below true cost, so every wholesale sale would lose money. Raise the retail price, lower the wholesale share a shop is offered, or keep this item to direct sales.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+</body>
+</html>
