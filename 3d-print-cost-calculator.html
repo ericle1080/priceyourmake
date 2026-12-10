@@ -110,6 +110,21 @@
 </section>
 </div>
 
+<section class="panel" aria-label="Saved 3D prints" style="margin:24px 0">
+<h3 style="margin-top:0">Save this 3D print</h3>
+<p class="small">A chat window forgets your prints when it closes. This page does not have to. Save a print here and it stays in this browser, on this device, ready to load back into the calculator next visit.</p>
+<p class="small">Nothing is sent anywhere, and there is no account. Load a saved print to bring its figures back into the calculator;</p>
+<p class="small">change any figure and save again under the same name to update it.</p>
+<label for="save-name">Print name</label>
+<input type="text" id="save-name" placeholder="For example: Phone stand, 100 g PLA">
+<p style="margin:14px 0 0"><button type="button" class="btn" id="save-btn">Save print</button> <button type="button" class="btn secondary" id="print-btn">Print saved price list</button></p>
+<p class="small" id="save-status" aria-live="polite"></p>
+<div id="saved-wrap" hidden>
+<table id="saved-table"><thead><tr><th>Print</th><th>True cost per part</th><th>Price per part</th><th>Profit per part</th><th></th></tr></thead><tbody id="saved-body"></tbody></table>
+<p class="small">Saved prints live in this browser only. Clearing your browser data deletes them, and they do not follow you to another device.</p>
+</div>
+</section>
+
 <p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <h2>How the 3D print cost formula works</h2>
@@ -143,7 +158,7 @@ Selling price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div
 <p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
 <p>All calculations happen in your browser; nothing is sent anywhere. Planning tool only, not financial advice.</p>
 <p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="about.html">About</a></p>
-<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Products you choose to save on the Product Pricing Calculator are stored only in your browser's local storage, on your device.</p>
+<p>Privacy: this site sets no cookies, runs no tracking or analytics, and makes no external requests; the calculators run entirely in your browser and nothing you enter is sent anywhere. Items you choose to save on a calculator are stored only in your browser's local storage, on your device.</p>
 </div></footer>
 <script src="assets/common.js"></script>
 <script>
@@ -205,6 +220,74 @@ initCalculator(recalc);
     } catch (e) { }
   }
   if (document.addEventListener) { document.addEventListener('input', render); document.addEventListener('change', render); }
+  render();
+})();
+</script>
+<script>
+(function () {
+  // Saved 3D prints (ERIC-NOTES note 4, rolled out from Product Pricing, Cake, Soap, Resin, Candle and Embroidery):
+  // persist the calculator's inputs in this browser's local storage only.
+  var KEY = 'pym-saved-prints-v1';
+  var FIELDS = ['currency', 'used', 'spoolprice', 'spoolsize', 'hours', 'watts', 'kwh', 'wear', 'failure', 'postmin', 'rate', 'pack', 'margin', 'channel', 'feepct', 'fixedfee'];
+  function store() { try { return window.localStorage || null; } catch (e) { return null; } }
+  function loadAll() {
+    var s = store(); if (!s) return [];
+    try { var v = JSON.parse(s.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function saveAll(list) { var s = store(); if (!s) return false; try { s.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+  function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+  function txt(id) { var e = document.getElementById(id); return e ? e.textContent : ''; }
+  function status(msg) { var e = document.getElementById('save-status'); if (e) e.textContent = msg; }
+  function render() {
+    var wrap = document.getElementById('saved-wrap'), body = document.getElementById('saved-body');
+    if (!wrap || !body) return;
+    var list = loadAll();
+    body.innerHTML = '';
+    wrap.hidden = list.length === 0;
+    list.forEach(function (p, idx) {
+      var tr = document.createElement('tr');
+      function td(t) { var c = document.createElement('td'); c.textContent = t; return c; }
+      tr.appendChild(td(p.name));
+      tr.appendChild(td(p.cost)); tr.appendChild(td(p.price)); tr.appendChild(td(p.profit));
+      var actions = document.createElement('td');
+      var load = document.createElement('button'); load.type = 'button'; load.className = 'btn secondary'; load.textContent = 'Load';
+      load.addEventListener('click', function () {
+        FIELDS.forEach(function (f) { var e = document.getElementById(f); if (e && p.inputs && p.inputs[f] !== undefined) e.value = p.inputs[f]; });
+        var cur = document.getElementById('currency');
+        if (cur) { currencySymbol = cur.value; }
+        if (typeof recalc === 'function') recalc();
+        status('Loaded "' + p.name + '". The figures above are its saved inputs; change any of them and save again to update it.');
+        window.scrollTo(0, 0);
+      });
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'btn secondary'; del.textContent = 'Delete';
+      del.addEventListener('click', function () {
+        var l = loadAll(); l.splice(idx, 1); if (!saveAll(l)) { status('Could not delete "' + p.name + '": this browser refused the change (storage may be full or blocked). Your saved list has not changed.'); return; } render(); status('Deleted "' + p.name + '".');
+      });
+      actions.appendChild(load); actions.appendChild(document.createTextNode(' ')); actions.appendChild(del);
+      tr.appendChild(actions);
+      body.appendChild(tr);
+    });
+  }
+  var btn = document.getElementById('save-btn');
+  if (btn) btn.addEventListener('click', function () {
+    if (!store()) { status('Saving is not available in this browser session. Your figures still calculate normally.'); return; }
+    var nameEl = document.getElementById('save-name');
+    var name = (nameEl && nameEl.value || '').trim();
+    if (!name) { status('Give the print a name first, so you can find it next visit.'); if (nameEl) nameEl.focus(); return; }
+    var inputs = {}; FIELDS.forEach(function (f) { inputs[f] = val(f); });
+    var entry = { name: name, inputs: inputs, cost: txt('r-cost'), price: txt('r-price'), profit: txt('r-profit') };
+    var list = loadAll();
+    var existing = -1;
+    list.forEach(function (p, i) { if (p.name.toLowerCase() === name.toLowerCase()) existing = i; });
+    if (existing >= 0) list[existing] = entry; else list.push(entry);
+    if (!saveAll(list)) { status('Could not save "' + name + '": this browser refused the write (storage may be full or blocked). Your saved list has not changed, and the calculator above still works.'); return; } render();
+    status(existing >= 0 ? 'Updated "' + name + '" with the current figures.' : 'Saved "' + name + '". It will be here next time you open this page in this browser.');
+  });
+  var printBtn = document.getElementById('print-btn');
+  if (printBtn) printBtn.addEventListener('click', function () {
+    if (loadAll().length === 0) { status('Save a print first, then print the list.'); return; }
+    window.print();
+  });
   render();
 })();
 </script>
