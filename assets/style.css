@@ -205,6 +205,15 @@ th{background:var(--soft);font-size:.93rem;font-weight:600;letter-spacing:.01em}
 tr:last-child td{border-bottom:none}
 tbody tr{transition:background-color .12s ease}
 tbody tr:hover{background:var(--row-hover)}
+/* Recipe ingredient table: nine columns must stay readable on desktop, so
+   cells are tighter here and each control keeps a usable minimum width.
+   Fixes Yield % values clipped by the number spinner (11/12/2026). */
+table.ing-table th,table.ing-table td{padding:10px 8px}
+table.ing-table td:first-child{min-width:150px}
+table.ing-table input[type=number]{min-width:76px;padding:10px 8px}
+table.ing-table input[type=text]{min-width:140px}
+table.ing-table select{min-width:72px;padding:10px 6px}
+table.ing-table td.val{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* Footer */
 footer.site{
