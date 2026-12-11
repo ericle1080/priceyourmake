@@ -117,6 +117,16 @@
 </section>
 </div>
 
+<section class="panel" aria-label="Scale this recipe" style="margin:24px 0">
+<h3 style="margin-top:0">Scale this recipe</h3>
+<p class="small">Making a bigger or smaller batch? Enter the servings you want and every ingredient quantity scales by the same factor.</p>
+<label for="scale-target">Scale to this many servings</label>
+<input type="number" inputmode="decimal" id="scale-target" value="48" min="1" step="1">
+<p style="margin:14px 0 0"><button type="button" class="btn" id="scale-btn">Scale quantities</button></p>
+<p class="small" id="scale-status" aria-live="polite"></p>
+<p class="small">Quantities and servings scale. Time, packaging and overhead do not, so check those three after scaling.</p>
+</section>
+
 <section class="panel" aria-label="Saved recipes" style="margin:24px 0">
 <h3 style="margin-top:0">Save this recipe</h3>
 <p class="small">A chat window forgets your recipes when it closes. This page does not have to. Save a recipe here and it stays in this browser, on this device, ready to load back next visit.</p>
@@ -265,6 +275,33 @@ initCalculator(recalc);
   }
   if (document.addEventListener) { document.addEventListener('input', render); document.addEventListener('change', render); }
   render();
+})();
+</script>
+<script>
+(function () {
+  // Servings scaler (recipe research order, after yield, saved recipes and
+  // the share column): scale every ingredient quantity by target/current.
+  var btn = document.getElementById('scale-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var status = document.getElementById('scale-status');
+    var curEl = document.getElementById('servings');
+    var tgtEl = document.getElementById('scale-target');
+    var cur = parseFloat(curEl && curEl.value);
+    var tgt = parseFloat(tgtEl && tgtEl.value);
+    if (!(cur > 0) || !(tgt > 0)) { if (status) status.textContent = 'Enter the servings you have now and the servings you want first.'; return; }
+    var factor = tgt / cur;
+    for (var i = 1; i <= 8; i++) {
+      var q = document.getElementById('q' + i);
+      if (!q) continue;
+      var v = parseFloat(q.value);
+      if (isNaN(v)) continue;
+      q.value = String(Math.round(v * factor * 100) / 100);
+    }
+    curEl.value = String(tgt);
+    if (typeof recalc === 'function') recalc();
+    if (status) status.textContent = 'Scaled from ' + cur + ' to ' + tgt + ' servings. Quantities are rounded to two decimal places.';
+  });
 })();
 </script>
 <script>

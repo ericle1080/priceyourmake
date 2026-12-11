@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Pricing Calculator (embed) - PriceYourMake</title>
+<meta name="description" content="Embeddable product pricing calculator for makers: materials, labour and overhead in; a selling price at your target margin after channel fees, plus the wholesale price.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css?v=20261209-1">
+<style>
+body{margin:0}
+.embed-wrap{max-width:860px;margin:0 auto;padding:16px}
+.embed-powered{margin:14px 0 4px;font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="embed-wrap" id="main">
+<h1 style="font-size:1.35rem;margin:0 0 6px">Product Pricing Calculator</h1>
+<p class="small">The pre-filled figures are a worked example. Replace them with your own costs and rates; every figure, including fee rates, is editable.</p>
+<div class="calc">
+<section class="panel" aria-label="Product pricing inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+
+<label for="materials">Materials per item ($)</label>
+<input type="number" inputmode="decimal" id="materials" value="8.50" min="0" step="0.01">
+<label for="packaging">Packaging per item ($)</label>
+<input type="number" inputmode="decimal" id="packaging" value="1.20" min="0" step="0.01">
+<label for="minutes">Hands-on minutes per item (making, finishing, packing)</label>
+<input type="number" inputmode="decimal" id="minutes" value="45" min="0" step="1">
+<label for="rate">Your hourly rate ($)</label>
+<input type="number" inputmode="decimal" id="rate" value="22" min="0" step="0.5">
+<label for="overhead">Overhead per item: power, equipment wear, software share ($)</label>
+<input type="number" inputmode="decimal" id="overhead" value="0.80" min="0" step="0.01">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
+<label for="margin">Target profit margin (% of the selling price)</label>
+<input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
+<label for="wholesalepct">Wholesale price (% of retail)</label>
+<input type="number" inputmode="decimal" id="wholesalepct" value="50" min="0" max="100" step="1">
+</details>
+<details class="opt"><summary>Selling fees: the defaults suit most sellers; open this to change them</summary>
+<label for="channel">Selling channel (sets the two fee fields below)</label>
+<p class="small" id="channel-note">Channel fees checked December 2026. The list adapts to your country where your browser reports one; every rate is editable below.</p>
+<select id="channel">
+<option value="custom">Custom: set fees myself</option>
+<option value="etsy" selected>Etsy: 9.5% + $0.45</option>
+<option value="card">Market / in person, card reader: 1.9% + $0</option>
+<option value="none">Direct / cash: no fees</option>
+</select>
+<label for="feepct">Selling fees (% of price)</label>
+<input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
+<label for="fixedfee">Fixed fee per sale ($)</label>
+<input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
+</details>
+</section>
+
+<section class="panel results" aria-live="polite" aria-label="Product pricing results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Labour (minutes × rate)</span><span class="val" id="r-labour">-</span></div>
+<div class="result-row"><span>True cost per item</span><span class="val" id="r-cost">-</span></div>
+<div class="result-row total"><span>Price to charge</span><span class="val" id="r-price">-</span></div>
+<div class="result-row"><span>Selling fees at that price</span><span class="val" id="r-fees">-</span></div>
+<div class="result-row"><span>Profit per item after costs &amp; fees</span><span class="val" id="r-profit">-</span></div>
+<div class="result-row"><span>Wholesale price</span><span class="val" id="r-wholesale">-</span></div>
+<div class="result-row"><span>Profit at wholesale</span><span class="val" id="r-wsprofit">-</span></div>
+<div class="result-row"><span><strong>Your effective hourly earnings</strong></span><span class="val" id="r-hourly">-</span></div>
+<div class="warn" id="warn"></div>
+<p class="small updated-line">Last updated December 2026. Fee rates checked December 2026.</p>
+</section>
+</div>
+<p class="small">True cost = materials + packaging + (minutes ÷ 60 × hourly rate) + overhead. Price = (true cost + fixed fee) ÷ (1 − target margin − fee %).</p>
+<p class="embed-powered">Powered by <a href="https://priceyourmake.com/product-pricing-calculator.html" target="_blank" rel="noopener">PriceYourMake</a>: free pricing calculators for makers who sell. Calculations run in your browser; nothing you enter is sent anywhere.</p>
+</main>
+<script src="assets/common.js"></script>
+<script>
+function recalc() {
+  const materials = num('materials'), packaging = num('packaging'),
+        minutes = num('minutes'), rate = num('rate'), overhead = num('overhead'),
+        margin = num('margin') / 100, feepct = num('feepct') / 100,
+        fixedfee = num('fixedfee'), wholesalepct = num('wholesalepct') / 100;
+  const labour = minutes / 60 * rate;
+  const cost = materials + packaging + labour + overhead;
+  const denom = 1 - margin - feepct;
+  const price = denom > 0 ? (cost + fixedfee) / denom : NaN;
+  const fees = isFinite(price) ? price * feepct + fixedfee : NaN;
+  const profit = isFinite(price) ? price - fees - cost : NaN;
+  const wholesale = isFinite(price) ? price * wholesalepct : NaN;
+  const wsFees = isFinite(price) ? wholesale * feepct + fixedfee : NaN;
+  const wsProfit = isFinite(price) ? wholesale - wsFees - cost : NaN;
+  setMoney('r-labour', labour);
+  setMoney('r-cost', cost);
+  setMoney('r-price', price);
+  setMoney('r-fees', fees);
+  setMoney('r-profit', profit);
+  setMoney('r-wholesale', wholesale);
+  setMoney('r-wsprofit', wsProfit);
+  setText('r-hourly', (isFinite(profit) && minutes > 0) ? fmt((profit + labour) / (minutes / 60)) : '-');
+  const warn = document.getElementById('warn');
+  if (denom <= 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'Target margin plus selling fees add up to 100% or more, so no price can deliver that margin. Lower the margin or the fee %.';
+  } else { warn.style.display = 'none'; }
+}
+document.getElementById('channel').addEventListener('change', function () {
+  const presets = window.PYM_PRESETS || { etsy: [9.5, 0.45], card: [1.9, 0], none: [0, 0] };
+  const p = presets[this.value];
+  if (p) {
+    document.getElementById('feepct').value = p[0];
+    document.getElementById('fixedfee').value = p[1];
+  }
+  recalc();
+});
+initCalculator(recalc);
+</script>
+</body>
+</html>
