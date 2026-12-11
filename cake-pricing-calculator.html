@@ -20,7 +20,7 @@
 <meta property="og:description" content="Free cake pricing calculator for home bakers: ingredients, packaging, overhead and your time in, a defensible price per serving out.">
 <meta property="og:url" content="https://priceyourmake.com/cake-pricing-calculator.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cake Pricing Calculator", "url": "https://priceyourmake.com/cake-pricing-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free cake pricing calculator for home bakers: ingredients, packaging, overhead and your time in, a defensible price per serving out."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I quote per serving or per cake?", "acceptedAnswer": {"@type": "Answer", "text": "Both figures describe the same price. Per-serving is how customers compare quotes; per-cake is what you invoice. This calculator shows both so the two never drift apart."}}, {"@type": "Question", "name": "What hourly rate should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "At minimum, what you would accept for the same hours as an employee. Skilled decorating time is usually worth more than general kitchen time. If the resulting price surprises you, the rate is rarely the problem \u2014 the old price was."}}, {"@type": "Question", "name": "How do I include delivery?", "acceptedAnswer": {"@type": "Answer", "text": "Add the driving and set-up time to hands-on hours, and the vehicle cost to the overhead share for the cake."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I quote per serving or per cake?", "acceptedAnswer": {"@type": "Answer", "text": "Both figures describe the same price. Per-serving is how customers compare quotes; per-cake is what you invoice. This calculator shows both so the two never drift apart."}}, {"@type": "Question", "name": "What hourly rate should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "At minimum, what you would accept for the same hours as an employee. Skilled decorating time is usually worth more than general kitchen time. If the resulting price surprises you, the rate is rarely the problem \u2014 the old price was."}}, {"@type": "Question", "name": "How do I include delivery?", "acceptedAnswer": {"@type": "Answer", "text": "Add the driving and set-up time to hands-on hours, and the vehicle cost to the overhead share for the cake."}}, {"@type": "Question", "name": "How is a wedding cake priced differently?", "acceptedAnswer": {"@type": "Answer", "text": "The cake is costed the same way, then quoted per serve at a named serve size. Consultation, tasting, delivery, setup and stand hire are charged as separate lines in Wedding mode, and the quote total is checked against the current Australian per-serve band for the finish."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -80,6 +80,27 @@
 <label for="fixedfee">Fixed fee per order ($)</label>
 <input type="number" inputmode="decimal" id="fixedfee" value="0" min="0" step="0.01">
 </details>
+<details class="opt"><summary>Wedding mode: extras, serve size and a market check</summary>
+<p class="small">Wedding extras are amounts you charge the couple on top of the cake price. Leave them at 0 for an ordinary cake; the price above does not change.</p>
+<label for="wservetype">Serve size you are quoting</label>
+<select id="wservetype"><option value="dessert" selected>Dessert serves (the servings figure above, about 2.5 x 5 cm each)</option><option value="coffee">Coffee serves (double the servings figure, about 2.5 x 2.5 cm each)</option></select>
+<label for="wfinish">Finish, for the market band check</label>
+<select id="wfinish"><option value="buttercream" selected>Buttercream</option><option value="fondant">Fondant or heavily decorated</option></select>
+<label for="wconsult">Consultation fee charged ($)</label>
+<input type="number" inputmode="decimal" id="wconsult" value="0" min="0" step="0.01">
+<label for="wtasting">Tasting fee charged ($)</label>
+<input type="number" inputmode="decimal" id="wtasting" value="0" min="0" step="0.01">
+<label for="wtastecredit">Tasting fee credited against the order if they book?</label>
+<select id="wtastecredit"><option value="0" selected>No</option><option value="1">Yes, credited on booking</option></select>
+<label for="wdelivery">Delivery fee charged ($)</label>
+<input type="number" inputmode="decimal" id="wdelivery" value="0" min="0" step="0.01">
+<label for="wsetup">Setup and stacking fee charged ($)</label>
+<input type="number" inputmode="decimal" id="wsetup" value="0" min="0" step="0.01">
+<label for="wstand">Stand hire charged ($)</label>
+<input type="number" inputmode="decimal" id="wstand" value="0" min="0" step="0.01">
+<label for="wflowers">Fresh flower handling charged ($)</label>
+<input type="number" inputmode="decimal" id="wflowers" value="0" min="0" step="0.01">
+</details>
 </section>
 
 <section class="panel results" aria-live="polite" aria-label="Cake pricing results">
@@ -92,6 +113,10 @@
 <div class="result-row"><span>Selling fees at that price</span><span class="val" id="r-fees">-</span></div>
 <div class="result-row"><span>Profit after all costs &amp; fees</span><span class="val" id="r-profit">-</span></div>
 <div class="result-row"><span><strong>Your effective hourly earnings</strong></span><span class="val" id="r-hourly">-</span></div>
+<div class="result-row"><span>Wedding extras charged</span><span class="val" id="r-wextras">-</span></div>
+<div class="result-row total"><span>Wedding quote total</span><span class="val" id="r-wtotal">-</span></div>
+<div class="result-row"><span>Quote per serve</span><span class="val" id="r-wperserve">-</span></div>
+<p class="small" id="w-band"></p>
 <p class="small">Effective hourly earnings = (profit + labour you paid yourself) ÷ hours. It is the honest answer to "was this order worth it?"</p>
 <div class="bb" id="bb" hidden>
 <p class="bb-title">Where the price goes</p>
@@ -147,6 +172,11 @@ Price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div>
 <p>Wilton's wedding chart cuts smaller slices (about 2.5 × 5 cm) and returns more servings from the same tin than its party chart.</p>
 <p>Either is defensible; mixing them is not. Name the chart in the quote and use it for every cake, or your per-serving price means something different each time.</p>
 
+<h2>Pricing a wedding cake</h2>
+<p>Cost the cake exactly as above, then open Wedding mode. Consultation, tasting, delivery, setup, stand hire and flower handling are separate charges on the quote, not costs buried in the cake price.</p>
+<p>A tasting fee credited on booking costs you nothing when the couple books, and it filters out couples who were never going to.</p>
+<p>Quote per serve, and name the serve size. The same cake is 24 dessert serves or about 48 coffee serves, and a per-serve price means nothing until the couple knows which one you counted.</p>
+
 <h2>Common cake pricing mistakes</h2>
 <h3>1. The ingredients × 3 trap</h3>
 <p>The old rule of thumb, triple the ingredient cost, gives $18 × 3 = <strong>$54</strong> for the cake above.</p>
@@ -159,7 +189,7 @@ Price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div>
 <h3>4. Confusing markup with margin</h3>
 <p>See the formula section: a 30% markup is a 23% margin, and the gap compounds on every single order.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>Should I quote per serving or per cake?</h3><p>Both figures describe the same price. Per-serving is how customers compare quotes; per-cake is what you invoice. This calculator shows both so the two never drift apart.</p><h3>What hourly rate should I enter?</h3><p>At minimum, what you would accept for the same hours as an employee. Skilled decorating time is usually worth more than general kitchen time. If the resulting price surprises you, the rate is rarely the problem, the old price was.</p><h3>How do I include delivery?</h3><p>Add the driving and set-up time to hands-on hours, and the vehicle cost to the overhead share for the cake.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>Should I quote per serving or per cake?</h3><p>Both figures describe the same price. Per-serving is how customers compare quotes; per-cake is what you invoice. This calculator shows both so the two never drift apart.</p><h3>What hourly rate should I enter?</h3><p>At minimum, what you would accept for the same hours as an employee. Skilled decorating time is usually worth more than general kitchen time. If the resulting price surprises you, the rate is rarely the problem, the old price was.</p><h3>How do I include delivery?</h3><p>Add the driving and set-up time to hands-on hours, and the vehicle cost to the overhead share for the cake.</p><h3>How is a wedding cake priced differently?</h3><p>The cake is costed the same way, then quoted per serve at a named serve size. Consultation, tasting, delivery, setup and stand hire are charged as separate lines in Wedding mode, and the quote total is checked against the current Australian per-serve band for the finish.</p></section>
 <div class="note"><strong>Selling baked goods on Etsy too?</strong> Run the price from this calculator through the <a href="etsy-fee-calculator.html">Etsy Fee &amp; Profit Calculator</a> to see what survives Etsy's fees. Making candles or soap as well? Try the <a href="candle-cost-calculator.html">Candle Cost Calculator</a> and the <a href="soap-cost-calculator.html">Soap Cost Calculator</a>.</div>
 <p class="small">Last updated: December 2026.</p>
 </main>
@@ -199,6 +229,26 @@ function recalc() {
   setMoney('r-fees', fees);
   setMoney('r-profit', profit);
   setMoney('r-hourly', hourly);
+  const wextras = num('wconsult') + num('wtasting') + num('wdelivery') + num('wsetup') + num('wstand') + num('wflowers');
+  const wcredit = (document.getElementById('wtastecredit') || {}).value === '1' ? num('wtasting') : 0;
+  const wtotal = isFinite(price) ? price + wextras - wcredit : NaN;
+  const wserves = servings * (((document.getElementById('wservetype') || {}).value === 'coffee') ? 2 : 1);
+  const wperserve = isFinite(wtotal) ? wtotal / wserves : NaN;
+  setMoney('r-wextras', wextras - wcredit);
+  setMoney('r-wtotal', wtotal);
+  setMoney('r-wperserve', wperserve);
+  const bandEl = document.getElementById('w-band');
+  if (bandEl) {
+    const fondant = (document.getElementById('wfinish') || {}).value === 'fondant';
+    const lo = fondant ? 12 : 8, hi = fondant ? 25 : 18;
+    const sym = (typeof currencySymbol !== 'undefined' && currencySymbol) ? currencySymbol : '$';
+    let where = 'inside';
+    if (isFinite(wperserve) && wperserve < lo) where = 'below';
+    if (isFinite(wperserve) && wperserve > hi) where = 'above';
+    bandEl.textContent = isFinite(wperserve)
+      ? 'Market check: ' + sym + wperserve.toFixed(2) + ' per serve at ' + wserves + ' serves sits ' + where + ' the Australian ' + (fondant ? 'fondant' : 'buttercream') + ' band of ' + sym + lo + ' to ' + sym + hi + ' per serve (checked December 2026). Your costs decide the price; the band only shows where it lands.'
+      : '';
+  }
   const warn = document.getElementById('warn');
   if (denom <= 0) {
     warn.style.display = 'block';
@@ -247,7 +297,7 @@ initCalculator(recalc);
   // Saved cakes (ERIC-NOTES note 4, rolled out from Product Pricing): persist
   // the calculator's inputs in this browser's local storage only.
   var KEY = 'pym-saved-cakes-v1';
-  var FIELDS = ['currency', 'ingredients', 'decorations', 'packaging', 'hours', 'rate', 'overhead', 'servings', 'margin', 'channel', 'feepct', 'fixedfee'];
+  var FIELDS = ['currency', 'ingredients', 'decorations', 'packaging', 'hours', 'rate', 'overhead', 'servings', 'margin', 'channel', 'feepct', 'fixedfee', 'wservetype', 'wfinish', 'wconsult', 'wtasting', 'wtastecredit', 'wdelivery', 'wsetup', 'wstand', 'wflowers'];
   function store() { try { return window.localStorage || null; } catch (e) { return null; } }
   function loadAll() {
     var s = store(); if (!s) return [];
