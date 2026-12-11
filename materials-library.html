@@ -20,7 +20,7 @@
 <meta property="og:description" content="Pack price in, cost per gram, per ml or per item out. Your materials, saved in your browser, ready for every costing.">
 <meta property="og:url" content="https://priceyourmake.com/materials-library.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Materials Library", "url": "https://priceyourmake.com/materials-library.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free materials library for makers who sell: convert pack prices to cost per gram, ml or item, save materials in the browser, and cost any amount used."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out cost per gram from a pack price?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the pack price by the pack size in grams. A $24 pack of 500 g costs $0.048 per gram, so 35 g in a candle costs $1.68. For kilograms, divide by 1,000 to get the price per gram first, then multiply by the grams you use."}}, {"@type": "Question", "name": "Where are my materials stored?", "acceptedAnswer": {"@type": "Answer", "text": "In your own browser, on your own device, in local storage. Nothing is sent anywhere and there is no account. Clearing your browser data deletes the library, and it does not follow you to another device."}}, {"@type": "Question", "name": "Why keep a materials library instead of costing each product from scratch?", "acceptedAnswer": {"@type": "Answer", "text": "Because pack prices change once and products use them many times. Update the pack price in the library and every costing you redo starts from the current figure, instead of an old price buried in one product's notes."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out cost per gram from a pack price?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the pack price by the pack size in grams. A $24 pack of 500 g costs $0.048 per gram, so 35 g in a candle costs $1.68. For kilograms, divide by 1,000 to get the price per gram first, then multiply by the grams you use."}}, {"@type": "Question", "name": "Where are my materials stored?", "acceptedAnswer": {"@type": "Answer", "text": "In your own browser, on your own device, in local storage. Nothing is sent anywhere and there is no account. Clearing your browser data deletes the library, and it does not follow you to another device."}}, {"@type": "Question", "name": "Why keep a materials library instead of costing each product from scratch?", "acceptedAnswer": {"@type": "Answer", "text": "Because pack prices change once and products use them many times. Update the pack price in the library and every costing you redo starts from the current figure, instead of an old price buried in one product's notes."}}, {"@type": "Question", "name": "When should I reorder a material?", "acceptedAnswer": {"@type": "Answer", "text": "Set a reorder point at the amount you use in the time a delivery takes, plus a small buffer. The library flags a material Low when stock falls to twice that point, and Reorder when it reaches the point itself, so you order before you run out mid-batch."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -55,6 +55,15 @@
 <input type="text" id="supplier" value="">
 <label for="checked">Price checked (optional)</label>
 <input type="text" id="checked" value="" placeholder="For example: December 2026">
+<h3 style="margin-top:1em">Stock on hand</h3>
+<label for="stockamt">Stock on hand</label>
+<input type="number" inputmode="decimal" id="stockamt" value="500" min="0" step="0.01">
+<label for="stockunit">Stock unit</label>
+<select id="stockunit"><option value="g" selected>grams (g)</option><option value="kg">kilograms (kg)</option><option value="ml">millilitres (ml)</option><option value="L">litres (L)</option><option value="item">items (each)</option><option value="cm">centimetres (cm)</option><option value="m">metres (m)</option></select>
+<label for="reorderamt">Reorder point</label>
+<input type="number" inputmode="decimal" id="reorderamt" value="100" min="0" step="0.01">
+<label for="reorderunit">Reorder point unit</label>
+<select id="reorderunit"><option value="g" selected>grams (g)</option><option value="kg">kilograms (kg)</option><option value="ml">millilitres (ml)</option><option value="L">litres (L)</option><option value="item">items (each)</option><option value="cm">centimetres (cm)</option><option value="m">metres (m)</option></select>
 <h3 style="margin-top:1em">Cost of an amount you use</h3>
 <label for="useamt">Amount used</label>
 <input type="number" inputmode="decimal" id="useamt" value="35" min="0" step="0.01">
@@ -68,6 +77,9 @@
 <div class="result-row"><span>Cost per 100 units</span><span class="val" id="r-hundred">-</span></div>
 <div class="result-row"><span>Cost per 1,000 units</span><span class="val" id="r-thousand">-</span></div>
 <div class="result-row total"><span>Cost of the amount used</span><span class="val" id="r-used">-</span></div>
+<div class="result-row"><span>Stock on hand</span><span class="val" id="r-stock">-</span></div>
+<div class="result-row"><span>Value of stock on hand</span><span class="val" id="r-stockvalue">-</span></div>
+<div class="result-row"><span>Stock status</span><span class="val" id="r-status">-</span></div>
 <div class="warn" id="warn"></div>
 <p class="small">Take the cost of the amount used into your trade calculator as the materials figure for that product.</p>
 <p class="small updated-line">Last updated December 2026.</p>
@@ -77,11 +89,11 @@
 <section class="panel" aria-label="Saved materials" style="margin:24px 0">
 <h3 style="margin-top:0">Save this material</h3>
 <p class="small">A chat window forgets your pack prices when it closes. This library does not have to. Save a material here and it stays in this browser, on this device, ready to load back next visit.</p>
-<p class="small">Nothing is sent anywhere, and there is no account. Load a saved material to bring its figures back; change the pack price and save again under the same name to update it.</p>
+<p class="small">Nothing is sent anywhere, and there is no account. Load a saved material to bring its figures back; change the pack price and save again under the same name to update it. The Used it button counts a use and takes the amount used off the saved stock, so the Low and Reorder flags stay honest.</p>
 <p style="margin:14px 0 0"><button type="button" class="btn" id="save-btn">Save material</button> <button type="button" class="btn secondary" id="print-btn">Print materials library</button></p>
 <p class="small" id="save-status" aria-live="polite"></p>
 <div id="saved-wrap" hidden>
-<table id="saved-table"><thead><tr><th>Material</th><th>Pack</th><th>Cost per unit</th><th>Supplier</th><th>Checked</th><th>Uses</th><th></th></tr></thead><tbody id="saved-body"></tbody></table>
+<table id="saved-table"><thead><tr><th>Material</th><th>Pack</th><th>Cost per unit</th><th>Stock</th><th>Status</th><th>Supplier</th><th>Checked</th><th>Uses</th><th></th></tr></thead><tbody id="saved-body"></tbody></table>
 <p class="small">Saved materials live in this browser only. Clearing your browser data deletes them, and they do not follow you to another device.</p>
 </div>
 </section>
@@ -90,7 +102,8 @@
 
 <h2>How the materials formula works</h2>
 <div class="formula">Cost per base unit = pack price ÷ pack size converted to base units (g, ml, cm or each)<br>
-Cost of an amount = cost per base unit × amount used, converted to the same base unit</div>
+Cost of an amount = cost per base unit × amount used, converted to the same base unit<br>
+Stock status = Reorder at or below the reorder point, Low at or below twice the point, OK above it</div>
 <p>Pack prices are what you actually paid, and most products use only part of a pack. The conversion is where home costings drift: a price per kilogram typed into a grams field overstates a material a thousandfold.</p>
 <p>This library converts within a family only. Grams convert to kilograms, millilitres to litres, centimetres to metres, and it will not pretend a gram is a millilitre.</p>
 
@@ -107,7 +120,7 @@ Cost of an amount = cost per base unit × amount used, converted to the same bas
 <h3>3. One price, remembered forever</h3>
 <p>Pack prices move. The checked date on each entry is there so a two year old price looks like what it is.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>How do I work out cost per gram from a pack price?</h3><p>Divide the pack price by the pack size in grams. A $24 pack of 500 g costs $0.048 per gram, so 35 g in a candle costs $1.68. For kilograms, divide by 1,000 to get the price per gram first, then multiply by the grams you use.</p><h3>Where are my materials stored?</h3><p>In your own browser, on your own device, in local storage. Nothing is sent anywhere and there is no account. Clearing your browser data deletes the library, and it does not follow you to another device.</p><h3>Why keep a materials library instead of costing each product from scratch?</h3><p>Because pack prices change once and products use them many times. Update the pack price in the library and every costing you redo starts from the current figure, instead of an old price buried in one product's notes.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>How do I work out cost per gram from a pack price?</h3><p>Divide the pack price by the pack size in grams. A $24 pack of 500 g costs $0.048 per gram, so 35 g in a candle costs $1.68. For kilograms, divide by 1,000 to get the price per gram first, then multiply by the grams you use.</p><h3>Where are my materials stored?</h3><p>In your own browser, on your own device, in local storage. Nothing is sent anywhere and there is no account. Clearing your browser data deletes the library, and it does not follow you to another device.</p><h3>Why keep a materials library instead of costing each product from scratch?</h3><p>Because pack prices change once and products use them many times. Update the pack price in the library and every costing you redo starts from the current figure, instead of an old price buried in one product's notes.</p><h3>When should I reorder a material?</h3><p>Set a reorder point at the amount you use in the time a delivery takes, plus a small buffer. The library flags a material Low when stock falls to twice that point, and Reorder when it reaches the point itself, so you order before you run out mid-batch.</p></section>
 <div class="note"><strong>Next step.</strong> Cost a product with the library figures in the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>, or cost a whole batch in the <a href="overhead-calculator.html">Overhead Allocator and Batch Cost Calculator</a>.</div>
 <p class="small">Last updated: December 2026.</p>
 </main>
@@ -139,17 +152,37 @@ function recalc() {
   var sameFamily = FAMILIES[punit] && FAMILIES[uunit] && FAMILIES[punit][0] === FAMILIES[uunit][0];
   var used = sameFamily && isFinite(per) ? per * toBase(uamt, uunit) : NaN;
   setText('r-used', isFinite(used) ? fmt(used, 2) : '-');
+  var warnings = [];
   if (!sameFamily) {
-    warn.style.display = 'block';
-    warn.textContent = 'The amount unit is not in the same family as the pack unit, so the used amount cannot be costed. Match grams with kilograms, millilitres with litres, or centimetres with metres.';
-  } else { warn.style.display = 'none'; }
+    warnings.push('The amount unit is not in the same family as the pack unit, so the used amount cannot be costed. Match grams with kilograms, millilitres with litres, or centimetres with metres.');
+  }
+  var samt = num('stockamt'), sunit = document.getElementById('stockunit').value;
+  var ramt = num('reorderamt'), runit = document.getElementById('reorderunit').value;
+  var stockFamily = FAMILIES[punit] && FAMILIES[sunit] && FAMILIES[runit] && FAMILIES[punit][0] === FAMILIES[sunit][0] && FAMILIES[punit][0] === FAMILIES[runit][0];
+  var stockBase = stockFamily ? toBase(samt, sunit) : NaN;
+  var reorderBase = stockFamily ? toBase(ramt, runit) : NaN;
+  if (isFinite(stockBase)) {
+    setText('r-stock', String(Math.round(stockBase * 1000) / 1000) + ' ' + baseUnit(punit));
+    setText('r-stockvalue', isFinite(per) ? fmt(per * stockBase, 2) : '-');
+  } else { setText('r-stock', '-'); setText('r-stockvalue', '-'); }
+  var status = '-';
+  if (stockFamily && isFinite(stockBase) && isFinite(reorderBase) && reorderBase > 0) {
+    status = stockBase <= reorderBase ? 'Reorder' : (stockBase <= reorderBase * 2 ? 'Low' : 'OK');
+  } else if (stockFamily && isFinite(stockBase) && reorderBase === 0) {
+    status = stockBase <= 0 ? 'Reorder' : 'OK';
+  }
+  setText('r-status', status);
+  if (!stockFamily) {
+    warnings.push('The stock and reorder units are not in the same family as the pack unit, so stock cannot be valued. Match grams with kilograms, millilitres with litres, or centimetres with metres.');
+  }
+  if (warnings.length) { warn.style.display = 'block'; warn.textContent = warnings.join(' '); } else { warn.style.display = 'none'; }
 }
 initCalculator(recalc);
 </script>
 <script>
 (function () {
   var KEY = 'pym-materials-v1';
-  var FIELDS = ['currency', 'mat-name', 'packprice', 'packsize', 'packunit', 'supplier', 'checked', 'useamt', 'useunit'];
+  var FIELDS = ['currency', 'mat-name', 'packprice', 'packsize', 'packunit', 'supplier', 'checked', 'stockamt', 'stockunit', 'reorderamt', 'reorderunit', 'useamt', 'useunit'];
   function store() { try { return window.localStorage || null; } catch (e) { return null; } }
   function loadAll() {
     var s = store(); if (!s) return [];
@@ -171,6 +204,8 @@ initCalculator(recalc);
       tr.appendChild(td(p.name));
       tr.appendChild(td(p.pack));
       tr.appendChild(td(p.unitcost));
+      tr.appendChild(td(p.stocklabel || ''));
+      tr.appendChild(td(p.status || ''));
       tr.appendChild(td(p.supplier || ''));
       tr.appendChild(td(p.checked || ''));
       tr.appendChild(td(String(p.uses || 0)));
@@ -187,8 +222,27 @@ initCalculator(recalc);
       var use = document.createElement('button'); use.type = 'button'; use.className = 'btn secondary'; use.textContent = 'Used it';
       use.addEventListener('click', function () {
         var l = loadAll(); if (!l[idx]) return; l[idx].uses = (l[idx].uses || 0) + 1;
+        var deducted = false;
+        var inp = l[idx].inputs || {};
+        var sf = FAMILIES[inp.packunit], uf = FAMILIES[inp.useunit], kf = FAMILIES[inp.stockunit];
+        if (sf && uf && kf && sf[0] === uf[0] && sf[0] === kf[0]) {
+          var stockNow = parseFloat(inp.stockamt), usedNow = parseFloat(inp.useamt);
+          if (isFinite(stockNow) && isFinite(usedNow)) {
+            var leftBase = Math.max(0, stockNow * kf[1] - usedNow * uf[1]);
+            var left = Math.round((leftBase / kf[1]) * 1000) / 1000;
+            inp.stockamt = String(left);
+            l[idx].stocklabel = String(Math.round(leftBase * 1000) / 1000) + ' ' + sf[2];
+            var rf = FAMILIES[inp.reorderunit];
+            if (rf && sf[0] === rf[0]) {
+              var reorderBase = parseFloat(inp.reorderamt) * rf[1];
+              if (isFinite(reorderBase) && reorderBase > 0) l[idx].status = leftBase <= reorderBase ? 'Reorder' : (leftBase <= reorderBase * 2 ? 'Low' : 'OK');
+              else if (isFinite(reorderBase)) l[idx].status = leftBase <= 0 ? 'Reorder' : 'OK';
+            }
+            deducted = true;
+          }
+        }
         if (!saveAll(l)) { status('Could not update "' + p.name + '": this browser refused the change (storage may be full or blocked).'); return; }
-        render(); status('Counted one more use of "' + p.name + '".');
+        render(); status(deducted ? 'Counted one use of "' + p.name + '" and took the amount used off its stock.' : 'Counted one more use of "' + p.name + '".');
       });
       var del = document.createElement('button'); del.type = 'button'; del.className = 'btn secondary'; del.textContent = 'Delete';
       del.addEventListener('click', function () {
@@ -206,7 +260,7 @@ initCalculator(recalc);
     var name = (nameEl && nameEl.value || '').trim();
     if (!name) { status('Give the material a name first, so you can find it next visit.'); if (nameEl) nameEl.focus(); return; }
     var inputs = {}; FIELDS.forEach(function (f) { inputs[f] = val(f); });
-    var entry = { name: name, inputs: inputs, pack: val('packprice') + ' for ' + val('packsize') + ' ' + val('packunit'), unitcost: txt('r-unit'), supplier: val('supplier'), checked: val('checked'), uses: 0 };
+    var entry = { name: name, inputs: inputs, pack: val('packprice') + ' for ' + val('packsize') + ' ' + val('packunit'), unitcost: txt('r-unit'), stocklabel: txt('r-stock'), status: txt('r-status'), supplier: val('supplier'), checked: val('checked'), uses: 0 };
     var list = loadAll();
     var existing = -1;
     list.forEach(function (p, i) { if (p.name.toLowerCase() === name.toLowerCase()) existing = i; });
