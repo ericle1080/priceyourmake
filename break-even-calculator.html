@@ -99,6 +99,35 @@
 </section>
 </div>
 
+<h2>Market day mode</h2>
+<p>Costing one market or fair day? Enter the cost of showing up. The per-unit figures above set what each sale contributes.</p>
+<div class="calc">
+<section class="panel" aria-label="Market day inputs">
+<label for="eventstall">Stall or booth fee ($)</label>
+<input type="number" inputmode="decimal" id="eventstall" value="65" min="0" step="0.01">
+<label for="eventapp">Application or jury fee ($)</label>
+<input type="number" inputmode="decimal" id="eventapp" value="0" min="0" step="0.01">
+<label for="eventtravel">Travel and parking ($)</label>
+<input type="number" inputmode="decimal" id="eventtravel" value="20" min="0" step="0.01">
+<label for="eventaddons">Add-ons: power, table hire, extra pitch ($)</label>
+<input type="number" inputmode="decimal" id="eventaddons" value="0" min="0" step="0.01">
+<label for="eventhours">Hours committed: prep, travel, setup and selling</label>
+<input type="number" inputmode="decimal" id="eventhours" value="8" min="0" step="0.5">
+<label for="eventsales">Sales you expect on the day (units)</label>
+<input type="number" inputmode="decimal" id="eventsales" value="20" min="0" step="1">
+</section>
+<section class="panel results" aria-live="polite" aria-label="Market day results">
+<h3 style="margin-top:0">The day, in numbers</h3>
+<div class="result-row"><span>Total cost of showing up</span><span class="val" id="r-eventfixed">-</span></div>
+<div class="result-row total"><span>Sales needed to break even on the day</span><span class="val" id="r-eventunits">-</span></div>
+<div class="result-row"><span>Profit at expected sales</span><span class="val" id="r-eventprofit">-</span></div>
+<div class="result-row"><span>Profit per hour committed</span><span class="val" id="r-eventhour">-</span></div>
+<div class="result-row"><span>Slow day: half the expected sales</span><span class="val" id="r-eventslow">-</span></div>
+<div class="result-row"><span>Good day: one and a half times expected</span><span class="val" id="r-eventgood">-</span></div>
+<p class="small">Break-even sales use the contribution per unit above. Profit per hour counts the hours you enter, on top of the labour already in each unit.</p>
+</section>
+</div>
+
 <p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <h2>Profit at different volumes</h2>
@@ -174,6 +203,24 @@ function recalc() {
   setText('r-vol2', volume.toLocaleString('en-US'));
   setMoney('r-beprice', bePrice);
   setMoney('r-profit', profit);
+  const eventFixed = num('eventstall') + num('eventapp') + num('eventtravel') + num('eventaddons');
+  const eventHours = num('eventhours'), eventSales = num('eventsales');
+  setMoney('r-eventfixed', eventFixed);
+  if (contribution > 0) {
+    const evUnits = Math.ceil(eventFixed / contribution);
+    const evProfit = eventSales * contribution - eventFixed;
+    setText('r-eventunits', evUnits.toLocaleString('en-US') + ' units');
+    setMoney('r-eventprofit', evProfit);
+    setMoney('r-eventhour', eventHours > 0 ? evProfit / eventHours : NaN);
+    setMoney('r-eventslow', (eventSales * 0.5) * contribution - eventFixed);
+    setMoney('r-eventgood', (eventSales * 1.5) * contribution - eventFixed);
+  } else {
+    setText('r-eventunits', '-');
+    setMoney('r-eventprofit', NaN);
+    setMoney('r-eventhour', NaN);
+    setMoney('r-eventslow', NaN);
+    setMoney('r-eventgood', NaN);
+  }
   const warn = document.getElementById('warn');
   const tbody = document.getElementById('be-table');
   if (contribution <= 0) {
