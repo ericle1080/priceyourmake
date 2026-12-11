@@ -186,6 +186,18 @@ function recalc() {
     warn.textContent = 'At this retail price, the wholesale price is below true cost, so every wholesale sale would lose money. Raise the retail price, lower the wholesale share a shop is offered, or keep this piece to direct sales.';
   } else { warn.style.display = 'none'; }
 }
+// Per-material guide pages link here with a worked example in the query
+// string (for example ?metalweight=4.73&metalprice=4.20). Apply any
+// recognised figure before the first calculation; ignore anything else.
+try {
+  if (typeof URLSearchParams !== 'undefined' && window.location && window.location.search) {
+    var q = new URLSearchParams(window.location.search);
+    ['metalweight', 'metalprice', 'stones', 'findings', 'other', 'minutes', 'rate', 'packaging', 'overhead', 'margin', 'feepct', 'fixedfee', 'wholesalepct'].forEach(function (id) {
+      var v = q.get(id), e = document.getElementById(id);
+      if (v !== null && e && isFinite(parseFloat(v))) e.value = v;
+    });
+  }
+} catch (e) {}
 initCalculator(recalc);
 </script>
 <script>
