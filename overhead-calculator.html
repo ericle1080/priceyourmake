@@ -69,14 +69,45 @@
 <h3 style="margin-top:1em">One batch</h3>
 <label for="materials">Materials and ingredients for the whole batch ($)</label>
 <input type="number" inputmode="decimal" id="materials" value="46" min="0" step="0.01">
+<details class="opt"><summary>Cost materials by the pack instead: open for pack price, pack size and amount used</summary>
+<p class="small">Buy in kilograms, use in grams: enter each material the way you buy it and the amount one batch uses, keeping the pack size and the amount used in the same unit. The rows total what the batch really uses.</p>
+<label for="mp1">Material 1: pack price ($)</label>
+<input type="number" inputmode="decimal" id="mp1" value="" min="0" step="0.01">
+<label for="ms1">Material 1: pack size (grams, ml or pieces)</label>
+<input type="number" inputmode="decimal" id="ms1" value="" min="0" step="0.01">
+<label for="mu1">Material 1: amount used per batch (same unit)</label>
+<input type="number" inputmode="decimal" id="mu1" value="" min="0" step="0.01">
+<label for="mp2">Material 2: pack price ($)</label>
+<input type="number" inputmode="decimal" id="mp2" value="" min="0" step="0.01">
+<label for="ms2">Material 2: pack size (grams, ml or pieces)</label>
+<input type="number" inputmode="decimal" id="ms2" value="" min="0" step="0.01">
+<label for="mu2">Material 2: amount used per batch (same unit)</label>
+<input type="number" inputmode="decimal" id="mu2" value="" min="0" step="0.01">
+<label for="mp3">Material 3: pack price ($)</label>
+<input type="number" inputmode="decimal" id="mp3" value="" min="0" step="0.01">
+<label for="ms3">Material 3: pack size (grams, ml or pieces)</label>
+<input type="number" inputmode="decimal" id="ms3" value="" min="0" step="0.01">
+<label for="mu3">Material 3: amount used per batch (same unit)</label>
+<input type="number" inputmode="decimal" id="mu3" value="" min="0" step="0.01">
+<label for="mp4">Material 4: pack price ($)</label>
+<input type="number" inputmode="decimal" id="mp4" value="" min="0" step="0.01">
+<label for="ms4">Material 4: pack size (grams, ml or pieces)</label>
+<input type="number" inputmode="decimal" id="ms4" value="" min="0" step="0.01">
+<label for="mu4">Material 4: amount used per batch (same unit)</label>
+<input type="number" inputmode="decimal" id="mu4" value="" min="0" step="0.01">
+<p class="small" id="pack-note"></p>
+<button type="button" class="btn secondary" id="use-pack">Use the pack total as batch materials</button>
+</details>
 <label for="labourmin">Labour time for the whole batch (minutes)</label>
 <input type="number" inputmode="decimal" id="labourmin" value="90" min="0" step="1">
 <label for="rate">Your hourly rate ($)</label>
 <input type="number" inputmode="decimal" id="rate" value="24" min="0" step="0.01">
 <label for="packaging">Packaging for the whole batch ($)</label>
 <input type="number" inputmode="decimal" id="packaging" value="8" min="0" step="0.01">
-<label for="unitsbatch">Saleable units the batch yields</label>
+<label for="unitsbatch">Units the batch makes</label>
 <input type="number" inputmode="decimal" id="unitsbatch" value="20" min="1" step="1">
+<label for="unsellable">Unsellable units: seconds, breakage and samples (%)</label>
+<input type="number" inputmode="decimal" id="unsellable" value="0" min="0" max="90" step="1">
 <label for="margin">Target profit margin (% of price)</label>
 <input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
 <label for="channel">Selling channel</label>
@@ -102,6 +133,8 @@
 <div class="result-row"><span>Batch labour cost</span><span class="val" id="r-labour">-</span></div>
 <div class="result-row"><span>Batch cost before overhead</span><span class="val" id="r-direct">-</span></div>
 <div class="result-row"><span>True batch cost, overhead included</span><span class="val" id="r-batch">-</span></div>
+<div class="result-row"><span>Saleable units per batch</span><span class="val" id="r-saleable">-</span></div>
+<div class="result-row"><span>Materials from the pack rows</span><span class="val" id="r-packtotal">-</span></div>
 <div class="result-row total"><span>True cost per unit</span><span class="val" id="r-unit">-</span></div>
 <div class="result-row"><span>Overhead share of cost per unit</span><span class="val" id="r-ohshare">-</span></div>
 <div class="result-row total"><span>Price to charge per unit</span><span class="val" id="r-price">-</span></div>
@@ -120,6 +153,9 @@
 Overhead per unit = monthly overhead ÷ units sold per month<br>
 Overhead per batch = monthly overhead ÷ batches per month<br>
 True batch cost = batch materials + batch labour + batch packaging + overhead per batch<br>
+Pack row cost = pack price ÷ pack size × amount used per batch<br>
+Saleable units = units made × (1 − unsellable %)<br>
+True cost per unit = true batch cost ÷ saleable units<br>
 Price per unit = (true cost per unit + fixed fee) ÷ (1 − target margin − fee %)</div>
 <p>Overhead is the cost of being in business at all, and it does not shrink because a product is small.</p>
 <p>Spreading it per unit is the honest way to carry it: a month with $400 of overhead and 200 sales puts $2.00 on every unit, whether the pricing spreadsheet mentions it or not.</p>
@@ -171,27 +207,38 @@ function recalc() {
   const direct = num('materials') + labour + num('packaging');
   const batch = isFinite(ohBatch) ? direct + ohBatch : NaN;
   const unitsBatch = num('unitsbatch');
-  const unit = unitsBatch > 0 && isFinite(batch) ? batch / unitsBatch : NaN;
+  const waste = num('unsellable') / 100;
+  const saleable = unitsBatch > 0 && waste >= 0 && waste < 1 ? unitsBatch * (1 - waste) : NaN;
+  const unit = isFinite(saleable) && saleable > 0 && isFinite(batch) ? batch / saleable : NaN;
+  let packTotal = 0, packRows = 0;
+  for (let i = 1; i <= 4; i++) {
+    const price = num('mp' + i), size = num('ms' + i), used = num('mu' + i);
+    if (price > 0 && size > 0 && used > 0) { packTotal += price / size * used; packRows++; }
+  }
   const ohShare = isFinite(unit) && unit > 0 && isFinite(ohUnit) ? (ohUnit / unit) * 100 : NaN;
   const margin = num('margin') / 100, feePct = num('feepct') / 100, fixedFee = num('fixedfee');
   const denom = 1 - margin - feePct;
   const price = isFinite(unit) && denom > 0 ? (unit + fixedFee) / denom : NaN;
   const fees = isFinite(price) ? price * feePct + fixedFee : NaN;
   const profit = isFinite(price) ? price - fees - unit : NaN;
-  const profitBatch = isFinite(profit) ? profit * unitsBatch : NaN;
+  const profitBatch = isFinite(profit) && isFinite(saleable) ? profit * saleable : NaN;
   setMoney('r-overhead', overhead);
   setMoney('r-ohunit', ohUnit);
   setMoney('r-ohbatch', ohBatch);
   setMoney('r-labour', labour);
   setMoney('r-direct', direct);
   setMoney('r-batch', batch);
+  setText('r-saleable', isFinite(saleable) ? (Math.round(saleable * 100) / 100).toLocaleString('en-US') : '-');
+  setMoney('r-packtotal', packRows > 0 ? packTotal : NaN);
+  const packNote = document.getElementById('pack-note');
+  if (packNote) packNote.textContent = packRows > 0 ? 'The pack rows total ' + packRows + (packRows === 1 ? ' material' : ' materials') + ' for this batch. Use the button below to put that total in the batch materials field.' : '';
   setMoney('r-unit', unit);
   setText('r-ohshare', isFinite(ohShare) ? ohShare.toFixed(1) + '%' : '-');
   setMoney('r-price', price);
   setMoney('r-profit', profit);
   setMoney('r-profitbatch', profitBatch);
   const warn = document.getElementById('warn');
-  const impliedUnits = batchesMonth * unitsBatch;
+  const impliedUnits = isFinite(saleable) ? batchesMonth * saleable : NaN;
   if (unitsMonth > 0 && impliedUnits > 0 && Math.abs(impliedUnits - unitsMonth) / unitsMonth > 0.25) {
     warn.style.display = 'block';
     warn.textContent = 'Your batches and batch yield imply about ' + impliedUnits.toLocaleString('en-US') + ' units a month, but the overhead per unit is spread over ' + unitsMonth.toLocaleString('en-US') + '. Make the two figures agree, or the per-unit and per-batch overhead will tell different stories.';
@@ -201,6 +248,14 @@ function recalc() {
   } else { warn.style.display = 'none'; }
 }
 initCalculator(recalc);
+document.getElementById('use-pack').addEventListener('click', function () {
+  let total = 0, rows = 0;
+  for (let i = 1; i <= 4; i++) {
+    const price = num('mp' + i), size = num('ms' + i), used = num('mu' + i);
+    if (price > 0 && size > 0 && used > 0) { total += price / size * used; rows++; }
+  }
+  if (rows > 0) { document.getElementById('materials').value = (Math.round(total * 100) / 100).toFixed(2); recalc(); }
+});
 </script>
 <script>
 document.addEventListener('error', function (e) {
