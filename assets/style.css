@@ -197,6 +197,10 @@ label:has(> input[type=checkbox]){display:flex;align-items:center;gap:10px;min-h
 details.opt{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 details.opt summary{cursor:pointer;font-size:.92rem;font-weight:600;color:var(--muted);padding:11px 0;min-height:44px}
 details.opt summary:hover{color:var(--accent-strong)}
+details.ref{margin:18px 0;border:1px solid var(--line);border-radius:12px;padding:4px 18px;background:var(--surface)}
+details.ref summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
+details.ref summary:hover{color:var(--accent-strong)}
+details.ref>h3:first-of-type{margin-top:4px}
 
 /* Tables */
 table{max-width:100%;border-collapse:separate;border-spacing:0;width:100%;margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
