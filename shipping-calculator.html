@@ -97,6 +97,18 @@
 </section>
 </div>
 
+<section class="panel" aria-label="Free-shipping threshold" style="margin:24px 0">
+<h3 style="margin-top:0">Free-shipping threshold</h3>
+<p class="small">A threshold offer is a different question from the per-sale one above: how high does a basket have to be before giving postage away on it pays for itself?</p>
+<label>Average order value, before postage<input type="number" inputmode="decimal" id="taov" value="55" min="0" step="0.01"></label>
+<label>Margin on your products, percent<input type="number" inputmode="decimal" id="tmargin" value="45" min="0" max="99" step="0.1"></label>
+<label>Postage you would absorb on a qualifying order<input type="number" inputmode="decimal" id="tpostage" value="6.50" min="0" step="0.01"></label>
+<div class="result-row"><span>Break-even threshold: the basket size where the margin on the extra spend covers the postage</span><span class="val" id="r-thresh">-</span></div>
+<div class="result-row total"><span>Threshold to set, rounded up to a clean $5</span><span class="val" id="r-threshround">-</span></div>
+<div class="result-row"><span>Extra spend a typical order needs to reach it</span><span class="val" id="r-threshextra">-</span></div>
+<p class="small" id="r-threshnote"></p>
+</section>
+
 <p class="estimate-note"><strong>Estimates only.</strong> This calculator is a model, not a prediction: it does arithmetic on the figures you enter and the assumptions in the formula below. Check the inputs against your own costs before you rely on the result.</p>
 
 <section class="panel" aria-label="Related calculators" style="margin:24px 0">
@@ -109,7 +121,8 @@
 <div class="formula">Profit per sale = (price + postage charged) × (1 − fee %) − fixed fee − true cost − postage paid − packaging<br>
 Free-shipping price keeping the same profit = (true cost + postage + packaging + fixed fee + target profit) ÷ (1 − fee %)<br>
 Free-shipping price at a target margin = (true cost + postage + packaging + fixed fee) ÷ (1 − fee % − target margin)<br>
-Extra sales needed = (current profit per sale ÷ profit per sale absorbing postage) − 1</div>
+Extra sales needed = (current profit per sale ÷ profit per sale absorbing postage) − 1<br>
+Break-even free-shipping threshold = average order value + (postage absorbed ÷ margin)</div>
 <p>The detail most makers miss is the fee on postage.</p>
 <p>Marketplaces charge their percentage on the total the buyer pays, so a postage charge is taxed by the platform before it reaches you, while the post office charges you the full amount.</p>
 <p>The second detail is that absorbing postage is not a marketing cost paid once: it is a per-sale cost that scales with your success, which is why the extra-sales line matters more than the per-sale line.</p>
@@ -124,6 +137,7 @@ Extra sales needed = (current profit per sale ÷ profit per sale absorbing posta
 <p>Go fully free at the same $45 price and profit falls to <strong>$9.28 a sale</strong>, so you would need <strong>67.8% more sales</strong> just to earn the same total profit.</p>
 <p>The free-shipping price that keeps the full-postage profit is (20 + 9.50 + 1.50 + 0.45 + 17.87) ÷ 0.905 = <strong>$54.50</strong>,</p>
 <p>and the price that delivers a 30% margin with postage built in is <strong>$51.98</strong>.</p>
+<p>Threshold version: average order $55, margin 45%, postage absorbed $6.50. The break-even threshold is 55 + (6.50 ÷ 0.45) = <strong>$69.44</strong>, so the threshold to set is <strong>$70</strong>, and a typical order needs <strong>$15.00</strong> of extra spend to reach it.</p>
 
 </details>
 <details class="ref"><summary>Common shipping mistakes</summary>
@@ -192,6 +206,18 @@ function recalc() {
   setText('r-extra', pct(extra));
   setMoney('r-freeprice', freePrice);
   setMoney('r-marginprice', marginPrice);
+  const tAov = num('taov'), tMargin = num('tmargin') / 100, tPostage = num('tpostage');
+  const thresh = tMargin > 0 ? tAov + tPostage / tMargin : NaN;
+  const threshRound = isFinite(thresh) ? Math.ceil(thresh / 5) * 5 : NaN;
+  setMoney('r-thresh', thresh);
+  setMoney('r-threshround', threshRound);
+  setMoney('r-threshextra', isFinite(threshRound) ? Math.max(threshRound - tAov, 0) : NaN);
+  const tNote = document.getElementById('r-threshnote');
+  if (isFinite(thresh) && tAov >= thresh) {
+    tNote.textContent = 'Your average order is already at or above the break-even threshold, so this offer gives postage away on orders that were coming anyway. Set the threshold above the average, by roughly one small add-on item.';
+  } else if (isFinite(thresh)) {
+    tNote.textContent = 'Orders already above the threshold get postage free with no extra spend, so keep the threshold above what buyers already spend. The margin on the extra spend between your average order and the threshold is what pays the postage.';
+  } else { tNote.textContent = ''; }
   const warn = document.getElementById('warn');
   if (profitFree < 0) {
     warn.style.display = 'block';

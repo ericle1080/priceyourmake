@@ -38,7 +38,7 @@
 <div class="page-head"><div class="page-head-text"><h1>Sourdough Pricing Calculator</h1>
 <p class="lede">Sourdough priced on dough flour alone forgets the starter, the oven and the loaves that do not sell. Cost all three.</p></div><img class="page-head-img" src="assets/img/sourdough-loaf.jpg" alt="Rustic sourdough loaves with scored golden crusts" width="1200" height="800" srcset="assets/img/sourdough-loaf-480.jpg 480w, assets/img/sourdough-loaf-800.jpg 800w, assets/img/sourdough-loaf.jpg 1200w" sizes="(max-width:820px) calc(100vw - 32px), 340px"></div>
 
-<p class="small">The pre-filled figures are a worked example: a batch of 10 loaves from 4,500 grams of dough flour, plus 500 grams of flour fed to the starter and discarded, from a 10 kilogram bag at $12.</p><p class="small">One oven load, 90 hands-on minutes at $25 an hour, a 10% unsellable rate, sold on Etsy at a 30% target margin.</p><p class="small">Fermentation hours are not labour. Only the minutes your hands are on the dough count.</p>
+<p class="small">The pre-filled figures are a worked example: a batch of 10 loaves from 4,500 grams of dough flour, plus 500 grams of flour fed to the starter and discarded, from a 10 kilogram bag at $12.</p><p class="small">One oven load, 90 hands-on minutes (30 fixed per batch plus 6 per loaf) at $25 an hour, a 10% unsellable rate, sold on Etsy at a 30% target margin.</p><p class="small">Fermentation hours are not labour. Only the minutes your hands are on the dough count.</p>
 <div class="calc">
 <section class="panel" aria-label="Sourdough inputs">
 <label for="currency">Currency symbol</label>
@@ -61,8 +61,10 @@
 <input type="number" inputmode="decimal" id="loadcost" value="4.50" min="0" step="0.01">
 <label for="loadloaves">Loaves in one oven load</label>
 <input type="number" inputmode="decimal" id="loadloaves" value="10" min="0" step="1">
-<label for="minutes">Hands-on time per batch (minutes): mixing, folds, shaping, baking, packing</label>
-<input type="number" inputmode="decimal" id="minutes" value="90" min="0" step="1">
+<label for="minutesfixed">Hands-on time that stays fixed per batch (minutes): mixing, oven loading, clean-up</label>
+<input type="number" inputmode="decimal" id="minutesfixed" value="30" min="0" step="1">
+<label for="minutesperloaf">Hands-on time per loaf (minutes): folds, shaping, packing</label>
+<input type="number" inputmode="decimal" id="minutesperloaf" value="6" min="0" step="0.5">
 <label for="rate">Your hourly rate ($)</label>
 <input type="number" inputmode="decimal" id="rate" value="25" min="0" step="0.01">
 <label for="packaging">Packaging per loaf ($)</label>
@@ -106,7 +108,11 @@
 <div class="result-row"><span>Wholesale price (your share of retail, sold direct, no channel fee)</span><span class="val" id="r-wholesale">-</span></div>
 <div class="result-row"><span>Profit per loaf at the wholesale price</span><span class="val" id="r-wsprofit">-</span></div>
 <div class="result-row"><span>Retail value of the sellable loaves in one batch</span><span class="val" id="r-batch">-</span></div>
-<p class="small"><strong>Batch size is the lever.</strong> The oven load and most of the hands-on time barely change when the batch doubles, so a bigger batch cuts the cost per loaf hard.</p><p class="small">Try 20 loaves above and watch the true cost line before you change the price.</p>
+<div class="result-row"><span id="r-half-label">True cost per sellable loaf at half this batch size</span><span class="val" id="r-halfcost">-</span></div>
+<div class="result-row"><span id="r-halfprice-label">Price per loaf needed at half this batch size</span><span class="val" id="r-halfprice">-</span></div>
+<div class="result-row"><span id="r-double-label">True cost per sellable loaf at double this batch size</span><span class="val" id="r-doublecost">-</span></div>
+<div class="result-row"><span id="r-doubleprice-label">Price per loaf needed at double this batch size</span><span class="val" id="r-doubleprice">-</span></div>
+<p class="small"><strong>Batch size is the lever.</strong> The comparison above keeps ingredients and packaging per loaf the same, holds the fixed hands-on minutes and the overhead share per batch, and charges a full oven load for each load the bigger or smaller batch needs.</p><p class="small">On the worked example, half a batch (5 loaves) costs $9.56 per sellable loaf and needs $16.54, while double (20 loaves) costs $6.14 and needs $10.89.</p>
 <div class="warn" id="warn"></div>
 </section>
 </div>
@@ -136,14 +142,16 @@
 <details class="ref"><summary>How the sourdough formula works</summary>
 <div class="formula">Flour per batch = (dough flour grams + starter flour grams) ÷ bag grams × bag price<br>
 Oven energy per batch = load cost ÷ loaves per load × loaves baked<br>
+Hands-on labour = (fixed minutes per batch + minutes per loaf x loaves) at your hourly rate<br>
 Full batch cost = ingredients + oven energy + hands-on labour + packaging + overhead share<br>
+Batch comparison = the same costing at half and double the loaves, with ingredients and packaging per loaf unchanged, fixed minutes and overhead held per batch, and one full oven load charged per load needed<br>
 True cost per sellable loaf = batch cost ÷ loaves baked ÷ (1 − unsellable %)<br>
 Retail price = (true cost + fixed fee) ÷ (1 − target margin − fee %)</div>
 <p>Two choices in this formula matter more than the arithmetic. The first is counting the starter as a flour cost, not a pet.</p><p>Every feed draws flour from the bag, and the discard portion never becomes a loaf anyone buys, so the loaves that sell have to carry it.</p><p>The second is the sellable divisor. A loaf that collapses, burns or stays unsold at the end of the market has already consumed its flour, its share of the oven and its share of your hands-on time.</p><p>Dividing the batch cost by the sellable loaves only is the treatment that charges those losses to the loaves that can pay for them.</p>
 
 </details>
 <details class="ref"><summary>Worked example</summary>
-<p>Flour: 4,500 grams of dough flour from a 10 kilogram bag at $12 is <strong>$5.40</strong>, and 500 grams of starter flour adds <strong>$0.60</strong>. With $3.00 of salt, seeds and inclusions, ingredients come to <strong>$9.00</strong>.</p><p>Oven energy is one $4.50 load holding all 10 loaves, <strong>$4.50</strong> per batch. Hands-on labour is 90 minutes at $25, <strong>$37.50</strong>.</p><p>With packaging $8.00 across the batch and overhead $5.00, the full batch cost is <strong>$64.00</strong>, or $6.40 per loaf baked. At a 10% unsellable rate the true cost per sellable loaf is 64.00 ÷ 9 = <strong>$7.11</strong>.</p><p>On Etsy (9.5% plus $0.45) at a 30% target margin, the price is (7.11 + 0.45) ÷ (1 − 0.30 − 0.095) = <strong>$12.50</strong>, the fees are <strong>$1.64</strong> and the profit is <strong>$3.75</strong> per sellable loaf.</p><p>The wholesale check is the warning: at half of retail, $6.25, each loaf loses <strong>$0.86</strong>, because the retail margin was never thick enough to give half of it away.</p>
+<p>Flour: 4,500 grams of dough flour from a 10 kilogram bag at $12 is <strong>$5.40</strong>, and 500 grams of starter flour adds <strong>$0.60</strong>. With $3.00 of salt, seeds and inclusions, ingredients come to <strong>$9.00</strong>.</p><p>Oven energy is one $4.50 load holding all 10 loaves, <strong>$4.50</strong> per batch. Hands-on labour is 90 minutes (30 fixed plus 6 per loaf for 10 loaves) at $25, <strong>$37.50</strong>.</p><p>With packaging $8.00 across the batch and overhead $5.00, the full batch cost is <strong>$64.00</strong>, or $6.40 per loaf baked. At a 10% unsellable rate the true cost per sellable loaf is 64.00 ÷ 9 = <strong>$7.11</strong>.</p><p>On Etsy (9.5% plus $0.45) at a 30% target margin, the price is (7.11 + 0.45) ÷ (1 − 0.30 − 0.095) = <strong>$12.50</strong>, the fees are <strong>$1.64</strong> and the profit is <strong>$3.75</strong> per sellable loaf.</p><p>The wholesale check is the warning: at half of retail, $6.25, each loaf loses <strong>$0.86</strong>, because the retail margin was never thick enough to give half of it away.</p>
 
 </details>
 <details class="ref"><summary>Common sourdough pricing mistakes</summary>
@@ -177,7 +185,7 @@ function recalc() {
   const ingredients = flour + starter + num('other');
   const loaves = num('loaves'), loadLoaves = num('loadloaves');
   const energy = loadLoaves > 0 ? num('loadcost') / loadLoaves * loaves : NaN;
-  const labour = num('minutes') / 60 * num('rate');
+  const labour = (num('minutesfixed') + num('minutesperloaf') * loaves) / 60 * num('rate');
   const costbatch = ingredients + energy + labour + num('packaging') * loaves + num('overhead');
   const costloaf = loaves > 0 ? costbatch / loaves : NaN;
   const yieldShare = 1 - num('failure') / 100;
@@ -204,6 +212,27 @@ function recalc() {
   setMoney('r-wholesale', wholesale);
   setMoney('r-wsprofit', wsProfit);
   setMoney('r-batch', isFinite(price) ? price * loaves * yieldShare : NaN);
+  function batchAt(n) {
+    if (!(loaves > 0) || !(n > 0) || !(yieldShare > 0)) return NaN;
+    const ingN = ingredients * n / loaves;
+    const energyN = loadLoaves > 0 ? Math.ceil(n / loadLoaves) * num('loadcost') : NaN;
+    const labourN = (num('minutesfixed') + num('minutesperloaf') * n) / 60 * num('rate');
+    const batchN = ingN + energyN + labourN + num('packaging') * n + num('overhead');
+    const effN = batchN / n / yieldShare;
+    const priceN = denom > 0 ? (effN + fixedfee) / denom : NaN;
+    return { eff: effN, price: priceN };
+  }
+  const halfN = loaves >= 2 ? Math.floor(loaves / 2) : loaves;
+  const doubleN = loaves * 2;
+  const half = batchAt(halfN), dbl = batchAt(doubleN);
+  setMoney('r-halfcost', half ? half.eff : NaN);
+  setMoney('r-halfprice', half ? half.price : NaN);
+  setMoney('r-doublecost', dbl ? dbl.eff : NaN);
+  setMoney('r-doubleprice', dbl ? dbl.price : NaN);
+  const hl = document.getElementById('r-half-label'); if (hl) hl.textContent = 'True cost per sellable loaf at half this batch size (' + halfN + ' loaves)';
+  const hp = document.getElementById('r-halfprice-label'); if (hp) hp.textContent = 'Price per loaf needed at half this batch size (' + halfN + ' loaves)';
+  const dl = document.getElementById('r-double-label'); if (dl) dl.textContent = 'True cost per sellable loaf at double this batch size (' + doubleN + ' loaves)';
+  const dp = document.getElementById('r-doubleprice-label'); if (dp) dp.textContent = 'Price per loaf needed at double this batch size (' + doubleN + ' loaves)';
   const warn = document.getElementById('warn');
   if (denom <= 0) {
     warn.style.display = 'block';
@@ -221,7 +250,7 @@ initCalculator(recalc);
 <script>
 (function () {
   var KEY = 'pym-saved-sourdoughs-v1';
-  var FIELDS = ['currency', 'flourgrams', 'startergrams', 'baggrams', 'bagprice', 'other', 'loaves', 'loadcost', 'loadloaves', 'minutes', 'rate', 'packaging', 'overhead', 'failure', 'margin', 'channel', 'feepct', 'fixedfee', 'wholesalepct'];
+  var FIELDS = ['currency', 'flourgrams', 'startergrams', 'baggrams', 'bagprice', 'other', 'loaves', 'loadcost', 'loadloaves', 'minutesfixed', 'minutesperloaf', 'rate', 'packaging', 'overhead', 'failure', 'margin', 'channel', 'feepct', 'fixedfee', 'wholesalepct'];
   function store() { try { return window.localStorage || null; } catch (e) { return null; } }
   function loadAll() {
     var s = store(); if (!s) return [];
@@ -246,6 +275,7 @@ initCalculator(recalc);
       var load = document.createElement('button'); load.type = 'button'; load.className = 'btn secondary'; load.textContent = 'Load';
       load.addEventListener('click', function () {
         FIELDS.forEach(function (f) { var e = document.getElementById(f); if (e && p.inputs && p.inputs[f] !== undefined) e.value = p.inputs[f]; });
+        if (p.inputs && p.inputs.minutes !== undefined && p.inputs.minutesfixed === undefined) { var mf = document.getElementById('minutesfixed'), mp = document.getElementById('minutesperloaf'); if (mf) mf.value = p.inputs.minutes; if (mp) mp.value = 0; }
         var cur = document.getElementById('currency');
         if (cur) { currencySymbol = cur.value; }
         if (typeof recalc === 'function') recalc();
