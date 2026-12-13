@@ -65,6 +65,21 @@
 <input type="number" inputmode="decimal" id="glazeload" value="36" min="0" step="0.01">
 <label for="glazepieces">Glaze firing: pieces in that load</label>
 <input type="number" inputmode="decimal" id="glazepieces" value="20" min="0" step="1">
+<p class="small">No load cost to hand? Work it out from your kiln: load cost = kiln kilowatts x firing hours x duty share x your electricity rate. Duty share is how much of the firing time the elements are actually on: about 55% for a bisque firing and 65 to 70% for a glaze firing are the starting points the kiln cost guides publish. The two load costs above stay editable either way.</p>
+<label for="kilnkw">Kiln power (kilowatts)</label>
+<input type="number" inputmode="decimal" id="kilnkw" value="6" min="0" step="0.1">
+<label for="kilnrate">Electricity rate ($ per kWh)</label>
+<input type="number" inputmode="decimal" id="kilnrate" value="0.30" min="0" step="0.01">
+<label for="bisquehours">Bisque firing time (hours)</label>
+<input type="number" inputmode="decimal" id="bisquehours" value="5" min="0" step="0.1">
+<label for="bisqueduty">Bisque duty share (%)</label>
+<input type="number" inputmode="decimal" id="bisqueduty" value="55" min="0" max="100" step="1">
+<label for="glazehours">Glaze firing time (hours)</label>
+<input type="number" inputmode="decimal" id="glazehours" value="8" min="0" step="0.1">
+<label for="glazeduty">Glaze duty share (%)</label>
+<input type="number" inputmode="decimal" id="glazeduty" value="65" min="0" max="100" step="1">
+<p style="margin:14px 0 0"><button type="button" class="btn secondary" id="kiln-btn">Fill load costs from kiln figures</button></p>
+<p class="small" id="kiln-status" aria-live="polite"></p>
 <label for="minutes">Your time per piece (minutes): throwing, trimming, handles, glazing, finishing</label>
 <input type="number" inputmode="decimal" id="minutes" value="40" min="0" step="1">
 <label for="rate">Your hourly rate ($)</label>
@@ -216,6 +231,20 @@ function recalc() {
   } else { warn.style.display = 'none'; }
 }
 initCalculator(recalc);
+(function () {
+  var btn = document.getElementById('kiln-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var kw = num('kilnkw'), rate = num('kilnrate');
+    var bisque = kw * num('bisquehours') * (num('bisqueduty') / 100) * rate;
+    var glaze = kw * num('glazehours') * (num('glazeduty') / 100) * rate;
+    document.getElementById('bisqueload').value = (Math.round(bisque * 100) / 100).toFixed(2);
+    document.getElementById('glazeload').value = (Math.round(glaze * 100) / 100).toFixed(2);
+    var st = document.getElementById('kiln-status');
+    if (st) st.textContent = 'Load costs set from your kiln figures: bisque ' + fmt(bisque) + ' a load, glaze ' + fmt(glaze) + ' a load. Kiln wear is not in these figures, so add it to the load costs if your elements and relays wear fast.';
+    recalc();
+  });
+})();
 </script>
 <script>
 (function () {

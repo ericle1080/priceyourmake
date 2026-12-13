@@ -80,7 +80,7 @@ main.wrap{padding-top:32px;padding-bottom:8px}
 h1{font-family:var(--font-display);font-size:2.75rem;line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:8px 0 16px;max-width:20em}
 h2{
   font-size:1.75rem;line-height:1.2;letter-spacing:-.02em;font-weight:600;
-  margin:64px 0 16px;padding-bottom:0;border-bottom:none;
+  margin:96px 0 16px;padding-bottom:0;border-bottom:none;
 }
 h3{font-size:1.05rem;line-height:1.35;letter-spacing:-.01em;margin:24px 0 8px}
 p{margin:.65em 0}
@@ -374,7 +374,7 @@ img.pos-left{object-position:22% center}
   .formula{padding:14px 16px;margin:12px 0}
   .note{padding:14px 16px;margin:16px 0}
   th,td{padding:10px 12px}
-  h2{margin-top:40px}
+  h2{margin-top:64px}
   .result-row.total .val{font-size:1.9rem}
   .stat{padding:14px 16px}
   .card.photo .card-body{padding:16px 18px 18px}

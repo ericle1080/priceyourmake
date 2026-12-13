@@ -98,7 +98,7 @@
 <div class="result-row total"><span>True cost per part</span><span class="val" id="r-cost">-</span></div>
 <div class="result-row"><span>Selling price (fees &amp; margin built in)</span><span class="val" id="r-price">-</span></div>
 <div class="result-row"><span>Profit per part</span><span class="val" id="r-profit">-</span></div>
-<p class="small">The failure buffer spreads the cost of failed prints across the good ones. The failure rate is the share of all attempts that fail, so at 10% each good print carries one ninth of a failed print's material, electricity and machine wear, the costs a failed print has already burned by the time it fails.</p>
+<p class="small">The failure buffer spreads the cost of failed prints across the good ones. The failure rate is the share of all attempts that fail, so at 10% each good print carries one ninth of a failed print's material, electricity and machine wear, the costs a failed print has already burned by the time it fails. At 100% no print succeeds, so this page shows no cost or price for that rate.</p>
 <div class="bb" id="bb" hidden>
 <p class="bb-title">Where the price goes</p>
 <div class="bb-bar" role="img" aria-label="Bar showing how the price splits between its components"><div class="bb-seg bb-s1" id="bb-seg1"></div><div class="bb-seg bb-s2" id="bb-seg2"></div><div class="bb-seg bb-s3" id="bb-seg3"></div><div class="bb-seg bb-s4" id="bb-seg4"></div><div class="bb-seg bb-s5" id="bb-seg5"></div><div class="bb-seg bb-s6" id="bb-seg6"></div></div>
@@ -181,9 +181,9 @@ function recalc() {
   const elec = watts / 1000 * hours * kwh;
   const wearCost = hours * wear;
   const attemptCost = material + elec + wearCost;
-  const failureCost = failure < 1 ? attemptCost * failure / (1 - failure) : attemptCost * 99;
+  const failureCost = failure < 1 ? attemptCost * failure / (1 - failure) : NaN;
   const labour = postmin / 60 * rate;
-  const cost = material + elec + wearCost + failureCost + labour + pack;
+  const cost = failure < 1 ? material + elec + wearCost + failureCost + labour + pack : NaN;
   const denom = 1 - margin - feepct;
   const price = denom > 0 ? (cost + fixedfee) / denom : NaN;
   const fees = isFinite(price) ? price * feepct + fixedfee : NaN;
@@ -197,7 +197,10 @@ function recalc() {
   setMoney('r-price', price);
   setMoney('r-profit', profit);
   const warn = document.getElementById('warn');
-  if (denom <= 0) {
+  if (failure >= 1) {
+    warn.style.display = 'block';
+    warn.textContent = 'At a 100% failure rate no print succeeds, so there is no cost per good part and no price to calculate. Enter a failure rate below 100%.';
+  } else if (denom <= 0) {
     warn.style.display = 'block';
     warn.textContent = 'Target margin plus selling fees add up to 100% or more, so no price can deliver that margin. Lower the margin or the fee %.';
   } else { warn.style.display = 'none'; }
