@@ -98,7 +98,7 @@
 <div class="result-row total"><span>True cost per part</span><span class="val" id="r-cost">-</span></div>
 <div class="result-row"><span>Selling price (fees &amp; margin built in)</span><span class="val" id="r-price">-</span></div>
 <div class="result-row"><span>Profit per part</span><span class="val" id="r-profit">-</span></div>
-<p class="small">The failure buffer spreads the cost of failed prints across the good ones: it is failure % applied to material + electricity + machine wear, the costs a failed print has already burned by the time it fails.</p>
+<p class="small">The failure buffer spreads the cost of failed prints across the good ones. The failure rate is the share of all attempts that fail, so at 10% each good print carries one ninth of a failed print's material, electricity and machine wear, the costs a failed print has already burned by the time it fails.</p>
 <div class="bb" id="bb" hidden>
 <p class="bb-title">Where the price goes</p>
 <div class="bb-bar" role="img" aria-label="Bar showing how the price splits between its components"><div class="bb-seg bb-s1" id="bb-seg1"></div><div class="bb-seg bb-s2" id="bb-seg2"></div><div class="bb-seg bb-s3" id="bb-seg3"></div><div class="bb-seg bb-s4" id="bb-seg4"></div><div class="bb-seg bb-s5" id="bb-seg5"></div><div class="bb-seg bb-s6" id="bb-seg6"></div></div>
@@ -134,7 +134,7 @@
 <details class="ref"><summary>How the 3D print cost formula works</summary>
 <div class="formula">Material = (material used ÷ spool size) × spool price<br>
 Electricity = (watts ÷ 1000) × print hours × price per kWh<br>
-Failure buffer = failure % × (material + electricity + machine wear)<br>
+Failure buffer = (material + electricity + machine wear) × failure % ÷ (100% − failure %)<br>
 True cost = material + electricity + machine wear + failure buffer + post-processing labour + packaging<br>
 Selling price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div>
 <p>A print has four cost pillars, and the slicer only shows you one of them. Material is the visible one.</p><p>Machine time is the quiet one: electricity is small, but wear is real, nozzles, FEP film, build plates and eventually the printer itself are consumed by the hour.</p><p>Failure is the one most often left out: at a 10% failure rate, one print in ten is pure cost, and the nine good ones have to carry it.</p><p>Labour is the one sellers most often give away: twenty minutes of support removal, washing, curing and packing is skilled time, priced here at your rate like any other job.</p>
@@ -142,7 +142,7 @@ Selling price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div
 </details>
 
 <details class="ref"><summary>Worked example</summary>
-<p>A 100 g PLA part from a $25/kg spool: material $2.50. Five print hours at 150 W and $0.30/kWh: $0.23 electricity, plus machine wear at $0.50/hour = $2.50.</p><p>Failure buffer at 10% of ($2.50 + $0.23 + $2.50) = $0.52. Twenty minutes of post-processing at $25/hour = $8.33, packaging $1.40.</p><p><strong>True cost: $15.48</strong>, for a part whose plastic costs two dollars fifty. Sold on Etsy at a 30% margin with fees built in: <strong>$26.33</strong>.</p>
+<p>A 100 g PLA part from a $25/kg spool: material $2.50. Five print hours at 150 W and $0.30/kWh: $0.23 electricity, plus machine wear at $0.50/hour = $2.50.</p><p>Failure buffer: ($2.50 + $0.23 + $2.50) × 10 ÷ 90 = $0.58, because one attempt in ten fails and the nine good prints carry it. Twenty minutes of post-processing at $25/hour = $8.33, packaging $1.40.</p><p><strong>True cost: $15.54</strong>, for a part whose plastic costs two dollars fifty. Sold on Etsy at a 30% margin with fees built in: <strong>$26.43</strong>.</p>
 
 </details>
 
@@ -180,7 +180,8 @@ function recalc() {
   const material = used / spoolsize * spoolprice;
   const elec = watts / 1000 * hours * kwh;
   const wearCost = hours * wear;
-  const failureCost = failure * (material + elec + wearCost);
+  const attemptCost = material + elec + wearCost;
+  const failureCost = failure < 1 ? attemptCost * failure / (1 - failure) : attemptCost * 99;
   const labour = postmin / 60 * rate;
   const cost = material + elec + wearCost + failureCost + labour + pack;
   const denom = 1 - margin - feepct;
