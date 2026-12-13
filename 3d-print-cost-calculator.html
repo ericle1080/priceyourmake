@@ -109,6 +109,23 @@
 </section>
 </div>
 
+<section class="panel" aria-label="Printer profiles" style="margin:24px 0">
+<h3 style="margin-top:0">Your printers</h3>
+<p class="small">Two printers rarely cost the same to run. Save each printer once with its power draw, wear rate, electricity price and typical failure rate, then load that profile before you cost a print and those four fields fill in. Everything else about the print stays as you entered it.</p>
+<p class="small">Profiles live in this browser, on this device, like your saved prints. Nothing is sent anywhere, and there is no account.</p>
+<label for="profile-preset">Start from a common printer (fills the name and power draw only)</label>
+<select id="profile-preset"><option value="">Choose a printer preset</option><option value="Bambu Lab A1 mini|80">Bambu Lab A1 mini, 80 W average printing PLA</option><option value="Bambu Lab A1|95">Bambu Lab A1, 95 W average printing PLA</option><option value="Bambu Lab P1S|105">Bambu Lab P1S, 105 W average printing PLA</option><option value="Bambu Lab X1C|105">Bambu Lab X1C, 105 W average printing PLA</option><option value="Bambu Lab P1P|110">Bambu Lab P1P, 110 W average printing PLA</option><option value="Prusa MK4|80">Prusa MK4, 80 W average printing PLA</option><option value="Creality Ender 3 family|120">Creality Ender 3 family, about 120 W typical</option></select>
+<p class="small">Preset power draws are the manufacturers' published averages for printing PLA (Bambu Lab power wiki, Prusa published figure), checked 14 December 2026; the Ender 3 figure is a typical measured average, as Creality publishes no average. Hotter materials draw more, and your own meter reading beats any preset.</p>
+<label for="profile-name">Printer name</label>
+<input type="text" id="profile-name" placeholder="For example: Ender 3, workshop">
+<p style="margin:14px 0 0"><button type="button" class="btn" id="profile-save-btn">Save printer profile</button></p>
+<p class="small" id="profile-status" aria-live="polite"></p>
+<div id="profiles-wrap" hidden>
+<table id="profiles-table"><thead><tr><th>Printer</th><th>Power draw</th><th>Wear per hour</th><th>Electricity per kWh</th><th>Failure rate</th><th></th></tr></thead><tbody id="profiles-body"></tbody></table>
+<p class="small">Saving a profile under a name you have used before updates it with the current figures. Loading a profile changes only the four printer fields above.</p>
+</div>
+</section>
+
 <section class="panel" aria-label="Saved 3D prints" style="margin:24px 0">
 <h3 style="margin-top:0">Save this 3D print</h3>
 <p class="small">A chat window forgets your prints when it closes. This page does not have to. Save a print here and it stays in this browser, on this device, ready to load back into the calculator next visit.</p>
@@ -307,6 +324,83 @@ initCalculator(recalc);
   if (printBtn) printBtn.addEventListener('click', function () {
     if (loadAll().length === 0) { status('Save a print first, then print the list.'); return; }
     window.print();
+  });
+  render();
+})();
+</script>
+<script>
+(function () {
+  // Printer profiles: the printer-specific fields (power draw, wear, electricity price, typical
+  // failure rate) saved once per printer and loaded back before costing a print.
+  // Stored in this browser's local storage only, under a separate key from saved prints.
+  var KEY = 'pym-printer-profiles-v1';
+  var FIELDS = ['watts', 'wear', 'kwh', 'failure'];
+  function store() { try { return window.localStorage || null; } catch (e) { return null; } }
+  function loadAll() {
+    var s = store(); if (!s) return [];
+    try { var v = JSON.parse(s.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function saveAll(list) { var s = store(); if (!s) return false; try { s.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+  function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+  function status(msg) { var e = document.getElementById('profile-status'); if (e) e.textContent = msg; }
+  function sym() { var c = document.getElementById('currency'); return c ? c.value : '$'; }
+  function render() {
+    var wrap = document.getElementById('profiles-wrap'), body = document.getElementById('profiles-body');
+    if (!wrap || !body) return;
+    var list = loadAll();
+    body.innerHTML = '';
+    wrap.hidden = list.length === 0;
+    list.forEach(function (p, idx) {
+      var tr = document.createElement('tr');
+      function td(t) { var c = document.createElement('td'); c.textContent = t; return c; }
+      tr.appendChild(td(p.name));
+      tr.appendChild(td(p.inputs.watts + ' W'));
+      tr.appendChild(td(sym() + Number(p.inputs.wear).toFixed(2)));
+      tr.appendChild(td(sym() + Number(p.inputs.kwh).toFixed(2)));
+      tr.appendChild(td(p.inputs.failure + '%'));
+      var actions = document.createElement('td');
+      var load = document.createElement('button'); load.type = 'button'; load.className = 'btn secondary'; load.textContent = 'Load';
+      load.addEventListener('click', function () {
+        FIELDS.forEach(function (f) { var e = document.getElementById(f); if (e && p.inputs && p.inputs[f] !== undefined) e.value = p.inputs[f]; });
+        if (typeof recalc === 'function') recalc();
+        status('Loaded printer "' + p.name + '". Power draw, wear, electricity price and failure rate now match that printer.');
+        window.scrollTo(0, 0);
+      });
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'btn secondary'; del.textContent = 'Delete';
+      del.addEventListener('click', function () {
+        var l = loadAll(); l.splice(idx, 1); if (!saveAll(l)) { status('Could not delete "' + p.name + '": this browser refused the change (storage may be full or blocked). Your profiles have not changed.'); return; } render(); status('Deleted printer "' + p.name + '".');
+      });
+      actions.appendChild(load); actions.appendChild(document.createTextNode(' ')); actions.appendChild(del);
+      tr.appendChild(actions);
+      body.appendChild(tr);
+    });
+  }
+  var presetEl = document.getElementById('profile-preset');
+  if (presetEl) presetEl.addEventListener('change', function () {
+    if (!presetEl.value) return;
+    var parts = String(presetEl.value).split('|');
+    var printerName = parts[0], presetWatts = parts[1] || '';
+    var wattsEl = document.getElementById('watts');
+    if (wattsEl && presetWatts) wattsEl.value = presetWatts;
+    var nameEl2 = document.getElementById('profile-name');
+    if (nameEl2 && !nameEl2.value) nameEl2.value = printerName;
+    if (typeof recalc === 'function') recalc();
+    status('Preset loaded: ' + printerName + ' at ' + presetWatts + ' W. Check the wear, electricity and failure fields, then save the profile.');
+  });
+  var btn = document.getElementById('profile-save-btn');
+  if (btn) btn.addEventListener('click', function () {
+    if (!store()) { status('Saving is not available in this browser session. Your figures still calculate normally.'); return; }
+    var nameEl = document.getElementById('profile-name');
+    var name = (nameEl && nameEl.value || '').trim();
+    if (!name) { status('Give the printer a name first, so you can find it next visit.'); if (nameEl) nameEl.focus(); return; }
+    var inputs = {}; FIELDS.forEach(function (f) { inputs[f] = val(f); });
+    var entry = { name: name, inputs: inputs };
+    var list = loadAll();
+    var existing = -1;
+    list.forEach(function (p, i) { if (p.name.toLowerCase() === name.toLowerCase()) existing = i; });
+    if (existing >= 0) list[existing] = entry; else list.push(entry);
+    if (!saveAll(list)) { status('Could not save printer "' + name + '": this browser refused the write (storage may be full or blocked). Your profiles have not changed.'); return; } render();
+    status(existing >= 0 ? 'Updated printer "' + name + '" with the current figures.' : 'Saved printer "' + name + '". Load it before costing a print on that machine.');
   });
   render();
 })();

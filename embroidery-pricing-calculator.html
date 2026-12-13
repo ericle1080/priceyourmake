@@ -103,7 +103,9 @@
 <div class="result-row"><span>True cost per item</span><span class="val" id="r-cost">-</span></div>
 <div class="result-row total"><span>Price per item</span><span class="val" id="r-price">-</span></div>
 <div class="result-row"><span>Profit per item after costs &amp; fees</span><span class="val" id="r-profit">-</span></div>
+<div class="result-row"><span>Implied price per 1,000 stitches</span><span class="val" id="r-stitchrate">-</span></div>
 <div class="result-row"><span><strong>Batch quote: <span id="r-qty">-</span> items</strong></span><span class="val" id="r-batch">-</span></div>
+<p class="small">The implied price per 1,000 stitches is the figure other embroiderers quote by, so you can compare this price with a per-stitch rate card without redoing the maths. It moves with quantity because the setup cost is spread across the order.</p>
 <p class="small">Watch the setup line as you change the quantity. It is $25.00 on a single item and $2.08 across twelve, which is why one-off custom work cannot be priced from a bulk price list.</p>
 <div class="bb" id="bb" hidden>
 <p class="bb-title">Where the price goes</p>
@@ -143,7 +145,8 @@
 <div class="formula">Thread per item = (stitch count ÷ 1,000) × thread cost per 1,000 stitches<br>
 Cost per item = blank + thread + stabiliser + other materials + packaging + machine time + hands-on labour + (setup ÷ quantity) + overhead<br>
 Price per item = (cost per item + fixed fee ÷ quantity) ÷ (1 − margin − fee %)<br>
-Batch quote = price × quantity, raised to the minimum order charge if it falls below it</div>
+Batch quote = price × quantity, raised to the minimum order charge if it falls below it<br>
+Implied price per 1,000 stitches = price per item ÷ stitch count × 1,000</div>
 <p>Quote per item, charge per order.</p><p>The per-item price is the unit of comparison; the batch quote is what the customer pays, and the two only agree because the setup cost and the per-order fee are spread across the quantity first.</p><p>Quote a single cap from a price worked out on a run of fifty and the setup cost comes out of your pocket.</p>
 
 </details>
@@ -204,6 +207,8 @@ function recalc() {
   setMoney('r-cost', cost);
   setMoney('r-price', price);
   setMoney('r-profit', profit);
+  const stitchRate = (isFinite(price) && stitches > 0) ? price / stitches * 1000 : NaN;
+  setMoney('r-stitchrate', stitchRate);
   setText('r-qty', qty.toLocaleString('en-US'));
   setMoney('r-batch', batch);
   const warn = document.getElementById('warn');
