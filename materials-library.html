@@ -82,7 +82,6 @@
 <div class="result-row"><span>Stock status</span><span class="val" id="r-status">-</span></div>
 <div class="warn" id="warn"></div>
 <p class="small">Take the cost of the amount used into your trade calculator as the materials figure for that product.</p>
-<p class="small updated-line">Last updated December 2026.</p>
 </section>
 </div>
 
@@ -100,19 +99,26 @@
 
 <p class="estimate-note"><strong>Estimates only.</strong> This tool does arithmetic on the figures you enter. Check pack prices against your own receipts before you rely on a costing.</p>
 
-<h2>How the materials formula works</h2>
+<section class="panel" aria-label="Related calculators" style="margin:24px 0">
+<h3 style="margin-top:0">Related calculators</h3>
+<p class="small"><strong>Material costed, put it to work.</strong> Price a product in the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>. Then cost a whole batch in the <a href="overhead-calculator.html">Overhead Allocator and Batch Cost Calculator</a>, and cost a recipe in the <a href="recipe-cost-calculator.html">Recipe Cost Calculator</a>.</p>
+</section>
+
+<details class="ref"><summary>How the materials formula works</summary>
 <div class="formula">Cost per base unit = pack price ÷ pack size converted to base units (g, ml, cm or each)<br>
 Cost of an amount = cost per base unit × amount used, converted to the same base unit<br>
 Stock status = Reorder at or below the reorder point, Low at or below twice the point, OK above it</div>
 <p>Pack prices are what you actually paid, and most products use only part of a pack. The conversion is where home costings drift: a price per kilogram typed into a grams field overstates a material a thousandfold.</p>
 <p>This library converts within a family only. Grams convert to kilograms, millilitres to litres, centimetres to metres, and it will not pretend a gram is a millilitre.</p>
 
-<h2>Worked example</h2>
+</details>
+<details class="ref"><summary>Worked example</summary>
 <p>Soy wax flakes cost <strong>$24.00 for 500 g</strong>, which is $24.00 ÷ 500 = <strong>$0.048 per gram</strong>.</p>
 <p>Per 100 g that is $4.80, and per kilogram $48.00. A candle using 35 g carries 35 × $0.048 = <strong>$1.68 of wax</strong>.</p>
 <p>Cost the same candle from the pack price without converting, and the wax line alone can swallow the whole price.</p>
 
-<h2>Common materials mistakes</h2>
+</details>
+<details class="ref"><summary>Common materials mistakes</summary>
 <h3>1. Costing from the shelf price of a new pack</h3>
 <p>Use the price you paid for the pack you are using. A replacement price belongs in the library the day you buy the replacement, not before.</p>
 <h3>2. Mixing units inside one costing</h3>
@@ -120,9 +126,9 @@ Stock status = Reorder at or below the reorder point, Low at or below twice the 
 <h3>3. One price, remembered forever</h3>
 <p>Pack prices move. The checked date on each entry is there so a two year old price looks like what it is.</p>
 
-<section class="faq"><h2>Frequently asked questions</h2><h3>How do I work out cost per gram from a pack price?</h3><p>Divide the pack price by the pack size in grams. A $24 pack of 500 g costs $0.048 per gram, so 35 g in a candle costs $1.68. For kilograms, divide by 1,000 to get the price per gram first, then multiply by the grams you use.</p><h3>Where are my materials stored?</h3><p>In your own browser, on your own device, in local storage. Nothing is sent anywhere and there is no account. Clearing your browser data deletes the library, and it does not follow you to another device.</p><h3>Why keep a materials library instead of costing each product from scratch?</h3><p>Because pack prices change once and products use them many times. Update the pack price in the library and every costing you redo starts from the current figure, instead of an old price buried in one product's notes.</p><h3>When should I reorder a material?</h3><p>Set a reorder point at the amount you use in the time a delivery takes, plus a small buffer. The library flags a material Low when stock falls to twice that point, and Reorder when it reaches the point itself, so you order before you run out mid-batch.</p></section>
+</details>
+<details class="ref"><summary>Frequently asked questions</summary><h3>How do I work out cost per gram from a pack price?</h3><p>Divide the pack price by the pack size in grams. A $24 pack of 500 g costs $0.048 per gram, so 35 g in a candle costs $1.68. For kilograms, divide by 1,000 to get the price per gram first, then multiply by the grams you use.</p><h3>Where are my materials stored?</h3><p>In your own browser, on your own device, in local storage. Nothing is sent anywhere and there is no account. Clearing your browser data deletes the library, and it does not follow you to another device.</p><h3>Why keep a materials library instead of costing each product from scratch?</h3><p>Because pack prices change once and products use them many times. Update the pack price in the library and every costing you redo starts from the current figure, instead of an old price buried in one product's notes.</p><h3>When should I reorder a material?</h3><p>Set a reorder point at the amount you use in the time a delivery takes, plus a small buffer. The library flags a material Low when stock falls to twice that point, and Reorder when it reaches the point itself, so you order before you run out mid-batch.</p></details>
 <div class="note"><strong>Next step.</strong> Cost a product with the library figures in the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>, or cost a whole batch in the <a href="overhead-calculator.html">Overhead Allocator and Batch Cost Calculator</a>.</div>
-<p class="small">Last updated: December 2026.</p>
 </main>
 
 <footer class="site"><div class="wrap">

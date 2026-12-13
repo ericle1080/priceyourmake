@@ -54,6 +54,8 @@
 <input type="number" inputmode="decimal" id="stones" value="8" min="0" step="0.01">
 <label for="findings">Findings per piece: clasps, ear wires, chain, jump rings ($)</label>
 <input type="number" inputmode="decimal" id="findings" value="2.50" min="0" step="0.01">
+<label for="wastepct">Waste allowance on metal, stones and findings: offcuts, filings, breakage (%)</label>
+<input type="number" inputmode="decimal" id="wastepct" value="0" min="0" max="90" step="0.5">
 <label for="other">Other materials per piece: wire, solder, stringing, consumables ($)</label>
 <input type="number" inputmode="decimal" id="other" value="1.50" min="0" step="0.01">
 <details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
@@ -87,7 +89,8 @@
 <section class="panel results" aria-live="polite" aria-label="Jewellery results">
 <h3 style="margin-top:0">Your numbers</h3>
 <div class="result-row"><span>Metal cost per piece</span><span class="val" id="r-metal">-</span></div>
-<div class="result-row"><span>All components per piece: metal, stones, findings and other materials</span><span class="val" id="r-components">-</span></div>
+<div class="result-row"><span>Waste allowance per piece</span><span class="val" id="r-waste">-</span></div>
+<div class="result-row"><span>All components per piece: metal, stones, findings, waste and other materials</span><span class="val" id="r-components">-</span></div>
 <div class="result-row"><span>Your labour per piece</span><span class="val" id="r-labour">-</span></div>
 <div class="result-row"><span>True cost per piece</span><span class="val" id="r-cost">-</span></div>
 <div class="result-row"><span>Selling fees at the retail price</span><span class="val" id="r-fees">-</span></div>
@@ -126,10 +129,11 @@
 
 <details class="ref"><summary>How the jewellery formula works</summary>
 <div class="formula">Metal cost = grams used × price per gram at replacement cost<br>
-True cost = metal + stones + findings + other materials + labour + packaging + overhead share<br>
+Waste allowance = waste % × (metal + stones + findings)<br>
+True cost = metal + stones + findings + waste allowance + other materials + labour + packaging + overhead share<br>
 Retail price = (true cost + fixed fee) ÷ (1 − target margin − fee %)<br>
 Wholesale profit = wholesale price − true cost (wholesale here is sold direct, so no channel fee is taken out)</div>
-<p>Two choices in this formula matter more than the arithmetic.</p><p>The first is replacement cost for metal: silver and gold move, and a price built on what you paid for stock two years ago quietly donates the difference to the buyer. The second is costing components separately.</p><p>A design that swaps a $2 finding for an $8 stone changes its true cost by $6; a single materials lump hides that until the profit is already gone.</p>
+<p>Two choices in this formula matter more than the arithmetic.</p><p>The first is replacement cost for metal: silver and gold move, and a price built on what you paid for stock two years ago quietly donates the difference to the buyer. The second is costing components separately.</p><p>A design that swaps a $2 finding for an $8 stone changes its true cost by $6; a single materials lump hides that until the profit is already gone.</p><p>The waste allowance covers the metal, stones and findings that never reach the customer: offcuts, filings, a cracked stone, a jump ring that springs away. Fabricated work usually wastes about 5 percent, casting about 8 to 12 percent, and wrapped-loop work can reach 15 percent. It starts at 0 here, so the worked example below is unchanged until you enter your own figure.</p>
 
 </details>
 <details class="ref"><summary>Worked example</summary>
@@ -163,8 +167,9 @@ Wholesale profit = wholesale price − true cost (wholesale here is sold direct,
 function recalc() {
   const metal = num('metalweight') * num('metalprice'), stones = num('stones'),
         findings = num('findings'), other = num('other'),
+        waste = (metal + stones + findings) * num('wastepct') / 100,
         labour = num('minutes') / 60 * num('rate'),
-        components = metal + stones + findings + other,
+        components = metal + stones + findings + waste + other,
         cost = components + labour + num('packaging') + num('overhead'),
         margin = num('margin') / 100, feepct = num('feepct') / 100,
         fixedfee = num('fixedfee'), wholesalepct = num('wholesalepct') / 100;
@@ -175,6 +180,7 @@ function recalc() {
   const wholesale = isFinite(price) ? price * wholesalepct : NaN;
   const wsProfit = isFinite(price) ? wholesale - cost : NaN;
   setMoney('r-metal', metal);
+  setMoney('r-waste', waste);
   setMoney('r-components', components);
   setMoney('r-labour', labour);
   setMoney('r-cost', cost);
@@ -199,7 +205,7 @@ function recalc() {
 try {
   if (typeof URLSearchParams !== 'undefined' && window.location && window.location.search) {
     var q = new URLSearchParams(window.location.search);
-    ['metalweight', 'metalprice', 'stones', 'findings', 'other', 'minutes', 'rate', 'packaging', 'overhead', 'margin', 'feepct', 'fixedfee', 'wholesalepct'].forEach(function (id) {
+    ['metalweight', 'metalprice', 'stones', 'findings', 'wastepct', 'other', 'minutes', 'rate', 'packaging', 'overhead', 'margin', 'feepct', 'fixedfee', 'wholesalepct'].forEach(function (id) {
       var v = q.get(id), e = document.getElementById(id);
       if (v !== null && e && isFinite(parseFloat(v))) e.value = v;
     });
@@ -212,7 +218,7 @@ initCalculator(recalc);
   // Saved jewellery pieces (ERIC-NOTES note 4, rolled out from Product Pricing, Cake, Soap, Resin, Candle, Embroidery, 3D Print, Crochet and Pottery):
   // persist the calculator's inputs in this browser's local storage only.
   var KEY = 'pym-saved-jewellery-v1';
-  var FIELDS = ['currency', 'metalweight', 'metalprice', 'stones', 'findings', 'other', 'minutes', 'rate', 'packaging', 'overhead', 'margin', 'channel', 'feepct', 'fixedfee', 'wholesalepct'];
+  var FIELDS = ['currency', 'metalweight', 'metalprice', 'stones', 'findings', 'wastepct', 'other', 'minutes', 'rate', 'packaging', 'overhead', 'margin', 'channel', 'feepct', 'fixedfee', 'wholesalepct'];
   function store() { try { return window.localStorage || null; } catch (e) { return null; } }
   function loadAll() {
     var s = store(); if (!s) return [];
