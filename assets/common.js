@@ -8,7 +8,8 @@ function fmt(n) {
   // Round half-up to cents with a tiny epsilon: raw float arithmetic stores
   // e.g. 0.225 as 0.22499999…, which would otherwise display as $0.22.
   const r = Math.round((n + Math.sign(n) * 1e-6) * 100) / 100;
-  return currencySymbol + r.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const body = Math.abs(r).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return (r < 0 ? '-' : '') + currencySymbol + body;
 }
 function num(id) {
   const el = document.getElementById(id);
@@ -19,7 +20,11 @@ function setText(id, txt) {
   const el = document.getElementById(id);
   if (el) el.textContent = txt;
 }
-function setMoney(id, n) { setText(id, fmt(n)); }
+function setMoney(id, n) {
+  setText(id, fmt(n));
+  const el = document.getElementById(id);
+  if (el && el.classList) el.classList.toggle('neg', isFinite(n) && n < 0);
+}
 // Country-dependent selling-channel presets (ERIC-NOTES notes 2 and 3).
 // Fees checked December 2026 against the platforms' published rates:
 // eBay AU small-seller and Pro Starter rates and Madeit no-commission from
@@ -54,7 +59,6 @@ const PYM_CHANNEL_SETS = {
     ['square-au', 'Square, in person (Australia): 1.6%', 1.6, 0],
     ['shopify-au', 'Shopify, Basic plan with Shopify Payments: 1.7% + $0.30 (the monthly plan cost is overhead, not a per-sale fee)', 1.7, 0.30],
     ['woo-au', 'WooCommerce, with WooPayments: 1.75% + $0.30 (hosting is overhead, not a per-sale fee)', 1.75, 0.30],
-    ['bigcartel-au', 'Big Cartel, checkout via Stripe: 1.65% + $0.30 (Big Cartel charges no transaction fee; its plan cost is overhead)', 1.65, 0.30],
     ['facebook-au', 'Facebook Marketplace: no Meta fee (checkout with shipping is not available in Australia; postage and payment are arranged with the buyer outside Marketplace)', 0, 0],
     ['card', 'Market / in person, other card reader: 1.9%', 1.9, 0]
   ],
@@ -73,7 +77,6 @@ const PYM_CHANNEL_SETS = {
     ['folksy', 'Folksy: about 8.7% + \u00a30.38 (commission with VAT, card processing and listing fee combined)', 8.7, 0.38],
     ['noths', 'Not On The High Street: about 30% (25% commission plus VAT, as reported)', 30, 0],
     ['shopify-gb', 'Shopify, Basic plan with Shopify Payments: 2% + \u00a30.25 (the monthly plan cost is overhead, not a per-sale fee)', 2, 0.25],
-    ['bigcartel-gb', 'Big Cartel, checkout via Stripe: 1.5% + \u00a30.20 (Big Cartel charges no transaction fee; its plan cost is overhead)', 1.5, 0.20],
     ['card', 'Market / in person, card reader: 1.9%', 1.9, 0]
   ]
 };
