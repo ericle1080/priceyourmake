@@ -28,7 +28,16 @@ function setMoney(id, n) { setText(id, fmt(n)); }
 // from the platforms' published US rates; Folksy 6% + VAT commission plus
 // Stripe 1.5% + 20p and the 15p + VAT listing fee from Folksy's fees policy
 // (combined here as about 8.7% + 0.38); Not On The High Street 25%
-// commission plus VAT as reported from its seller terms. Every rate stays
+// commission plus VAT as reported from its seller terms.
+// Added 15/12/2026 (notes 2 and 3 remainder): Shopify Payments Basic
+// (AU 1.7% + $0.30, US 2.9% + $0.30, GB 2% + 25p, from Shopify's pricing
+// pages), WooPayments (AU 1.75% + $0.30, US 2.9% + $0.30, from
+// WooCommerce's fee schedule), Big Cartel checkout via Stripe (AU 1.65% +
+// $0.30, US 2.9% + $0.30, GB 1.5% + 20p; Big Cartel itself charges no
+// transaction fee), and Facebook Marketplace shipped orders (10%, with a
+// minimum fee the preset cannot model; local pickup has no Meta fee).
+// Monthly plan costs for Shopify, WooCommerce hosting and Big Cartel are
+// overhead, not a per-sale fee, and the labels say so. Every rate stays
 // editable in the fee fields below the selector.
 const PYM_CHANNEL_SETS = {
   AU: [
@@ -37,18 +46,28 @@ const PYM_CHANNEL_SETS = {
     ['ebay-au-pro', 'eBay AU, Pro Starter: 13.4% + $0.30', 13.4, 0.30],
     ['madeit', 'Madeit: no commission (payment processing is on top; add it in the fee fields if you know yours)', 0, 0],
     ['square-au', 'Square, in person (Australia): 1.6%', 1.6, 0],
+    ['shopify-au', 'Shopify, Basic plan with Shopify Payments: 1.7% + $0.30 (the monthly plan cost is overhead, not a per-sale fee)', 1.7, 0.30],
+    ['woo-au', 'WooCommerce, with WooPayments: 1.75% + $0.30 (hosting is overhead, not a per-sale fee)', 1.75, 0.30],
+    ['bigcartel-au', 'Big Cartel, checkout via Stripe: 1.65% + $0.30 (Big Cartel charges no transaction fee; its plan cost is overhead)', 1.65, 0.30],
+    ['facebook-au', 'Facebook Marketplace, shipped order: 10% (a minimum fee applies on small orders; local pickup has no Meta fee)', 10, 0],
     ['card', 'Market / in person, other card reader: 1.9%', 1.9, 0]
   ],
   US: [
     ['etsy', 'Etsy: 9.5% + $0.45', 9.5, 0.45],
     ['ebay-us', 'eBay (US): 13.6% + $0.40', 13.6, 0.40],
     ['amazon-handmade', 'Amazon Handmade: 15%', 15, 0],
+    ['shopify-us', 'Shopify, Basic plan with Shopify Payments: 2.9% + $0.30 (the monthly plan cost is overhead, not a per-sale fee)', 2.9, 0.30],
+    ['woo-us', 'WooCommerce, with WooPayments: 2.9% + $0.30 (hosting is overhead, not a per-sale fee)', 2.9, 0.30],
+    ['bigcartel-us', 'Big Cartel, checkout via Stripe: 2.9% + $0.30 (Big Cartel charges no transaction fee; its plan cost is overhead)', 2.9, 0.30],
+    ['facebook-us', 'Facebook Marketplace, shipped order: 10% (a minimum fee applies on small orders; local pickup has no Meta fee)', 10, 0],
     ['card', 'Market / in person, card reader: 1.9%', 1.9, 0]
   ],
   GB: [
     ['etsy', 'Etsy: 9.5% + \u00a30.45', 9.5, 0.45],
     ['folksy', 'Folksy: about 8.7% + \u00a30.38 (commission with VAT, card processing and listing fee combined)', 8.7, 0.38],
     ['noths', 'Not On The High Street: about 30% (25% commission plus VAT, as reported)', 30, 0],
+    ['shopify-gb', 'Shopify, Basic plan with Shopify Payments: 2% + \u00a30.25 (the monthly plan cost is overhead, not a per-sale fee)', 2, 0.25],
+    ['bigcartel-gb', 'Big Cartel, checkout via Stripe: 1.5% + \u00a30.20 (Big Cartel charges no transaction fee; its plan cost is overhead)', 1.5, 0.20],
     ['card', 'Market / in person, card reader: 1.9%', 1.9, 0]
   ]
 };

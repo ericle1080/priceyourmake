@@ -297,8 +297,17 @@ document.addEventListener('error', function (e) {
   var t = e.target;
   if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
     t.dataset.pymRetry = '1';
+    var bump = function (u) { return u + (u.indexOf('?') === -1 ? '?r=1' : '&r=1'); };
+    var ss = t.getAttribute('srcset');
+    if (ss) {
+      t.setAttribute('srcset', ss.split(',').map(function (part) {
+        var bits = part.trim().split(/\s+/);
+        if (bits[0]) { bits[0] = bump(bits[0]); }
+        return bits.join(' ');
+      }).join(', '));
+    }
     var src = t.getAttribute('src');
-    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+    if (src) { t.src = bump(src); }
   }
 }, true);
 </script>

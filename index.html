@@ -44,9 +44,9 @@
 </section>
 <section class="trust-strip" aria-label="What you get">
 <div class="stat"><span class="stat-num">20</span><span class="stat-label">free calculators</span></div>
-<div class="stat"><span class="stat-num">0</span><span class="stat-label">sign-ups needed</span></div>
-<div class="stat"><span class="stat-num">0</span><span class="stat-label">data sent from your browser</span></div>
-<div class="stat"><span class="stat-num">100%</span><span class="stat-label">of formulas shown on the page</span></div>
+<div class="stat"><span class="stat-num">9</span><span class="stat-label">trades covered, from cakes to 3D printing</span></div>
+<div class="stat"><span class="stat-num">3</span><span class="stat-label">countries with local marketplace fees built in</span></div>
+<div class="stat"><span class="stat-num">A$15</span><span class="stat-label">the Cake Workbook, once, no subscription</span></div>
 </section>
 
 <h2 id="trades">Start with your trade</h2>
@@ -252,8 +252,17 @@ document.addEventListener('error', function (e) {
   var t = e.target;
   if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
     t.dataset.pymRetry = '1';
+    var bump = function (u) { return u + (u.indexOf('?') === -1 ? '?r=1' : '&r=1'); };
+    var ss = t.getAttribute('srcset');
+    if (ss) {
+      t.setAttribute('srcset', ss.split(',').map(function (part) {
+        var bits = part.trim().split(/\s+/);
+        if (bits[0]) { bits[0] = bump(bits[0]); }
+        return bits.join(' ');
+      }).join(', '));
+    }
     var src = t.getAttribute('src');
-    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+    if (src) { t.src = bump(src); }
   }
 }, true);
 </script>
