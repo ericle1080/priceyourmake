@@ -103,9 +103,11 @@
 <div class="result-row"><span>True cost per item</span><span class="val" id="r-cost">-</span></div>
 <div class="result-row total"><span>Price per item</span><span class="val" id="r-price">-</span></div>
 <div class="result-row"><span>Profit per item after costs &amp; fees</span><span class="val" id="r-profit">-</span></div>
-<div class="result-row"><span>Implied price per 1,000 stitches</span><span class="val" id="r-stitchrate">-</span></div>
+<div class="result-row"><span>All-in price per 1,000 stitches (garment included)</span><span class="val" id="r-stitchrate">-</span></div>
+<div class="result-row"><span>Stitching-only price per 1,000 stitches (garment excluded)</span><span class="val" id="r-stitchonly">-</span></div>
 <div class="result-row"><span><strong>Batch quote: <span id="r-qty">-</span> items</strong></span><span class="val" id="r-batch">-</span></div>
-<p class="small">The implied price per 1,000 stitches is the figure other embroiderers quote by, so you can compare this price with a per-stitch rate card without redoing the maths. It moves with quantity because the setup cost is spread across the order.</p>
+<p class="small">The all-in price per 1,000 stitches is the full price per item divided by the stitch count. It includes the blank garment, materials, time, overhead, selling fees and margin, so it is not an embroidery-only rate. Rate cards that quote per 1,000 stitches often cover the stitching alone, with the garment supplied or charged separately. Compare this figure only with an all-in quote on the same basis, or add the garment and other items the other quote leaves out before comparing. It moves with quantity because the setup cost is spread across the order.</p>
+<p class="small">The stitching-only price per 1,000 stitches takes the garment line out of the price per item before dividing by the stitch count. Everything else stays in: thread, stabiliser, other materials, packaging, machine time, labour, the setup cost spread across the order, overhead, selling fees and margin. That is the figure to compare with a stitching-only rate card, or to quote when a customer supplies their own garments, with one caution: a customer-supplied garment you damage cannot be replaced from your own stock, so many shops add a risk premium on top of this figure for that work.</p>
 <p class="small">Watch the setup line as you change the quantity. It is $25.00 on a single item and $2.08 across twelve, which is why one-off custom work cannot be priced from a bulk price list.</p>
 <div class="bb" id="bb" hidden>
 <p class="bb-title">Where the price goes</p>
@@ -146,13 +148,14 @@
 Cost per item = blank + thread + stabiliser + other materials + packaging + machine time + hands-on labour + (setup ÷ quantity) + overhead<br>
 Price per item = (cost per item + fixed fee ÷ quantity) ÷ (1 − margin − fee %)<br>
 Batch quote = price × quantity, raised to the minimum order charge if it falls below it<br>
-Implied price per 1,000 stitches = price per item ÷ stitch count × 1,000</div>
+All-in price per 1,000 stitches = price per item ÷ stitch count × 1,000 (the price per item includes the garment and every other cost above, so this is not a stitching-only rate)<br>
+Stitching-only price per 1,000 stitches = (price per item − blank garment ÷ (1 − margin − fee %)) ÷ stitch count × 1,000 (the garment line is taken out grossed through the same margin and fee percentage; every other cost, the selling fees and the margin stay in)</div>
 <p>Quote per item, charge per order.</p><p>The per-item price is the unit of comparison; the batch quote is what the customer pays, and the two only agree because the setup cost and the per-order fee are spread across the quantity first.</p><p>Quote a single cap from a price worked out on a run of fifty and the setup cost comes out of your pocket.</p>
 
 </details>
 
 <details class="ref"><summary>Worked example</summary>
-<p>A sweatshirt order of 12, design of 8,500 stitches: blank $12.00, thread 8.5 × $0.85 = $7.23, stabiliser $0.35, other materials $0.20, packaging $0.85.</p><p>Machine time 18 minutes at $12/hour = $3.60, hands-on 12 minutes at $22/hour = $4.40, setup $25 spread over 12 = $2.08, overhead $0.75.</p><p><strong>True cost per item: $31.46.</strong> At a 30% margin with Etsy fees, the price is <strong>$52.06 per item</strong> and the batch quote is <strong>$624.71</strong>.</p><p>The same design as a one-off: setup alone adds $25 to the cost, and the minimum order charge starts to matter.</p>
+<p>A sweatshirt order of 12, design of 8,500 stitches: blank $12.00, thread 8.5 × $0.85 = $7.23, stabiliser $0.35, other materials $0.20, packaging $0.85.</p><p>Machine time 18 minutes at $12/hour = $3.60, hands-on 12 minutes at $22/hour = $4.40, setup $25 spread over 12 = $2.08, overhead $0.75.</p><p><strong>True cost per item: $31.46.</strong> At a 30% margin with Etsy fees, the price is <strong>$52.06 per item</strong> and the batch quote is <strong>$624.71</strong>.</p><p>Per 1,000 stitches, that price is $6.12 all-in with the garment included, and $3.79 with the garment line taken out, the stitching-only figure to compare with a rate card.</p><p>The same design as a one-off: setup alone adds $25 to the cost, and the minimum order charge starts to matter.</p>
 
 </details>
 
@@ -209,6 +212,9 @@ function recalc() {
   setMoney('r-profit', profit);
   const stitchRate = (isFinite(price) && stitches > 0) ? price / stitches * 1000 : NaN;
   setMoney('r-stitchrate', stitchRate);
+  const stitchOnlyPrice = denom > 0 ? (cost - blank + fixedfee / qty) / denom : NaN;
+  const stitchOnlyRate = (isFinite(stitchOnlyPrice) && stitches > 0) ? stitchOnlyPrice / stitches * 1000 : NaN;
+  setMoney('r-stitchonly', stitchOnlyRate);
   setText('r-qty', qty.toLocaleString('en-US'));
   setMoney('r-batch', batch);
   const warn = document.getElementById('warn');
