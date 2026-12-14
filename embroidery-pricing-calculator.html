@@ -90,6 +90,8 @@
 <input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
 <label for="fixedfee">Fixed fee per sale ($: per order, not per item)</label>
 <input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
+<label for="minpiece">Minimum charge per piece ($: 0 for none)</label>
+<input type="number" inputmode="decimal" id="minpiece" value="0" min="0" step="1">
 <label for="mincharge">Minimum order charge ($: 0 for none)</label>
 <input type="number" inputmode="decimal" id="mincharge" value="60" min="0" step="1">
 </details>
@@ -147,7 +149,7 @@
 <div class="formula">Thread per item = (stitch count ÷ 1,000) × thread cost per 1,000 stitches<br>
 Cost per item = blank + thread + stabiliser + other materials + packaging + machine time + hands-on labour + (setup ÷ quantity) + overhead<br>
 Price per item = (cost per item + fixed fee ÷ quantity) ÷ (1 − margin − fee %)<br>
-Batch quote = price × quantity, raised to the minimum order charge if it falls below it<br>
+Batch quote = price × quantity. Two minimums apply in order: the price per piece is first raised to your minimum charge per piece if it falls below it, then the batch quote is raised to your minimum order charge if it falls below that. The per-piece minimum covers tiny designs that still take hooping time; the order minimum covers setup on small orders. When either minimum applies, the price per item shown is the effective amount charged per item, the selling fees are worked out on the amount actually charged, and the profit per item is that effective price less those fees and the true cost per item, so the per-item figures reconcile with the batch quote<br>
 All-in price per 1,000 stitches = price per item ÷ stitch count × 1,000 (the price per item includes the garment and every other cost above, so this is not a stitching-only rate)<br>
 Stitching-only price per 1,000 stitches = (price per item − blank garment ÷ (1 − margin − fee %)) ÷ stitch count × 1,000 (the garment line is taken out grossed through the same margin and fee percentage; every other cost, the selling fees and the margin stay in)</div>
 <p>Quote per item, charge per order.</p><p>The per-item price is the unit of comparison; the batch quote is what the customer pays, and the two only agree because the setup cost and the per-order fee are spread across the quantity first.</p><p>Quote a single cap from a price worked out on a run of fifty and the setup cost comes out of your pocket.</p>
@@ -166,8 +168,8 @@ Stitching-only price per 1,000 stitches = (price per item − blank garment ÷ (
 <p>Setup is a real cost, whether you digitise in-house (your time) or buy it in (a fee).</p><p>Spread it over the order and say so in the quote, customers accept a setup line far more readily than a mysteriously expensive first item.</p>
 <h3>3. Counting machine time as free because you can do other things</h3>
 <p>The machine is wearing, using power and occupying the slot another job could fill. A modest hourly machine rate, $10–15 is typical for a single-head home machine, keeps the cost honest.</p>
-<h3>4. No minimum order charge</h3>
-<p>One custom cap takes the same hooping, setup and packing effort as the first of a dozen. Without a minimum, single-item orders pay the least for the most setup-heavy work you do.</p>
+<h3>4. No minimum charges</h3>
+<p>One custom cap takes the same hooping, setup and packing effort as the first of a dozen. Without minimums, single-item orders pay the least for the most setup-heavy work you do. Working shops usually run two: a minimum per piece, so a tiny design still pays for its hooping, and a minimum per order, so a small job still covers its setup.</p>
 
 </details>
 
@@ -191,19 +193,23 @@ function recalc() {
         minutes = num('minutes'), rate = num('rate'), setup = num('setup'),
         qty = Math.max(num('qty'), 1), overhead = num('overhead'),
         margin = num('margin') / 100, feepct = num('feepct') / 100,
-        fixedfee = num('fixedfee'), mincharge = num('mincharge');
+        fixedfee = num('fixedfee'), mincharge = num('mincharge'), minpiece = num('minpiece');
   const thread = stitches / 1000 * threadrate;
   const machine = machinemin / 60 * machinerate;
   const labour = minutes / 60 * rate;
   const setupPer = setup / qty;
   const cost = blank + thread + stabiliser + other + packaging + machine + labour + setupPer + overhead;
   const denom = 1 - margin - feepct;
-  const price = denom > 0 ? (cost + fixedfee / qty) / denom : NaN;
-  const feesItem = isFinite(price) ? price * feepct + fixedfee / qty : NaN;
-  const profit = isFinite(price) ? price - feesItem - cost : NaN;
-  let batch = isFinite(price) ? price * qty : NaN;
+  const calcPrice = denom > 0 ? (cost + fixedfee / qty) / denom : NaN;
+  let pieceApplied = false;
+  let effPrice = calcPrice;
+  if (isFinite(effPrice) && minpiece > 0 && effPrice < minpiece) { effPrice = minpiece; pieceApplied = true; }
+  let batch = isFinite(effPrice) ? effPrice * qty : NaN;
   let minApplied = false;
   if (isFinite(batch) && mincharge > 0 && batch < mincharge) { batch = mincharge; minApplied = true; }
+  const price = minApplied ? batch / qty : effPrice;
+  const feesItem = isFinite(price) ? batch * feepct / qty + fixedfee / qty : NaN;
+  const profit = isFinite(price) ? price - feesItem - cost : NaN;
   setMoney('r-thread', thread);
   setMoney('r-machine', machine);
   setMoney('r-setup', setupPer);
@@ -212,7 +218,7 @@ function recalc() {
   setMoney('r-profit', profit);
   const stitchRate = (isFinite(price) && stitches > 0) ? price / stitches * 1000 : NaN;
   setMoney('r-stitchrate', stitchRate);
-  const stitchOnlyPrice = denom > 0 ? (cost - blank + fixedfee / qty) / denom : NaN;
+  const stitchOnlyPrice = denom > 0 ? ((minApplied || pieceApplied) ? price - blank / denom : (cost - blank + fixedfee / qty) / denom) : NaN;
   const stitchOnlyRate = (isFinite(stitchOnlyPrice) && stitches > 0) ? stitchOnlyPrice / stitches * 1000 : NaN;
   setMoney('r-stitchonly', stitchOnlyRate);
   setText('r-qty', qty.toLocaleString('en-US'));
@@ -223,9 +229,13 @@ function recalc() {
     warn.textContent = 'Target margin plus selling fees add up to 100% or more, so no price can deliver that margin. Lower the margin or the fee %.';
   } else { warn.style.display = 'none'; }
   const warnmin = document.getElementById('warnmin');
-  if (minApplied) {
+  if (minApplied || pieceApplied) {
     warnmin.style.display = 'block';
-    warnmin.textContent = 'The calculated batch quote falls below your minimum order charge, so the batch quote has been raised to ' + fmt(mincharge) + '. The per-item price above is unchanged. The difference is the minimum charge doing its job on a small order.';
+    let msg = '';
+    if (pieceApplied) { msg += 'The calculated price per piece falls below your minimum charge per piece, so the price per piece has been raised to ' + fmt(minpiece) + '. '; }
+    if (minApplied) { msg += 'The batch quote then falls below your minimum order charge, so the batch quote has been raised to ' + fmt(mincharge) + '. '; }
+    msg += 'The price per item, profit per item and per 1,000 stitch figures above are the effective figures at the amount actually charged, with selling fees worked out on that amount, so the per-item figures reconcile with the batch quote.';
+    warnmin.textContent = msg;
   } else { warnmin.style.display = 'none'; }
 }
 initCalculator(recalc);
@@ -270,7 +280,7 @@ initCalculator(recalc);
   // Saved embroidery pieces (ERIC-NOTES note 4, rolled out from Product Pricing, Cake, Soap, Resin and Candle):
   // persist the calculator's inputs in this browser's local storage only.
   var KEY = 'pym-saved-embroideries-v1';
-  var FIELDS = ['currency', 'blank', 'stitches', 'threadrate', 'stabiliser', 'other', 'packaging', 'machinemin', 'machinerate', 'minutes', 'rate', 'setup', 'qty', 'overhead', 'margin', 'channel', 'feepct', 'fixedfee', 'mincharge'];
+  var FIELDS = ['currency', 'blank', 'stitches', 'threadrate', 'stabiliser', 'other', 'packaging', 'machinemin', 'machinerate', 'minutes', 'rate', 'setup', 'qty', 'overhead', 'margin', 'channel', 'feepct', 'fixedfee', 'minpiece', 'mincharge'];
   function store() { try { return window.localStorage || null; } catch (e) { return null; } }
   function loadAll() {
     var s = store(); if (!s) return [];
