@@ -9,7 +9,7 @@ import base64, os, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
-SKIP_FILES = {"build.py", "pym-manifest.json", "wrangler.toml", "README.md"}
+SKIP_FILES = {"build.py", "pym-manifest.json", "wrangler.toml", "README.md", "QA_SETUP.md", "package.json", "QA_REPORT.md", "MANIFEST.json"}
 SKIP_DIRS = {".git", "site"}
 
 if os.path.exists(OUT):
