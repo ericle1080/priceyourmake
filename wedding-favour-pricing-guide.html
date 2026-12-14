@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Favour Pricing for Makers: Batch Time, Setup Fees and Order Sizes | PriceYourMake</title>
+<meta name="description" content="Price wedding favours from your own costs: time the batch, not the piece, spread the design setup fee across the order, and quote per favour at 50, 100 and 150 with your channel fee counted.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="theme-color" content="#FBF7F1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css?v=20261209-1">
+<link rel="canonical" href="https://priceyourmake.com/wedding-favour-pricing-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wedding Favour Pricing for Makers: Batch Time, Setup Fees and Order Sizes | PriceYourMake">
+<meta property="og:description" content="Time the batch, spread the setup fee across the order, and quote per favour at three order sizes with your channel fee counted.">
+<meta property="og:url" content="https://priceyourmake.com/wedding-favour-pricing-guide.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><img class="logo-icon" src="assets/logo-icon.svg" alt="" width="38" height="38"><span class="logo-word">Price<span>YourMake</span></span></a>
+<nav class="main" aria-label="Main">
+<a href="index.html#trades">Trades</a>
+<a href="pricing-calculators.html">Pricing Calculators</a>
+<a href="cost-calculators.html">Cost Calculators</a>
+<a href="etsy-fee-calculator.html">Etsy Fees</a>
+<a href="about.html">About</a>
+</nav></div></header>
+<main class="wrap" id="main">
+<h1>Wedding favour pricing for makers</h1>
+<p class="lede">Favours are made in batches and quoted by the hundred, so price them that way: time the batch, spread the setup fee across the order, and let the per favour price fall as the order grows.</p>
+<img class="hub-img" src="assets/img/wedding-favours.jpg" alt="Rows of small cream favour boxes tied with black ribbon bows and favour tags on a wedding table" width="1200" height="800" loading="lazy" srcset="assets/img/wedding-favours-480.jpg 480w, assets/img/wedding-favours-800.jpg 800w, assets/img/wedding-favours.jpg 1200w" sizes="(max-width:1152px) calc(100vw - 32px), 1088px">
+<p class="small"><a href="guides.html">All pricing guides</a></p>
+<h2>Price the order, not the piece</h2>
+<p>Two figures decide a favour quote, and neither is the cost of one jar or one bag. The first is your time, which runs per batch: setting up, pouring or filling in runs, and cleaning down take about the same minutes whether the order is 50 favours or 150. Timing one favour and multiplying by 150 charges the couple for setup time you only spend once, and it can price you out of the order. Timing one favour and forgetting the setup does the opposite.</p>
+<p>The second is the design setup fee: the label, tag or stamp you create once for this couple. Charge it once, spread across the order, so a bigger order carries it more cheaply per favour. That spread is the honest reason your per favour price can fall as the order grows, and the table below shows it in your own numbers.</p>
+<p class="small">The pre-filled figures are a worked example: a small candle favour with $1.20 of wax, wick and fragrance, $0.85 of jar, label and packaging, 30 minutes of setup per batch plus 2 minutes of hands-on time per favour at $20 an hour, a $35 design setup fee, 10% overhead and a 30% target margin, sold on Etsy. The fixed channel fee is charged once per order, so it is spread across the favours too.</p>
+<div class="calc">
+<section class="panel" aria-label="Wedding favour inputs">
+<label for="currency">Currency symbol</label>
+<select id="currency"><option value="$" selected>$ (USD/AUD)</option><option value="£">£ (GBP)</option><option value="€">€ (EUR)</option></select>
+<label for="materials">Materials per favour: wax, wick and fragrance, or your equivalent ($)</label>
+<input type="number" inputmode="decimal" id="materials" value="1.20" min="0" step="0.01">
+<label for="packaging">Container, label, tag and packaging per favour ($)</label>
+<input type="number" inputmode="decimal" id="packaging" value="0.85" min="0" step="0.01">
+<label for="qty">Favours in this order</label>
+<input type="number" inputmode="decimal" id="qty" value="100" min="1" step="1">
+<details class="opt"><summary>More inputs: open to fine-tune the rest</summary>
+<label for="setupminutes">Hands-on setup time per batch (minutes): set up, clean down, pack the order</label>
+<input type="number" inputmode="decimal" id="setupminutes" value="30" min="0" step="1">
+<label for="minutesperfavour">Hands-on time per favour (minutes): pour, fill, finish, tag</label>
+<input type="number" inputmode="decimal" id="minutesperfavour" value="2" min="0" step="0.5">
+<label for="rate">Your hourly rate ($)</label>
+<input type="number" inputmode="decimal" id="rate" value="20" min="0" step="0.01">
+<label for="setupfee">Design setup fee for this order: label, tag or stamp design ($)</label>
+<input type="number" inputmode="decimal" id="setupfee" value="35" min="0" step="0.01">
+<label for="overhead">Overhead share (% of the costs above)</label>
+<input type="number" inputmode="decimal" id="overhead" value="10" min="0" max="90" step="1">
+<label for="margin">Target margin (%)</label>
+<input type="number" inputmode="decimal" id="margin" value="30" min="0" max="90" step="1">
+<label for="channel">Selling channel</label>
+<select id="channel">
+<option value="custom">Custom: set fees myself</option>
+<option value="etsy" selected>Etsy: 9.5% + $0.45</option>
+<option value="card">Market / in person, card reader: 1.9% + $0</option>
+<option value="none">Direct / cash: no fees</option>
+</select>
+<p class="small" id="channel-note"></p>
+<label for="feepct">Selling fees (% of price)</label>
+<input type="number" inputmode="decimal" id="feepct" value="9.5" min="0" max="90" step="0.1">
+<label for="fixedfee">Fixed fee per order ($)</label>
+<input type="number" inputmode="decimal" id="fixedfee" value="0.45" min="0" step="0.01">
+<label for="depositpct">Deposit to hold the date (% of the order total)</label>
+<input type="number" inputmode="decimal" id="depositpct" value="50" min="0" max="100" step="1">
+</details>
+</section>
+<section class="panel results" aria-live="polite" aria-label="Wedding favour results">
+<h3 style="margin-top:0">Your numbers</h3>
+<div class="result-row"><span>Labour per favour, batch time spread across the order</span><span class="val" id="r-labour">-</span></div>
+<div class="result-row"><span>Design setup fee per favour</span><span class="val" id="r-setup">-</span></div>
+<div class="result-row"><span>True cost per favour</span><span class="val" id="r-cost">-</span></div>
+<div class="result-row"><span>Selling fees per favour at the quoted price</span><span class="val" id="r-fees">-</span></div>
+<div class="result-row total"><span>Price per favour at your target margin</span><span class="val" id="r-price">-</span></div>
+<div class="result-row"><span>Profit per favour at that price</span><span class="val" id="r-profit">-</span></div>
+<div class="result-row"><span>Order total at this order size</span><span class="val" id="r-order">-</span></div>
+<div class="result-row"><span>Deposit to hold the date</span><span class="val" id="r-deposit">-</span></div>
+<div class="result-row"><span>Price per favour at 50 favours</span><span class="val" id="r-t50">-</span></div>
+<div class="result-row"><span>Order total at 50 favours</span><span class="val" id="r-t50total">-</span></div>
+<div class="result-row"><span>Price per favour at 150 favours</span><span class="val" id="r-t150">-</span></div>
+<div class="result-row"><span>Order total at 150 favours</span><span class="val" id="r-t150total">-</span></div>
+<p class="small"><strong>Order size is the lever.</strong> On the worked example the same favour is $6.59 each at 50, $5.77 at 100 and $5.49 at 150, because the setup minutes and the design fee are spent once. Quote the tier the couple is actually ordering, and show the next tier as the saving it is.</p>
+<div class="warn" id="warn"></div>
+</section>
+</div>
+<h2>Take the deposit before you buy anything</h2>
+<p>Favours are personalised, so most of an order cannot be resold if the wedding is called off. Take a deposit, 50% is the common figure for custom wedding work, before you order jars, print labels or pour anything, and put the balance due date on the quote. On the worked example the deposit on a 100 favour order is $288.25 of a $576.50 total.</p>
+<p>Order a small overrun into your own costing, not the quote: a few spare favours for breakages and a late guest list change cost cents each at batch prices and save a second small batch at small batch prices.</p>
+<h2>Where favour orders sit in the wedding year</h2>
+<p>In Australia, October is the busiest wedding month, then March, November and September (Easy Weddings 2026 report, checked December 2026). Favours are a final detail: couples order them in the last few months before the day, once guest numbers settle. So the quoting season for autumn weddings runs through summer, and a favour price you can send the same day, at three order sizes, is the one that gets used while the couple is deciding.</p>
+<h2>My recommendation</h2>
+<p>Quote per favour at the order size asked for, with the setup fee and your batch time inside the price rather than added as surprises, and show the 50, 100 and 150 figures side by side. Couples budget favours per guest, commonly in the range of a few dollars each, so a quote that lands far above that range needs its working visible: materials, your time, and the design work, each on its own line.</p>
+<p>Making the favours themselves in batches bigger than one order? The <a href="overhead-calculator.html">Overhead Allocator and Batch Cost Calculator</a> costs a full batch down to cost per unit. The favour itself prices like any small product in the <a href="candle-cost-calculator.html">Candle Cost Calculator</a> or the <a href="soap-cost-calculator.html">Soap Cost Calculator</a>, and the cake for the same wedding is covered in the <a href="wedding-cake-pricing-guide.html">wedding cake pricing guide</a>.</p>
+<details class="ref"><summary>How the favour formula works</summary>
+<div class="formula">Labour per favour = (setup minutes per batch + minutes per favour x order size) ÷ order size, at your hourly rate<br>
+Setup fee per favour = design setup fee ÷ order size<br>
+True cost per favour = (materials + container and packaging + labour per favour + setup fee per favour) x (1 + overhead %)<br>
+Price per favour = (true cost + fixed fee per order ÷ order size) ÷ (1 − target margin − fee %)<br>
+Order total = price per favour x order size<br>
+Deposit = order total x deposit %</div>
+<p>The two spreads are the point of the formula. Batch time and the design fee are real costs of the order, but they are spent once, so each favour carries a smaller share of them as the order grows. A per favour price copied from a 50 favour order and applied to 150 favours overcharges the couple; the same price copied the other way underpays you.</p>
+</details>
+<details class="ref"><summary>Worked example</summary>
+<p>Materials $1.20 and container, label and packaging $0.85 give $2.05 per favour before time. The batch takes 30 setup minutes plus 2 minutes per favour, so at 100 favours the hands-on time is 230 minutes for the order, $0.77 per favour at $20 an hour. The $35 design setup fee adds $0.35 per favour.</p>
+<p>That is $3.17 per favour before overhead, $3.48 with the 10% overhead share counted. On Etsy (9.5% plus a $0.45 fixed fee charged once on the order, under half a cent per favour at this size) at a 30% target margin, the price worked on unrounded figures is <strong>$5.77</strong> per favour, an order total of <strong>$576.50</strong>, fees of $0.55 per favour and profit of <strong>$1.73</strong> per favour.</p>
+<p>At 50 favours the same favour needs <strong>$6.59</strong> each ($329.53 for the order); at 150 it needs <strong>$5.49</strong> each ($823.47). Nothing about the favour changed. Only the spread of the one-off costs changed.</p>
+</details>
+<details class="ref"><summary>Common wedding favour pricing mistakes</summary>
+<h3>1. Timing one favour and multiplying</h3>
+<p>Per piece timing counts the setup 150 times. Time the whole batch once, then divide.</p>
+<h3>2. Giving the design work away</h3>
+<p>A personalised label or tag is design work done once for one couple. If it is not a line in the price, it comes out of your hourly rate.</p>
+<h3>3. One price for every order size</h3>
+<p>A flat per favour price either overcharges the big order or underpays you on the small one. Quote tiers, and let the couple see why the bigger order is cheaper per guest.</p>
+<h3>4. Starting before the deposit lands</h3>
+<p>Personalised favours cannot be sold to anyone else. The deposit is what turns an enquiry into an order; buy materials after it clears, not before.</p>
+</details>
+<p class="small">Related guides: <a href="wedding-cake-pricing-guide.html">Wedding cake pricing for makers</a> and <a href="mothers-day-pricing-guide.html">Mother's Day pricing for makers</a>.</p>
+<p class="small">Last updated: December 2026.</p>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="index.html">PriceYourMake</a>, free calculators for makers who sell.</p>
+<p>Contact: <a href="mailto:hello@priceyourmake.com">hello@priceyourmake.com</a></p>
+<p>All calculations happen in your browser; nothing you enter is sent anywhere. Planning tool only, not financial advice.</p>
+<p><a href="pricing-calculators.html">Pricing Calculators</a> &middot; <a href="cost-calculators.html">Cost Calculators</a> &middot; <a href="guides.html">Pricing Guides</a> &middot; <a href="about.html">About</a></p>
+<p>Privacy: no cookies, no tracking, no analytics. Calculators run in your browser and nothing you enter is sent anywhere. Items you save are stored only in your browser, on your device.</p>
+</div></footer>
+<script src="assets/common.js"></script>
+<script>
+function priceAt(qty) {
+  const direct = num('materials') + num('packaging');
+  const labour = qty > 0 ? (num('setupminutes') + num('minutesperfavour') * qty) / qty / 60 * num('rate') : NaN;
+  const setup = qty > 0 ? num('setupfee') / qty : NaN;
+  const cost = (direct + labour + setup) * (1 + num('overhead') / 100);
+  const margin = num('margin') / 100, feepct = num('feepct') / 100, fixedfee = num('fixedfee');
+  const denom = 1 - margin - feepct;
+  const price = denom > 0 && qty > 0 ? (cost + fixedfee / qty) / denom : NaN;
+  return { labour: labour, setup: setup, cost: cost, price: price, denom: denom, feepct: feepct, fixedfee: fixedfee };
+}
+function recalc() {
+  const qty = num('qty');
+  const r = priceAt(qty);
+  const fees = isFinite(r.price) ? r.price * r.feepct + r.fixedfee / qty : NaN;
+  const profit = isFinite(r.price) ? r.price - fees - r.cost : NaN;
+  const order = isFinite(r.price) ? r.price * qty : NaN;
+  const t50 = priceAt(50), t150 = priceAt(150);
+  setMoney('r-labour', r.labour);
+  setMoney('r-setup', r.setup);
+  setMoney('r-cost', r.cost);
+  setMoney('r-fees', fees);
+  setMoney('r-price', r.price);
+  setMoney('r-profit', profit);
+  setMoney('r-order', order);
+  setMoney('r-deposit', isFinite(order) ? order * num('depositpct') / 100 : NaN);
+  setMoney('r-t50', t50.price);
+  setMoney('r-t50total', isFinite(t50.price) ? t50.price * 50 : NaN);
+  setMoney('r-t150', t150.price);
+  setMoney('r-t150total', isFinite(t150.price) ? t150.price * 150 : NaN);
+  const warn = document.getElementById('warn');
+  if (r.denom <= 0) {
+    warn.style.display = 'block';
+    warn.textContent = 'Target margin plus selling fees add up to 100% or more, so no price can deliver that margin. Lower the margin or the fee %.';
+  } else if (!(qty >= 1)) {
+    warn.style.display = 'block';
+    warn.textContent = 'Enter at least 1 favour. An order of zero has no per favour price.';
+  } else { warn.style.display = 'none'; }
+}
+initCalculator(recalc);
+</script>
+<script>
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.pymRetry) {
+    t.dataset.pymRetry = '1';
+    var src = t.getAttribute('src');
+    if (src) { t.src = src + (src.indexOf('?') === -1 ? '?r=1' : '&r=1'); }
+  }
+}, true);
+</script>
+</body>
+</html>
