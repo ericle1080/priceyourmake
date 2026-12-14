@@ -34,8 +34,14 @@ function setMoney(id, n) { setText(id, fmt(n)); }
 // pages), WooPayments (AU 1.75% + $0.30, US 2.9% + $0.30, from
 // WooCommerce's fee schedule), Big Cartel checkout via Stripe (AU 1.65% +
 // $0.30, US 2.9% + $0.30, GB 1.5% + 20p; Big Cartel itself charges no
-// transaction fee), and Facebook Marketplace shipped orders (10%, with a
-// minimum fee the preset cannot model; local pickup has no Meta fee).
+// transaction fee), and Facebook Marketplace: in the US, shipped orders
+// with Meta checkout pay 10% with a US$0.80 per item minimum the preset
+// does not add; in Australia, Meta checkout with shipping is not
+// available, so Marketplace sales there carry no Meta fee and postage
+// and payment are arranged with the buyer outside Marketplace (checked
+// 15/12/2026 against Meta Help Centre guidance reported for Australia;
+// this corrects the AU preset added earlier the same day, Independent
+// QA issue #13).
 // Monthly plan costs for Shopify, WooCommerce hosting and Big Cartel are
 // overhead, not a per-sale fee, and the labels say so. Every rate stays
 // editable in the fee fields below the selector.
@@ -49,7 +55,7 @@ const PYM_CHANNEL_SETS = {
     ['shopify-au', 'Shopify, Basic plan with Shopify Payments: 1.7% + $0.30 (the monthly plan cost is overhead, not a per-sale fee)', 1.7, 0.30],
     ['woo-au', 'WooCommerce, with WooPayments: 1.75% + $0.30 (hosting is overhead, not a per-sale fee)', 1.75, 0.30],
     ['bigcartel-au', 'Big Cartel, checkout via Stripe: 1.65% + $0.30 (Big Cartel charges no transaction fee; its plan cost is overhead)', 1.65, 0.30],
-    ['facebook-au', 'Facebook Marketplace, shipped order: 10% (a minimum fee applies on small orders; local pickup has no Meta fee)', 10, 0],
+    ['facebook-au', 'Facebook Marketplace: no Meta fee (checkout with shipping is not available in Australia; postage and payment are arranged with the buyer outside Marketplace)', 0, 0],
     ['card', 'Market / in person, other card reader: 1.9%', 1.9, 0]
   ],
   US: [
@@ -59,7 +65,7 @@ const PYM_CHANNEL_SETS = {
     ['shopify-us', 'Shopify, Basic plan with Shopify Payments: 2.9% + $0.30 (the monthly plan cost is overhead, not a per-sale fee)', 2.9, 0.30],
     ['woo-us', 'WooCommerce, with WooPayments: 2.9% + $0.30 (hosting is overhead, not a per-sale fee)', 2.9, 0.30],
     ['bigcartel-us', 'Big Cartel, checkout via Stripe: 2.9% + $0.30 (Big Cartel charges no transaction fee; its plan cost is overhead)', 2.9, 0.30],
-    ['facebook-us', 'Facebook Marketplace, shipped order: 10% (a minimum fee applies on small orders; local pickup has no Meta fee)', 10, 0],
+    ['facebook-us', 'Facebook Marketplace, shipped order with Meta checkout: 10% (minimum US$0.80 per item, not included in this preset; local pickup has no Meta fee)', 10, 0],
     ['card', 'Market / in person, card reader: 1.9%', 1.9, 0]
   ],
   GB: [
