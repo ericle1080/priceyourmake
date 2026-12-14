@@ -170,6 +170,7 @@ input[type=number],input[type=text],select{
   border:1px solid var(--input-border);border-radius:8px;
   font:inherit;font-size:1rem;color:var(--ink);background:var(--input-bg);
 }
+select{padding-right:36px}
 input[type=number]:hover,input[type=text]:hover,select:hover{border-color:var(--input-border-hover)}
 input[type=number]:focus,input[type=text]:focus,select:focus{border-color:var(--line-dark);box-shadow:0 0 0 3px var(--focus-ring);outline:none}
 input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--ink)}
@@ -179,6 +180,7 @@ label:has(> input[type=checkbox]){display:flex;align-items:center;gap:10px;min-h
   padding:9px 0;border-bottom:1px solid var(--line);font-size:1rem;
 }
 .result-row .val{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.val.neg{color:var(--bad)}
 .result-row.total{
   font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);
   border-bottom:1px solid var(--line);
@@ -253,6 +255,17 @@ footer.site a:hover{color:var(--ink)}
 }
 
 
+/* Homepage calculator finder (owner spec 15/12/2026) */
+.finder{margin:24px 0 8px}
+.finder label{margin-top:0}
+.finder input[type=text]{max-width:560px}
+.finder-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.finder-pill{border:1px solid var(--line-dark);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+.finder-pill[aria-pressed="true"]{background:var(--accent-strong);color:var(--btn-fg);border-color:var(--accent-strong)}
+.finder-none{color:var(--muted);margin-top:12px}
+/* Embed snippet block (owner spec 15/12/2026) */
+.embed-code{display:block;width:100%;box-sizing:border-box;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.5;white-space:pre-wrap;word-break:break-all;overflow-x:auto}
+
 /* Photo-led presentation (rebuild, 08/12/2026): Pinterest image-first,
    Service NSW page heads, MoneySmart breakdown bar, Kraken trust strip. */
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
@@ -307,12 +320,12 @@ img.pos-left{object-position:22% center}
 .bb-title{font-size:.92rem;font-weight:600;margin:0 0 8px;color:var(--ink)}
 .bb-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;border:none;background:var(--soft-2)}
 .bb-seg{height:100%;min-width:0}
-.bb-s1{background:var(--accent)}
-.bb-s2{background:var(--sage)}
-.bb-s3{background:var(--gold)}
-.bb-s4{background:var(--muted)}
-.bb-s5{background:#9CA3AF}
-.bb-s6{background:var(--line-dark)}
+.bb-s1{background:#2563EB}
+.bb-s2{background:#059669}
+.bb-s3{background:#D97706}
+.bb-s4{background:#DC2626}
+.bb-s5{background:#7C3AED}
+.bb-s6{background:#0891B2}
 .bb-legend{list-style:none;margin:10px 0 0;padding:0;font-size:.88rem;color:var(--muted)}
 .bb-legend li{display:flex;align-items:center;gap:8px;padding:2px 0}
 .bb-dot{width:10px;height:10px;border-radius:3px;flex:none;border:1px solid var(--line-dark)}
