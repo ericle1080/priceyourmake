@@ -14,12 +14,15 @@
 <meta name="theme-color" content="#FBF7F1">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css?v=20261209-1">
-<link rel="canonical" href="https://priceyourmake.com/soap-cost-calculator.html">
+<link rel="canonical" href="https://priceyourmake.com/soap-cost-calculator">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Soap Cost Calculator: Cost Per Bar From a Batch, Priced at Your Margin">
 <meta property="og:description" content="Free soap cost calculator for handmade soap makers: batch costs divided by bars, cost per bar and a price at your target margin.">
-<meta property="og:url" content="https://priceyourmake.com/soap-cost-calculator.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Soap Cost Calculator", "url": "https://priceyourmake.com/soap-cost-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free soap cost calculator for handmade soap makers: batch costs divided by bars \u2014 cost per bar and a price at your target margin."}</script>
+<meta property="og:url" content="https://priceyourmake.com/soap-cost-calculator">
+<meta property="og:image" content="https://priceyourmake.com/assets/img/soap-making.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://priceyourmake.com/assets/img/soap-making.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Soap Cost Calculator", "url": "https://priceyourmake.com/soap-cost-calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free soap cost calculator for handmade soap makers: batch costs divided by bars \u2014 cost per bar and a price at your target margin."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this a lye calculator?", "acceptedAnswer": {"@type": "Answer", "text": "No. This calculator works out costs only. It does not calculate lye quantities. Verify every recipe with a dedicated lye calculator and follow your supplier\u2019s safety instructions for handling lye."}}, {"@type": "Question", "name": "Should curing time count as labour?", "acceptedAnswer": {"@type": "Answer", "text": "No. Curing is shelf time, not hands-on time. It affects cash flow and storage, not the labour cost of the batch. Count making, cutting, bevelling, wrapping and packing time only."}}, {"@type": "Question", "name": "How many bars should I divide the batch cost by?", "acceptedAnswer": {"@type": "Answer", "text": "The saleable bars after cutting and trimming \u2014 not the number the mould could theoretically produce. Offcuts and damaged bars are a cost the saleable bars have to carry."}}]}</script>
 </head>
 <body>
@@ -165,6 +168,7 @@ Price per bar = (cost per bar + fixed fee) ÷ (1 − target margin − fee %)</d
 
 <details class="ref"><summary>Frequently asked questions</summary><section class="faq"><h3>Is this a lye calculator?</h3><p>No. This calculator works out costs only. It does not calculate lye quantities. Verify every recipe with a dedicated lye calculator and follow your supplier’s safety instructions for handling lye.</p><h3>Should curing time count as labour?</h3><p>No. Curing is shelf time, not hands-on time. It affects cash flow and storage, not the labour cost of the batch. Count making, cutting, bevelling, wrapping and packing time only.</p><h3>How many bars should I divide the batch cost by?</h3><p>The saleable bars after cutting and trimming, not the number the mould could theoretically produce. Offcuts and damaged bars are a cost the saleable bars have to carry.</p></section></details>
 <div class="note"><strong>Making candles too?</strong> Use the <a href="candle-cost-calculator.html">Candle Cost Calculator</a> for per-candle costs, and the <a href="etsy-fee-calculator.html">Etsy Fee &amp; Profit Calculator</a> to check any Etsy listing price line by line.</div>
+<p class="small">Last updated: December 2026.</p>
 </main>
 
 <footer class="site"><div class="wrap">
@@ -225,6 +229,7 @@ initCalculator(recalc);
         var lab = document.getElementById('bb-lab' + (k + 1));
         var pct = Math.round((p / sum) * 100);
         if (seg) { seg.style.width = (p / sum * 100) + '%'; seg.style.display = p > 0 ? '' : 'none'; }
+        var isProfit = SEGS[k][0] === 'Profit'; if (seg && seg.classList) { seg.classList.toggle('bb-profit', isProfit); } if (leg && leg.querySelector) { var dot = leg.querySelector('.bb-dot'); if (dot && dot.classList) { dot.classList.toggle('bb-profit', isProfit); } }
         if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
         if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
       });

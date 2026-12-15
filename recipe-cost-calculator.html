@@ -14,12 +14,15 @@
 <meta name="theme-color" content="#FBF7F1">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css?v=20261209-1">
-<link rel="canonical" href="https://priceyourmake.com/recipe-cost-calculator.html">
+<link rel="canonical" href="https://priceyourmake.com/recipe-cost-calculator">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Recipe Cost Calculator: Batch Cost, Cost Per Serving & Price">
 <meta property="og:description" content="Free recipe cost calculator: ingredient costs from pack prices, batch cost, cost per serving and a price at your margin.">
-<meta property="og:url" content="https://priceyourmake.com/recipe-cost-calculator.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Recipe Cost Calculator", "url": "https://priceyourmake.com/recipe-cost-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free recipe cost calculator for food sellers: cost each ingredient from its pack price, get the batch cost, cost per serving and a selling price at your margin."}</script>
+<meta property="og:url" content="https://priceyourmake.com/recipe-cost-calculator">
+<meta property="og:image" content="https://priceyourmake.com/assets/img/recipe-baking.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://priceyourmake.com/assets/img/recipe-baking.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Recipe Cost Calculator", "url": "https://priceyourmake.com/recipe-cost-calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free recipe cost calculator for food sellers: cost each ingredient from its pack price, get the batch cost, cost per serving and a selling price at your margin."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I cost an ingredient I buy in a large pack?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the pack price by the pack quantity to get a cost per gram or millilitre, then multiply by the quantity the recipe uses. That is what the table above does for each row: pack price, pack size, quantity used, cost."}}, {"@type": "Question", "name": "Should I cost a recipe per batch or per serving?", "acceptedAnswer": {"@type": "Answer", "text": "Both, in that order. Ingredients are bought and used by the batch, so batch cost is the accurate figure. Cost per serving is batch cost divided by the servings the batch actually yields, use the real yield, not the yield the recipe claims, because the difference is a cost you are absorbing."}}, {"@type": "Question", "name": "What about ingredients too small to weigh, like salt or spices?", "acceptedAnswer": {"@type": "Answer", "text": "Cost them anyway, at the pack conversion. A teaspoon of saffron or vanilla is not cheap, and even ordinary spices add up across a year of batches. If a row genuinely comes to under a cent, the overhead line will absorb it."}}, {"@type": "Question", "name": "Can I cost a US recipe with cups and tablespoons?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pick the US cup or tablespoon in the unit list and the tool converts it to millilitres. Australian measures are bigger: a cup is 250 ml against 236.6 ml, and a tablespoon is 20 ml against 14.8 ml, so using the wrong one understates a tablespoon ingredient by about a quarter."}}]}</script>
 </head>
 <body>
@@ -188,6 +191,7 @@ Cost per serving = batch cost ÷ servings &nbsp;·&nbsp; Price per serving = (co
 <p>If a row genuinely comes to under a cent, the overhead line will absorb it.</p><h3>Can I cost a US recipe with cups and tablespoons?</h3><p>Yes. Pick the US cup or tablespoon in the unit list and the tool converts it to millilitres. Australian measures are bigger: a cup is 250 ml against 236.6 ml, and a tablespoon is 20 ml against 14.8 ml, so using the wrong one understates a tablespoon ingredient by about a quarter.</p></section></details>
 <div class="note"><strong>Baking cakes specifically?</strong> The <a href="cake-pricing-calculator.html">Cake Pricing Calculator</a> adds servings, tiers and decorating time. Costing a non-food product instead? Use the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>.</div>
 <div class="note"><strong>Selling cakes as well?</strong> The <a href="cake-pricing-workbook.html">Cake Pricing Workbook</a> runs the whole order book in a spreadsheet: recipes costed from a materials library, an order tracker, invoices and a dashboard of deposits and balances owing. A$15, one-off.</div>
+<p class="small">Last updated: December 2026.</p>
 </main>
 
 <footer class="site"><div class="wrap">
@@ -284,6 +288,7 @@ initCalculator(recalc);
         var lab = document.getElementById('bb-lab' + (k + 1));
         var pct = Math.round((p / sum) * 100);
         if (seg) { seg.style.width = (p / sum * 100) + '%'; seg.style.display = p > 0 ? '' : 'none'; }
+        var isProfit = SEGS[k][0] === 'Profit'; if (seg && seg.classList) { seg.classList.toggle('bb-profit', isProfit); } if (leg && leg.querySelector) { var dot = leg.querySelector('.bb-dot'); if (dot && dot.classList) { dot.classList.toggle('bb-profit', isProfit); } }
         if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
         if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
       });

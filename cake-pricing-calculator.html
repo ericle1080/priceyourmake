@@ -14,12 +14,15 @@
 <meta name="theme-color" content="#FBF7F1">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css?v=20261209-1">
-<link rel="canonical" href="https://priceyourmake.com/cake-pricing-calculator.html">
+<link rel="canonical" href="https://priceyourmake.com/cake-pricing-calculator">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cake Pricing Calculator: True Cost, Price Per Serving & Your Real Hourly Rate">
 <meta property="og:description" content="Free cake pricing calculator for home bakers: ingredients, packaging, overhead and your time in, a defensible price per serving out.">
-<meta property="og:url" content="https://priceyourmake.com/cake-pricing-calculator.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cake Pricing Calculator", "url": "https://priceyourmake.com/cake-pricing-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free cake pricing calculator for home bakers: ingredients, packaging, overhead and your time in, a defensible price per serving out."}</script>
+<meta property="og:url" content="https://priceyourmake.com/cake-pricing-calculator">
+<meta property="og:image" content="https://priceyourmake.com/assets/img/cake-decorating.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://priceyourmake.com/assets/img/cake-decorating.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cake Pricing Calculator", "url": "https://priceyourmake.com/cake-pricing-calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free cake pricing calculator for home bakers: ingredients, packaging, overhead and your time in, a defensible price per serving out."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I quote per serving or per cake?", "acceptedAnswer": {"@type": "Answer", "text": "Both figures describe the same price. Per-serving is how customers compare quotes; per-cake is what you invoice. This calculator shows both so the two never drift apart."}}, {"@type": "Question", "name": "What hourly rate should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "At minimum, what you would accept for the same hours as an employee. Skilled decorating time is usually worth more than general kitchen time. If the resulting price surprises you, the rate is rarely the problem \u2014 the old price was."}}, {"@type": "Question", "name": "How do I include delivery?", "acceptedAnswer": {"@type": "Answer", "text": "Add the driving and set-up time to hands-on hours, and the vehicle cost to the overhead share for the cake."}}, {"@type": "Question", "name": "How is a wedding cake priced differently?", "acceptedAnswer": {"@type": "Answer", "text": "The cake is costed the same way, then quoted per serve at a named serve size. Consultation, tasting, delivery, setup and stand hire are charged as separate lines in Wedding mode, and the order value is checked against the current Australian per-serve band for the finish."}}]}</script>
 </head>
 <body>
@@ -210,6 +213,7 @@ Price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div>
 </details>
 <details class="ref"><summary>Frequently asked questions</summary><section class="faq"><h3>Should I quote per serving or per cake?</h3><p>Both figures describe the same price. Per-serving is how customers compare quotes; per-cake is what you invoice. This calculator shows both so the two never drift apart.</p><h3>What hourly rate should I enter?</h3><p>At minimum, what you would accept for the same hours as an employee. Skilled decorating time is usually worth more than general kitchen time. If the resulting price surprises you, the rate is rarely the problem, the old price was.</p><h3>How do I include delivery?</h3><p>Add the driving and set-up time to hands-on hours, and the vehicle cost to the overhead share for the cake.</p><h3>How is a wedding cake priced differently?</h3><p>The cake is costed the same way, then quoted per serve at a named serve size. Consultation, tasting, delivery, setup and stand hire are charged as separate lines in Wedding mode, and the order value is checked against the current Australian per-serve band for the finish.</p></section></details>
 <div class="note"><strong>Selling baked goods on Etsy too?</strong> Run the price from this calculator through the <a href="etsy-fee-calculator.html">Etsy Fee &amp; Profit Calculator</a> to see what survives Etsy's fees. Making candles or soap as well? Try the <a href="candle-cost-calculator.html">Candle Cost Calculator</a> and the <a href="soap-cost-calculator.html">Soap Cost Calculator</a>.</div>
+<p class="small">Last updated: December 2026.</p>
 </main>
 
 <footer class="site"><div class="wrap">
@@ -298,6 +302,7 @@ initCalculator(recalc);
         var lab = document.getElementById('bb-lab' + (k + 1));
         var pct = Math.round((p / sum) * 100);
         if (seg) { seg.style.width = (p / sum * 100) + '%'; seg.style.display = p > 0 ? '' : 'none'; }
+        var isProfit = SEGS[k][0] === 'Profit'; if (seg && seg.classList) { seg.classList.toggle('bb-profit', isProfit); } if (leg && leg.querySelector) { var dot = leg.querySelector('.bb-dot'); if (dot && dot.classList) { dot.classList.toggle('bb-profit', isProfit); } }
         if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
         if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
       });

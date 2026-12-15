@@ -14,12 +14,15 @@
 <meta name="theme-color" content="#FBF7F1">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css?v=20261209-1">
-<link rel="canonical" href="https://priceyourmake.com/product-pricing-calculator.html">
+<link rel="canonical" href="https://priceyourmake.com/product-pricing-calculator">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Product Pricing Calculator: Price Any Handmade Product at Your Margin">
 <meta property="og:description" content="Free product pricing calculator: materials, labour and overhead in; a price that delivers your target margin after fees, plus wholesale.">
-<meta property="og:url" content="https://priceyourmake.com/product-pricing-calculator.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Product Pricing Calculator", "url": "https://priceyourmake.com/product-pricing-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free product pricing calculator for makers: materials, labour and overhead in; a selling price that delivers your target margin after channel fees, plus the wholesale price."}</script>
+<meta property="og:url" content="https://priceyourmake.com/product-pricing-calculator">
+<meta property="og:image" content="https://priceyourmake.com/assets/img/product-packing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://priceyourmake.com/assets/img/product-packing.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Product Pricing Calculator", "url": "https://priceyourmake.com/product-pricing-calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free product pricing calculator for makers: materials, labour and overhead in; a selling price that delivers your target margin after channel fees, plus the wholesale price."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between markup and margin?", "acceptedAnswer": {"@type": "Answer", "text": "Markup is a percentage added to cost; margin is a percentage of the final price. A 50% markup on a $20 cost gives a $30 price, which is only a 33% margin. If you plan in margins and price in markups, you will undercharge on every item. This calculator prices in margins."}}, {"@type": "Question", "name": "What margin should a handmade product have?", "acceptedAnswer": {"@type": "Answer", "text": "30% after fees is a workable floor for most makers; 40–50% is healthier if your market will carry it. The binding test is wholesale: if a shop takes 50% of retail, your retail margin has to survive that cut, so check the wholesale figure before you settle."}}, {"@type": "Question", "name": "Why does the calculator divide instead of adding a percentage?", "acceptedAnswer": {"@type": "Answer", "text": "Because fees and margin are both taken out of the price, not added to the cost. Dividing cost by (1 − margin − fees) works backwards from the price to the amount you need to keep. Adding the same percentages to cost gives a lower price and a smaller margin than the one you asked for."}}]}</script>
 </head>
 <body>
@@ -169,8 +172,8 @@ Wholesale = price × wholesale % &nbsp;·&nbsp; Effective hourly earnings = (pro
 <h3 style="margin-top:0">Embed this calculator on your site</h3>
 <p class="small">Teach pricing, run a maker resource page, or list tools for your guild? Put this calculator on your own page, free.</p>
 <p class="small">Paste the snippet below where the tool should appear. It loads from PriceYourMake and runs in the reader's browser. Keep the Powered by line under it: that link is part of the deal, and it is how readers find the full set of calculators.</p>
-<pre class="embed-code" id="embed-code">&lt;iframe src="https://priceyourmake.com/embed-product-pricing.html" width="100%" height="720" style="border:1px solid #ddd;border-radius:12px" title="Product Pricing Calculator by PriceYourMake" loading="lazy"&gt;&lt;/iframe&gt;
-&lt;p&gt;Powered by &lt;a href="https://priceyourmake.com/product-pricing-calculator.html?utm_source=embed"&gt;PriceYourMake&lt;/a&gt;&lt;/p&gt;</pre>
+<pre class="embed-code" id="embed-code">&lt;iframe src="https://priceyourmake.com/embed-product-pricing" width="100%" height="720" style="border:1px solid #ddd;border-radius:12px" title="Product Pricing Calculator by PriceYourMake" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p&gt;Powered by &lt;a href="https://priceyourmake.com/product-pricing-calculator?utm_source=embed"&gt;PriceYourMake&lt;/a&gt;&lt;/p&gt;</pre>
 <p><button type="button" class="btn secondary" id="embed-copy">Copy embed code</button> <span class="small" id="embed-copy-note" role="status"></span></p>
 <script>
 document.getElementById('embed-copy').addEventListener('click', function () {
@@ -266,6 +269,7 @@ initCalculator(recalc);
         var lab = document.getElementById('bb-lab' + (k + 1));
         var pct = Math.round((p / sum) * 100);
         if (seg) { seg.style.width = (p / sum * 100) + '%'; seg.style.display = p > 0 ? '' : 'none'; }
+        var isProfit = SEGS[k][0] === 'Profit'; if (seg && seg.classList) { seg.classList.toggle('bb-profit', isProfit); } if (leg && leg.querySelector) { var dot = leg.querySelector('.bb-dot'); if (dot && dot.classList) { dot.classList.toggle('bb-profit', isProfit); } }
         if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
         if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
       });

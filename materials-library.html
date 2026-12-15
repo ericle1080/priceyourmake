@@ -14,12 +14,15 @@
 <meta name="theme-color" content="#FBF7F1">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css?v=20261209-1">
-<link rel="canonical" href="https://priceyourmake.com/materials-library.html">
+<link rel="canonical" href="https://priceyourmake.com/materials-library">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Materials Library for Makers">
 <meta property="og:description" content="Pack price in, cost per gram, per ml or per item out. Your materials, saved in your browser, ready for every costing.">
-<meta property="og:url" content="https://priceyourmake.com/materials-library.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Materials Library", "url": "https://priceyourmake.com/materials-library.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free materials library for makers who sell: convert pack prices to cost per gram, ml or item, save materials in the browser, and cost any amount used."}</script>
+<meta property="og:url" content="https://priceyourmake.com/materials-library">
+<meta property="og:image" content="https://priceyourmake.com/assets/img/materials-shelves.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://priceyourmake.com/assets/img/materials-shelves.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Materials Library", "url": "https://priceyourmake.com/materials-library", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free materials library for makers who sell: convert pack prices to cost per gram, ml or item, save materials in the browser, and cost any amount used."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out cost per gram from a pack price?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the pack price by the pack size in grams. A $24 pack of 500 g costs $0.048 per gram, so 35 g in a candle costs $1.68. For kilograms, divide by 1,000 to get the price per gram first, then multiply by the grams you use."}}, {"@type": "Question", "name": "Where are my materials stored?", "acceptedAnswer": {"@type": "Answer", "text": "In your own browser, on your own device, in local storage. Nothing is sent anywhere and there is no account. Clearing your browser data deletes the library, and it does not follow you to another device."}}, {"@type": "Question", "name": "Why keep a materials library instead of costing each product from scratch?", "acceptedAnswer": {"@type": "Answer", "text": "Because pack prices change once and products use them many times. Update the pack price in the library and every costing you redo starts from the current figure, instead of an old price buried in one product's notes."}}, {"@type": "Question", "name": "When should I reorder a material?", "acceptedAnswer": {"@type": "Answer", "text": "Set a reorder point at the amount you use in the time a delivery takes, plus a small buffer. The library flags a material Low when stock falls to twice that point, and Reorder when it reaches the point itself, so you order before you run out mid-batch."}}]}</script>
 </head>
 <body>
@@ -92,7 +95,7 @@
 <p style="margin:14px 0 0"><button type="button" class="btn" id="save-btn">Save material</button> <button type="button" class="btn secondary" id="print-btn">Print materials library</button></p>
 <p class="small" id="save-status" aria-live="polite"></p>
 <div id="saved-wrap" hidden>
-<table id="saved-table"><thead><tr><th>Material</th><th>Pack</th><th>Cost per unit</th><th>Stock</th><th>Status</th><th>Supplier</th><th>Checked</th><th>Uses</th><th></th></tr></thead><tbody id="saved-body"></tbody></table>
+<table id="saved-table" class="lib-table"><thead><tr><th>Material</th><th>Pack</th><th>Cost per unit</th><th>Stock</th><th>Status</th><th>Supplier</th><th>Checked</th><th>Uses</th><th></th></tr></thead><tbody id="saved-body"></tbody></table>
 <p class="small">Saved materials live in this browser only. Clearing your browser data deletes them, and they do not follow you to another device.</p>
 </div>
 </section>
@@ -130,6 +133,7 @@ Stock status = Reorder at or below the reorder point, Low at or below twice the 
 <details class="ref"><summary>Frequently asked questions</summary><h3>How do I work out cost per gram from a pack price?</h3><p>Divide the pack price by the pack size in grams. A $24 pack of 500 g costs $0.048 per gram, so 35 g in a candle costs $1.68. For kilograms, divide by 1,000 to get the price per gram first, then multiply by the grams you use.</p><h3>Where are my materials stored?</h3><p>In your own browser, on your own device, in local storage. Nothing is sent anywhere and there is no account. Clearing your browser data deletes the library, and it does not follow you to another device.</p><h3>Why keep a materials library instead of costing each product from scratch?</h3><p>Because pack prices change once and products use them many times. Update the pack price in the library and every costing you redo starts from the current figure, instead of an old price buried in one product's notes.</p><h3>When should I reorder a material?</h3><p>Set a reorder point at the amount you use in the time a delivery takes, plus a small buffer. The library flags a material Low when stock falls to twice that point, and Reorder when it reaches the point itself, so you order before you run out mid-batch.</p></details>
 <div class="note"><strong>Next step.</strong> Cost a product with the library figures in the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>, or cost a whole batch in the <a href="overhead-calculator.html">Overhead Allocator and Batch Cost Calculator</a>.</div>
 <div class="note"><strong>Bakers:</strong> the <a href="cake-pricing-workbook.html">Cake Pricing Workbook</a> carries this same library idea into a full order book, with recipes costed from the library, an order tracker, invoices and a dashboard. A$15, one-off.</div>
+<p class="small">Last updated: December 2026.</p>
 </main>
 
 <footer class="site"><div class="wrap">

@@ -14,12 +14,15 @@
 <meta name="theme-color" content="#FBF7F1">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css?v=20261209-1">
-<link rel="canonical" href="https://priceyourmake.com/3d-print-cost-calculator.html">
+<link rel="canonical" href="https://priceyourmake.com/3d-print-cost-calculator">
 <meta property="og:type" content="website">
 <meta property="og:title" content="3D Print Cost Calculator: True Cost Per Part & Fee-Proof Selling Price">
 <meta property="og:description" content="Free 3D print cost calculator: filament or resin, print hours, electricity, machine wear, failed prints and post-processing labour.">
-<meta property="og:url" content="https://priceyourmake.com/3d-print-cost-calculator.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "3D Print Cost Calculator", "url": "https://priceyourmake.com/3d-print-cost-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free 3D print cost calculator: filament or resin, print hours, electricity, machine wear, failed prints and post-processing labour."}</script>
+<meta property="og:url" content="https://priceyourmake.com/3d-print-cost-calculator">
+<meta property="og:image" content="https://priceyourmake.com/assets/img/3d-printing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://priceyourmake.com/assets/img/3d-printing.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "3D Print Cost Calculator", "url": "https://priceyourmake.com/3d-print-cost-calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free 3D print cost calculator: filament or resin, print hours, electricity, machine wear, failed prints and post-processing labour."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What failure rate should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "Your actual rate from the last month of printing is the only correct figure. If you have not tracked it, 10% for FDM and 15% for resin are reasonable starting points \u2014 then measure and update it."}}, {"@type": "Question", "name": "Do I enter grams or millilitres?", "acceptedAnswer": {"@type": "Answer", "text": "Use the unit your material is sold and measured in: grams for filament, millilitres for resin. The spool or bottle size must be in the same unit as the amount used per part."}}, {"@type": "Question", "name": "Why is electricity so small compared with machine wear?", "acceptedAnswer": {"@type": "Answer", "text": "A typical FDM printer draws about 150 W, so five hours uses under one kilowatt-hour. Wear is different: nozzles, build plates, FEP film and the printer itself are consumed in proportion to hours run, and replacing them costs far more than the power."}}]}</script>
 </head>
 <body>
@@ -178,6 +181,7 @@ Selling price = (true cost + fixed fees) ÷ (1 − target margin − fee %)</div
 
 <details class="ref"><summary>Frequently asked questions</summary><section class="faq"><h3>What failure rate should I enter?</h3><p>Your actual rate from the last month of printing is the only correct figure. If you have not tracked it, 10% for FDM and 15% for resin are reasonable starting points, then measure and update it.</p><h3>Do I enter grams or millilitres?</h3><p>Use the unit your material is sold and measured in: grams for filament, millilitres for resin. The spool or bottle size must be in the same unit as the amount used per part.</p><h3>Why is electricity so small compared with machine wear?</h3><p>A typical FDM printer draws about 150 W, so five hours uses under one kilowatt-hour.</p><p>Wear is different: nozzles, build plates, FEP film and the printer itself are consumed in proportion to hours run, and replacing them costs far more than the power.</p></section></details>
 <div class="note"><strong>Selling prints on Etsy?</strong> Cross-check the selling price in the <a href="etsy-fee-calculator.html">Etsy Fee &amp; Profit Calculator</a>, especially with Offsite Ads switched on. Costing food or craft products too? See the <a href="cake-pricing-calculator.html">Cake Pricing Calculator</a>.</div>
+<p class="small">Last updated: December 2026.</p>
 </main>
 
 <footer class="site"><div class="wrap">
@@ -245,6 +249,7 @@ initCalculator(recalc);
         var lab = document.getElementById('bb-lab' + (k + 1));
         var pct = Math.round((p / sum) * 100);
         if (seg) { seg.style.width = (p / sum * 100) + '%'; seg.style.display = p > 0 ? '' : 'none'; }
+        var isProfit = SEGS[k][0] === 'Profit'; if (seg && seg.classList) { seg.classList.toggle('bb-profit', isProfit); } if (leg && leg.querySelector) { var dot = leg.querySelector('.bb-dot'); if (dot && dot.classList) { dot.classList.toggle('bb-profit', isProfit); } }
         if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
         if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
       });

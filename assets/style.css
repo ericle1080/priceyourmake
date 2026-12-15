@@ -191,12 +191,12 @@ label:has(> input[type=checkbox]){display:flex;align-items:center;gap:10px;min-h
 .note{background:var(--note-bg);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:24px 0}
 .formula{
   background:var(--soft);border:1px solid var(--line);
-  border-radius:var(--radius);padding:16px 20px;margin:16px 0;font-size:1.03rem;line-height:1.55;
+  border-radius:var(--radius);padding:16px 20px;margin:24px 0;font-size:1.03rem;line-height:1.55;
 }
 details.opt{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 details.opt summary{cursor:pointer;font-size:.92rem;font-weight:600;color:var(--muted);padding:11px 0;min-height:44px}
 details.opt summary:hover{color:var(--ink)}
-details.ref{margin:18px 0;border:1px solid var(--line);border-radius:12px;padding:4px 18px;background:var(--surface)}
+details.ref{margin:24px 0;border:1px solid var(--line);border-radius:12px;padding:4px 18px;background:var(--surface)}
 details.ref summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
 details.ref summary:hover{color:var(--ink)}
 details.ref>h3:first-of-type{margin-top:4px}
@@ -216,6 +216,15 @@ th{border-bottom:1px solid var(--line)}
 th{background:var(--soft);font-size:.93rem;font-weight:600;letter-spacing:.01em}
 tr:last-child td{border-bottom:none}
 tbody tr:hover{background:var(--row-hover)}
+/* Materials library saved table: nine columns, so cells are tighter than
+   the generic table, figure columns are right-aligned and tabular, and
+   below 920px the table scrolls inside its own box like the recipe table. */
+table.lib-table th,table.lib-table td{padding:10px 10px}
+table.lib-table td:nth-child(3),table.lib-table td:nth-child(4),table.lib-table td:nth-child(8),
+table.lib-table th:nth-child(3),table.lib-table th:nth-child(4),table.lib-table th:nth-child(8){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:920px){
+  table.lib-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
 /* Recipe ingredient table: nine columns must stay readable on desktop, so
    cells are tighter here and each control keeps a usable minimum width.
    Fixes Yield % values clipped by the number spinner (11/12/2026). */
@@ -236,7 +245,7 @@ table.ing-table td.val{white-space:nowrap;font-variant-numeric:tabular-nums}
 footer.site{
   background:var(--paper);
   border-top:1px solid var(--line);
-  margin-top:64px;padding:8px 0 16px;
+  margin-top:96px;padding:8px 0 16px;
   color:var(--muted);font-size:.92rem;
 }
 footer.site .wrap{padding-top:16px}
@@ -321,11 +330,12 @@ img.pos-left{object-position:22% center}
 .bb-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;border:none;background:var(--soft-2)}
 .bb-seg{height:100%;min-width:0}
 .bb-s1{background:#2563EB}
-.bb-s2{background:#059669}
+.bb-s2{background:#DB2777}
 .bb-s3{background:#D97706}
 .bb-s4{background:#DC2626}
 .bb-s5{background:#7C3AED}
 .bb-s6{background:#0891B2}
+.bb-profit{background:#059669}
 .bb-legend{list-style:none;margin:10px 0 0;padding:0;font-size:.88rem;color:var(--muted)}
 .bb-legend li{display:flex;align-items:center;gap:8px;padding:2px 0}
 .bb-dot{width:10px;height:10px;border-radius:3px;flex:none;border:1px solid var(--line-dark)}
@@ -387,12 +397,12 @@ img.pos-left{object-position:22% center}
   .page-head-img{max-height:190px}
   .hub-img{height:170px}
   .estimate-note{margin:12px 0;padding:10px 14px}
-  .formula{padding:14px 16px;margin:12px 0}
+  .formula{padding:14px 16px;margin:16px 0}
   .note{padding:14px 16px;margin:16px 0}
   th,td{padding:10px 12px}
   h2{margin-top:64px}
   .result-row.total .val{font-size:1.9rem}
   .stat{padding:14px 16px}
   .card.photo .card-body{padding:16px 18px 18px}
-  footer.site{margin-top:32px}
+  footer.site{margin-top:64px}
 }

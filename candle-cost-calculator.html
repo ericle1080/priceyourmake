@@ -14,12 +14,15 @@
 <meta name="theme-color" content="#FBF7F1">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css?v=20261209-1">
-<link rel="canonical" href="https://priceyourmake.com/candle-cost-calculator.html">
+<link rel="canonical" href="https://priceyourmake.com/candle-cost-calculator">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Candle Cost Calculator: Cost Per Candle, Retail & Wholesale Price">
 <meta property="og:description" content="Free candle cost calculator: wax, fragrance load, wick, vessel, label and labour in; true cost per candle plus retail and wholesale prices out.">
-<meta property="og:url" content="https://priceyourmake.com/candle-cost-calculator.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Candle Cost Calculator", "url": "https://priceyourmake.com/candle-cost-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free candle cost calculator: wax, fragrance load, wick, vessel, label and labour in; true cost per candle plus retail and wholesale prices out."}</script>
+<meta property="og:url" content="https://priceyourmake.com/candle-cost-calculator">
+<meta property="og:image" content="https://priceyourmake.com/assets/img/candle-making.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://priceyourmake.com/assets/img/candle-making.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Candle Cost Calculator", "url": "https://priceyourmake.com/candle-cost-calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free candle cost calculator: wax, fragrance load, wick, vessel, label and labour in; true cost per candle plus retail and wholesale prices out."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What markup do candle makers usually apply?", "acceptedAnswer": {"@type": "Answer", "text": "Retail prices at 2 to 4 times true cost are common practice, with wholesale at half of retail. The right multiple is the one that keeps wholesale above your cost \u2014 check both figures above before settling on a multiple."}}, {"@type": "Question", "name": "Why does the fragrance load change the cost so much?", "acceptedAnswer": {"@type": "Answer", "text": "Fragrance oil is usually the most expensive ingredient per gram. At a 10% load a 200 g candle carries 20 g of oil; at 6% it carries 12 g. Pricing both candles the same means the stronger candle is subsidised by the weaker one."}}, {"@type": "Question", "name": "Should wholesale always be 50% of retail?", "acceptedAnswer": {"@type": "Answer", "text": "Half of retail is the standard expectation for boutique wholesale in this category. It is a convention, not a rule \u2014 but if you set retail without checking the wholesale figure, the convention decides your margin for you."}}]}</script>
 </head>
 <body>
@@ -209,6 +212,7 @@ initCalculator(recalc);
         var lab = document.getElementById('bb-lab' + (k + 1));
         var pct = Math.round((p / sum) * 100);
         if (seg) { seg.style.width = (p / sum * 100) + '%'; seg.style.display = p > 0 ? '' : 'none'; }
+        var isProfit = SEGS[k][0] === 'Profit'; if (seg && seg.classList) { seg.classList.toggle('bb-profit', isProfit); } if (leg && leg.querySelector) { var dot = leg.querySelector('.bb-dot'); if (dot && dot.classList) { dot.classList.toggle('bb-profit', isProfit); } }
         if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
         if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
       });

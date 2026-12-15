@@ -14,12 +14,15 @@
 <meta name="theme-color" content="#FBF7F1">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/style.css?v=20261209-1">
-<link rel="canonical" href="https://priceyourmake.com/resin-pricing-calculator.html">
+<link rel="canonical" href="https://priceyourmake.com/resin-pricing-calculator">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Resin Pricing Calculator: Cost Per Piece & Bulk Quote">
 <meta property="og:description" content="Free resin pricing calculator: cost per piece from resin, pigments and mould wear, priced at your margin, with a bulk quote.">
-<meta property="og:url" content="https://priceyourmake.com/resin-pricing-calculator.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resin Pricing Calculator", "url": "https://priceyourmake.com/resin-pricing-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free resin pricing calculator: resin by the millilitre, pigments, mould wear, labour and packaging in; true cost per piece, a price at your margin and a bulk quote."}</script>
+<meta property="og:url" content="https://priceyourmake.com/resin-pricing-calculator">
+<meta property="og:image" content="https://priceyourmake.com/assets/img/resin-craft.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://priceyourmake.com/assets/img/resin-craft.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resin Pricing Calculator", "url": "https://priceyourmake.com/resin-pricing-calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free resin pricing calculator: resin by the millilitre, pigments, mould wear, labour and packaging in; true cost per piece, a price at your margin and a bulk quote."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I cost resin that comes as Part A and Part B?", "acceptedAnswer": {"@type": "Answer", "text": "Cost the mixed volume. Add the two parts together (a 2:1 kit used at 90 ml total means 60 ml of A and 30 ml of B), then price that total against the kit's total volume and price. The ratio changes the mix, not the cost per millilitre."}}, {"@type": "Question", "name": "How long does a silicone mould last?", "acceptedAnswer": {"@type": "Answer", "text": "A well-kept platinum-cure silicone mould typically gives 100–300 pours before fine detail softens, less with aggressive demoulding or resin that runs hot. Divide the mould price by the pours you honestly expect, if the mould cost per piece comes out under 20 cents, it is rarely the line that decides the price."}}, {"@type": "Question", "name": "Should bulk orders get a discount?", "acceptedAnswer": {"@type": "Answer", "text": "A small one, funded by the time you actually save: setup, mixing and packing are shared across the batch, so per-piece labour falls. Discount from the labour saving, not from the materials, resin costs the same per millilitre whether you pour one piece or fifty."}}]}</script>
 </head>
 <body>
@@ -172,6 +175,7 @@ Price = (true cost + fixed fee) ÷ (1 − margin − fee %)</div>
 <p>Divide the mould price by the pours you honestly expect, if the mould cost per piece comes out under 20 cents, it is rarely the line that decides the price.</p><h3>Should bulk orders get a discount?</h3><p>A small one, funded by the time you actually save: setup, mixing and packing are shared across the batch, so per-piece labour falls.</p>
 <p>Discount from the labour saving, not from the materials, resin costs the same per millilitre whether you pour one piece or fifty.</p></section></details>
 <div class="note"><strong>Printing instead of pouring?</strong> The <a href="3d-print-cost-calculator.html">3D Print Cost Calculator</a> handles filament and resin printing, including machine time and failed prints. For a product that is neither, use the <a href="product-pricing-calculator.html">Product Pricing Calculator</a>.</div>
+<p class="small">Last updated: December 2026.</p>
 </main>
 
 <footer class="site"><div class="wrap">
@@ -238,6 +242,7 @@ initCalculator(recalc);
         var lab = document.getElementById('bb-lab' + (k + 1));
         var pct = Math.round((p / sum) * 100);
         if (seg) { seg.style.width = (p / sum * 100) + '%'; seg.style.display = p > 0 ? '' : 'none'; }
+        var isProfit = SEGS[k][0] === 'Profit'; if (seg && seg.classList) { seg.classList.toggle('bb-profit', isProfit); } if (leg && leg.querySelector) { var dot = leg.querySelector('.bb-dot'); if (dot && dot.classList) { dot.classList.toggle('bb-profit', isProfit); } }
         if (leg) { leg.style.display = p > 0 ? '' : 'none'; }
         if (lab) { lab.textContent = SEGS[k][0] + ': ' + pct + '%'; }
       });
